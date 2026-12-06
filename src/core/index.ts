@@ -11,6 +11,12 @@ export {
   expandGoogleMapsShortUrlInBrowser,
 } from './googleMaps.ts';
 export { JapanPostalEngine, looksLikeJapanInput, formatJpZip, normalizeJpText } from './japan.ts';
+export {
+  OFFLINE_LANDMARKS,
+  lookupOfflineLandmark,
+  searchOnlineLandmark,
+} from './landmarks.ts';
+export type { LandmarkEntry, OnlineLandmarkMatch } from './landmarks.ts';
 export type { ParsedGoogleMapsInput } from './googleMaps.ts';
 export type {
   AddressLookupOutput,

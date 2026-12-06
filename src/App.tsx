@@ -4,7 +4,9 @@ import {
   expandGoogleMapsShortUrlInBrowser,
   loadBrowserEngine,
   parseGoogleMapsInput,
+  searchOnlineLandmark,
   type AddressLookupOutput,
+  type OnlineLandmarkMatch,
   type ZipcodeEngine,
 } from './core/index.ts';
 import { detectInitialLang, TRANSLATIONS, type UiLang } from './i18n/translations.ts';
@@ -25,11 +27,11 @@ type TabMode = 'single' | 'batch';
 
 const SAMPLES = [
   '臺北市信義區市府路1號',
-  '松江路100號',
-  'No. 1, Shifu Rd., Xinyi Dist., Taipei City',
+  '101',
+  '台北車站',
+  '東京車站',
   '東京都渋谷区神宮前1-2-3',
-  '100-0001',
-  '1-2-3 Jingumae, Shibuya-ku, Tokyo, Japan',
+  'No. 1, Shifu Rd., Xinyi Dist., Taipei City',
 ];
 
 function getInitialTheme(): Theme {
@@ -59,6 +61,8 @@ export function App() {
   const [reloadTick, setReloadTick] = useState<number>(0);
   const [expandedShortUrl, setExpandedShortUrl] = useState<{ shortUrl: string; resolvedUrl: string } | null>(null);
   const [expandingShortUrl, setExpandingShortUrl] = useState<boolean>(false);
+  const [onlineLandmark, setOnlineLandmark] = useState<{ query: string; match: OnlineLandmarkMatch } | null>(null);
+  const [searchingLandmark, setSearchingLandmark] = useState<boolean>(false);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const t = TRANSLATIONS[lang];
@@ -153,6 +157,48 @@ export function App() {
     return () => controller.abort();
   }, [rawResult?.googleMapsShortUrl, expandedShortUrl?.shortUrl]);
 
+  // Fallback online landmark lookup (OpenStreetMap Nominatim) when local lookup finds nothing
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (
+      !rawResult ||
+      rawResult.resolution !== 'none' ||
+      rawResult.fromGoogleMapsUrl ||
+      trimmed.length < 2
+    ) {
+      setSearchingLandmark(false);
+      return;
+    }
+    if (onlineLandmark?.query === trimmed) {
+      setSearchingLandmark(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      setSearchingLandmark(true);
+      searchOnlineLandmark(trimmed, { signal: controller.signal })
+        .then((match) => {
+          if (!controller.signal.aborted) {
+            if (match) {
+              setOnlineLandmark({ query: trimmed, match });
+            }
+            setSearchingLandmark(false);
+          }
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) {
+            setSearchingLandmark(false);
+          }
+        });
+    }, 450);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, rawResult, onlineLandmark?.query]);
+
   const result: AddressLookupOutput | null = useMemo(() => {
     if (!rawResult) return null;
     if (
@@ -164,8 +210,24 @@ export function App() {
         country: includeCountry ? 'Taiwan (R.O.C.)' : null,
       });
     }
+    if (
+      engine &&
+      rawResult.resolution === 'none' &&
+      !rawResult.fromGoogleMapsUrl &&
+      onlineLandmark?.query === query.trim()
+    ) {
+      const resolved = engine.resolve(onlineLandmark.match.address, {
+        country: includeCountry ? 'Taiwan (R.O.C.)' : null,
+      });
+      return {
+        ...resolved,
+        input: query.trim(),
+        detectedInputLang: 'landmark',
+        landmarkName: onlineLandmark.match.name,
+      };
+    }
     return rawResult;
-  }, [engine, rawResult, expandedShortUrl, includeCountry]);
+  }, [engine, rawResult, expandedShortUrl, onlineLandmark, query, includeCountry]);
 
   const batchResults: AddressLookupOutput[] = useMemo(() => {
     if (!engine || tab !== 'batch') return [];
@@ -225,6 +287,7 @@ export function App() {
   const modeBadgeLabel = useMemo(() => {
     if (!result) return '';
     if (result.detectedInputLang === 'gmaps') return t.modeGmaps;
+    if (result.detectedInputLang === 'landmark') return t.modeLandmark;
     if (result.detectedInputLang === 'ja') return t.modeJa;
     if (result.detectedInputLang === 'en') return t.modeEn;
     if (result.detectedInputLang === 'zip') return t.modeZip;
@@ -567,6 +630,17 @@ export function App() {
                       )}
                     </div>
                   </div>
+
+                  {result.landmarkName && (
+                    <p className="gmaps-meta">
+                      <MapPinIcon size={13} />
+                      <span>{t.landmarkLabel}: <strong>{result.landmarkName}</strong></span>
+                    </p>
+                  )}
+
+                  {searchingLandmark && result.resolution === 'none' && (
+                    <p className="gmaps-meta">{t.searchingLandmark}</p>
+                  )}
 
                   {result.fromGoogleMapsUrl && result.googleMapsExtractedQuery && (
                     <p className="gmaps-meta">

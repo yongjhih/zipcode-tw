@@ -1,7 +1,7 @@
 import type { TranslationParts } from 'tw-address-tools/translate';
 
 export type CountryCode = 'TW' | 'JP';
-export type InputLanguage = 'zh' | 'ja' | 'en' | 'zip' | 'gmaps';
+export type InputLanguage = 'zh' | 'ja' | 'en' | 'zip' | 'gmaps' | 'landmark';
 export type LookupResolution = 'seven-digit' | 'six-digit' | 'three-digit' | 'prefix' | 'none';
 export type LookupSource = 'precise' | 'gradual' | 'mailbox' | 'zip-table' | 'jp-postal' | 'none';
 
@@ -48,6 +48,7 @@ export interface AddressLookupOutput {
   googleMapsShortUrl?: string;
   googleMapsExtractedQuery?: string;
   googleMapsCoordinates?: { lat: number; lng: number };
+  landmarkName?: string;
 }
 
 export interface EngineData {

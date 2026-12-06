@@ -1552,6 +1552,320 @@ var JapanPostalEngine = class {
   }
 };
 
+// src/core/landmarks.ts
+var OFFLINE_LANDMARKS = [
+  // Taiwan landmarks
+  {
+    name: "\u53F0\u5317101",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u4FE1\u7FA9\u5340\u4FE1\u7FA9\u8DEF\u4E94\u6BB57\u865F",
+    aliases: ["101", "\u53F0\u5317101", "\u81FA\u5317101", "\u53F0\u5317101\u5927\u6A13", "\u81FA\u5317101\u5927\u6A13", "taipei 101", "taipei101"]
+  },
+  {
+    name: "\u53F0\u5317\u8ECA\u7AD9",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u4E2D\u6B63\u5340\u5317\u5E73\u897F\u8DEF3\u865F",
+    aliases: ["\u53F0\u5317\u8ECA\u7AD9", "\u81FA\u5317\u8ECA\u7AD9", "\u53F0\u5317\u706B\u8ECA\u7AD9", "\u81FA\u5317\u706B\u8ECA\u7AD9", "\u5317\u8ECA", "taipei station", "taipei main station"]
+  },
+  {
+    name: "\u53F0\u5317\u5E02\u653F\u5E9C",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u4FE1\u7FA9\u5340\u5E02\u5E9C\u8DEF1\u865F",
+    aliases: ["\u53F0\u5317\u5E02\u653F\u5E9C", "\u81FA\u5317\u5E02\u653F\u5E9C", "taipei city hall"]
+  },
+  {
+    name: "\u7E3D\u7D71\u5E9C",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u4E2D\u6B63\u5340\u91CD\u6176\u5357\u8DEF\u4E00\u6BB5122\u865F",
+    aliases: ["\u7E3D\u7D71\u5E9C", "\u4E2D\u83EF\u6C11\u570B\u7E3D\u7D71\u5E9C", "presidential office", "presidential office building"]
+  },
+  {
+    name: "\u6843\u5712\u570B\u969B\u6A5F\u5834",
+    country: "TW",
+    address: "\u6843\u5712\u5E02\u5927\u5712\u5340\u822A\u7AD9\u5357\u8DEF9\u865F",
+    aliases: ["\u6843\u5712\u6A5F\u5834", "\u6843\u5712\u570B\u969B\u6A5F\u5834", "\u6843\u6A5F", "tpe", "taoyuan airport", "taoyuan international airport"]
+  },
+  {
+    name: "\u53F0\u5317\u677E\u5C71\u6A5F\u5834",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u677E\u5C71\u5340\u6566\u5316\u5317\u8DEF340\u4E4B9\u865F",
+    aliases: ["\u677E\u5C71\u6A5F\u5834", "\u53F0\u5317\u677E\u5C71\u6A5F\u5834", "\u81FA\u5317\u677E\u5C71\u6A5F\u5834", "tsa", "songshan airport"]
+  },
+  {
+    name: "\u570B\u7ACB\u6545\u5BAE\u535A\u7269\u9662",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u58EB\u6797\u5340\u81F3\u5584\u8DEF\u4E8C\u6BB5221\u865F",
+    aliases: ["\u6545\u5BAE", "\u6545\u5BAE\u535A\u7269\u9662", "\u570B\u7ACB\u6545\u5BAE\u535A\u7269\u9662", "\u53F0\u5317\u6545\u5BAE", "national palace museum"]
+  },
+  {
+    name: "\u4E2D\u6B63\u7D00\u5FF5\u5802",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u4E2D\u6B63\u5340\u4E2D\u5C71\u5357\u8DEF21\u865F",
+    aliases: ["\u4E2D\u6B63\u7D00\u5FF5\u5802", "\u81EA\u7531\u5EE3\u5834", "chiang kai-shek memorial hall", "cksmh"]
+  },
+  {
+    name: "\u897F\u9580\u753A",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u842C\u83EF\u5340\u6210\u90FD\u8DEF10\u865F",
+    aliases: ["\u897F\u9580\u753A", "\u897F\u9580\u7AD9", "\u897F\u9580\u7D05\u6A13", "ximending", "ximen"]
+  },
+  {
+    name: "\u570B\u7ACB\u81FA\u7063\u5927\u5B78",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u5927\u5B89\u5340\u7F85\u65AF\u798F\u8DEF\u56DB\u6BB51\u865F",
+    aliases: ["\u53F0\u5927", "\u81FA\u5927", "\u53F0\u7063\u5927\u5B78", "\u81FA\u7063\u5927\u5B78", "\u570B\u7ACB\u53F0\u7063\u5927\u5B78", "\u570B\u7ACB\u81FA\u7063\u5927\u5B78", "ntu", "national taiwan university"]
+  },
+  {
+    name: "\u677F\u6A4B\u8ECA\u7AD9",
+    country: "TW",
+    address: "\u65B0\u5317\u5E02\u677F\u6A4B\u5340\u7E23\u6C11\u5927\u9053\u4E8C\u6BB57\u865F",
+    aliases: ["\u677F\u6A4B\u8ECA\u7AD9", "\u677F\u6A4B\u706B\u8ECA\u7AD9", "banqiao station"]
+  },
+  {
+    name: "\u65B0\u7AF9\u8ECA\u7AD9",
+    country: "TW",
+    address: "\u65B0\u7AF9\u5E02\u6771\u5340\u4E2D\u83EF\u8DEF\u4E8C\u6BB5445\u865F",
+    aliases: ["\u65B0\u7AF9\u8ECA\u7AD9", "\u65B0\u7AF9\u706B\u8ECA\u7AD9", "hsinchu station"]
+  },
+  {
+    name: "\u9AD8\u9435\u65B0\u7AF9\u7AD9",
+    country: "TW",
+    address: "\u65B0\u7AF9\u7E23\u7AF9\u5317\u5E02\u9AD8\u9435\u4E03\u8DEF6\u865F",
+    aliases: ["\u9AD8\u9435\u65B0\u7AF9\u7AD9", "\u65B0\u7AF9\u9AD8\u9435\u7AD9", "\u65B0\u7AF9\u9AD8\u9435", "thsr hsinchu"]
+  },
+  {
+    name: "\u53F0\u4E2D\u8ECA\u7AD9",
+    country: "TW",
+    address: "\u81FA\u4E2D\u5E02\u4E2D\u5340\u53F0\u7063\u5927\u9053\u4E00\u6BB51\u865F",
+    aliases: ["\u53F0\u4E2D\u8ECA\u7AD9", "\u81FA\u4E2D\u8ECA\u7AD9", "\u53F0\u4E2D\u706B\u8ECA\u7AD9", "\u81FA\u4E2D\u706B\u8ECA\u7AD9", "taichung station"]
+  },
+  {
+    name: "\u9AD8\u9435\u53F0\u4E2D\u7AD9",
+    country: "TW",
+    address: "\u81FA\u4E2D\u5E02\u70CF\u65E5\u5340\u7AD9\u5340\u4E8C\u8DEF8\u865F",
+    aliases: ["\u9AD8\u9435\u53F0\u4E2D\u7AD9", "\u9AD8\u9435\u81FA\u4E2D\u7AD9", "\u53F0\u4E2D\u9AD8\u9435\u7AD9", "\u70CF\u65E5\u9AD8\u9435\u7AD9", "thsr taichung"]
+  },
+  {
+    name: "\u9022\u7532\u591C\u5E02",
+    country: "TW",
+    address: "\u81FA\u4E2D\u5E02\u897F\u5C6F\u5340\u6587\u83EF\u8DEF",
+    aliases: ["\u9022\u7532\u591C\u5E02", "\u9022\u7532", "fengjia night market"]
+  },
+  {
+    name: "\u53F0\u5357\u8ECA\u7AD9",
+    country: "TW",
+    address: "\u81FA\u5357\u5E02\u6771\u5340\u5317\u9580\u8DEF\u4E8C\u6BB54\u865F",
+    aliases: ["\u53F0\u5357\u8ECA\u7AD9", "\u81FA\u5357\u8ECA\u7AD9", "\u53F0\u5357\u706B\u8ECA\u7AD9", "\u81FA\u5357\u706B\u8ECA\u7AD9", "tainan station"]
+  },
+  {
+    name: "\u9AD8\u96C4\u8ECA\u7AD9",
+    country: "TW",
+    address: "\u9AD8\u96C4\u5E02\u4E09\u6C11\u5340\u5EFA\u570B\u4E8C\u8DEF318\u865F",
+    aliases: ["\u9AD8\u96C4\u8ECA\u7AD9", "\u9AD8\u96C4\u706B\u8ECA\u7AD9", "kaohsiung station"]
+  },
+  {
+    name: "\u9AD8\u9435\u5DE6\u71DF\u7AD9",
+    country: "TW",
+    address: "\u9AD8\u96C4\u5E02\u5DE6\u71DF\u5340\u9AD8\u9435\u8DEF105\u865F",
+    aliases: ["\u9AD8\u9435\u5DE6\u71DF\u7AD9", "\u5DE6\u71DF\u9AD8\u9435\u7AD9", "\u5DE6\u71DF\u7AD9", "thsr zuoying"]
+  },
+  {
+    name: "\u9AD8\u96C4\u570B\u969B\u6A5F\u5834",
+    country: "TW",
+    address: "\u9AD8\u96C4\u5E02\u5C0F\u6E2F\u5340\u4E2D\u5C71\u56DB\u8DEF2\u865F",
+    aliases: ["\u5C0F\u6E2F\u6A5F\u5834", "\u9AD8\u96C4\u6A5F\u5834", "\u9AD8\u96C4\u570B\u969B\u6A5F\u5834", "khh", "kaohsiung airport"]
+  },
+  {
+    name: "\u58EB\u6797\u591C\u5E02",
+    country: "TW",
+    address: "\u81FA\u5317\u5E02\u58EB\u6797\u5340\u57FA\u6CB3\u8DEF101\u865F",
+    aliases: ["\u58EB\u6797\u591C\u5E02", "shilin night market"]
+  },
+  {
+    name: "\u4E5D\u4EFD\u8001\u8857",
+    country: "TW",
+    address: "\u65B0\u5317\u5E02\u745E\u82B3\u5340\u57FA\u5C71\u8857",
+    aliases: ["\u4E5D\u4EFD", "\u4E5D\u4EFD\u8001\u8857", "jiufen", "jiufen old street"]
+  },
+  {
+    name: "\u6DE1\u6C34\u8001\u8857",
+    country: "TW",
+    address: "\u65B0\u5317\u5E02\u6DE1\u6C34\u5340\u4E2D\u6B63\u8DEF1\u865F",
+    aliases: ["\u6DE1\u6C34\u8001\u8857", "\u6DE1\u6C34\u8ECA\u7AD9", "\u6DE1\u6C34\u7AD9", "tamsui", "tamsui old street"]
+  },
+  // Japan landmarks
+  {
+    name: "\u6771\u4EAC\u99C5\uFF08\u6771\u4EAC\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u5343\u4EE3\u7530\u533A\u4E38\u306E\u51851-9-1",
+    aliases: ["\u6771\u4EAC\u8ECA\u7AD9", "\u6771\u4EAC\u99C5", "\u6771\u4EAC\u7AD9", "tokyo station"]
+  },
+  {
+    name: "\u6771\u4EAC\u30BF\u30EF\u30FC\uFF08\u6771\u4EAC\u9435\u5854\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u6E2F\u533A\u829D\u516C\u57124-2-8",
+    aliases: ["\u6771\u4EAC\u9435\u5854", "\u6771\u4EAC\u9244\u5854", "\u6771\u4EAC\u30BF\u30EF\u30FC", "tokyo tower"]
+  },
+  {
+    name: "\u6771\u4EAC\u30B9\u30AB\u30A4\u30C4\u30EA\u30FC\uFF08\u6771\u4EAC\u6674\u7A7A\u5854\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u58A8\u7530\u533A\u62BC\u4E0A1-1-2",
+    aliases: ["\u6674\u7A7A\u5854", "\u6771\u4EAC\u6674\u7A7A\u5854", "\u6771\u4EAC\u30B9\u30AB\u30A4\u30C4\u30EA\u30FC", "\u30B9\u30AB\u30A4\u30C4\u30EA\u30FC", "tokyo skytree", "skytree"]
+  },
+  {
+    name: "\u6D45\u8349\u5BFA\uFF08\u6DFA\u8349\u5BFA\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u53F0\u6771\u533A\u6D45\u83492-3-1",
+    aliases: ["\u6DFA\u8349\u5BFA", "\u6D45\u8349\u5BFA", "\u96F7\u9580", "sensoji", "senso-ji", "kaminarimon"]
+  },
+  {
+    name: "\u65B0\u5BBF\u99C5\uFF08\u65B0\u5BBF\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u65B0\u5BBF\u533A\u65B0\u5BBF3-38-1",
+    aliases: ["\u65B0\u5BBF\u8ECA\u7AD9", "\u65B0\u5BBF\u99C5", "\u65B0\u5BBF\u7AD9", "shinjuku station"]
+  },
+  {
+    name: "\u6E0B\u8C37\u99C5\uFF08\u6F80\u8C37\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u6E0B\u8C37\u533A\u9053\u7384\u57422-1-1",
+    aliases: ["\u6F80\u8C37\u8ECA\u7AD9", "\u6E0B\u8C37\u99C5", "\u6F80\u8C37\u7AD9", "\u6E0B\u8C37\u8ECA\u7AD9", "shibuya station"]
+  },
+  {
+    name: "\u4E0A\u91CE\u99C5\uFF08\u4E0A\u91CE\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u53F0\u6771\u533A\u4E0A\u91CE7-1-1",
+    aliases: ["\u4E0A\u91CE\u8ECA\u7AD9", "\u4E0A\u91CE\u99C5", "\u4E0A\u91CE\u7AD9", "ueno station"]
+  },
+  {
+    name: "\u79CB\u8449\u539F\u99C5\uFF08\u79CB\u8449\u539F\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u5343\u4EE3\u7530\u533A\u5916\u795E\u75301-17-6",
+    aliases: ["\u79CB\u8449\u539F", "\u79CB\u8449\u539F\u8ECA\u7AD9", "\u79CB\u8449\u539F\u99C5", "\u79CB\u8449\u539F\u7AD9", "akihabara", "akihabara station"]
+  },
+  {
+    name: "\u6771\u4EAC\u30C7\u30A3\u30BA\u30CB\u30FC\u30E9\u30F3\u30C9\uFF08\u6771\u4EAC\u8FEA\u58EB\u5C3C\u6A02\u5712\uFF09",
+    country: "JP",
+    address: "\u5343\u8449\u770C\u6D66\u5B89\u5E02\u821E\u6D5C1-1",
+    aliases: ["\u6771\u4EAC\u8FEA\u58EB\u5C3C", "\u6771\u4EAC\u8FEA\u58EB\u5C3C\u6A02\u5712", "\u6771\u4EAC\u30C7\u30A3\u30BA\u30CB\u30FC\u30E9\u30F3\u30C9", "tokyo disneyland", "disneyland tokyo"]
+  },
+  {
+    name: "\u6210\u7530\u56FD\u969B\u7A7A\u6E2F\uFF08\u6210\u7530\u6A5F\u5834\uFF09",
+    country: "JP",
+    address: "\u5343\u8449\u770C\u6210\u7530\u5E02\u53E4\u8FBC1-1",
+    aliases: ["\u6210\u7530\u6A5F\u5834", "\u6210\u7530\u7A7A\u6E2F", "\u6210\u7530\u570B\u969B\u6A5F\u5834", "\u6210\u7530\u56FD\u969B\u7A7A\u6E2F", "nrt", "narita airport"]
+  },
+  {
+    name: "\u7FBD\u7530\u7A7A\u6E2F\uFF08\u7FBD\u7530\u6A5F\u5834\uFF09",
+    country: "JP",
+    address: "\u6771\u4EAC\u90FD\u5927\u7530\u533A\u7FBD\u7530\u7A7A\u6E2F3-3-2",
+    aliases: ["\u7FBD\u7530\u6A5F\u5834", "\u7FBD\u7530\u7A7A\u6E2F", "\u7FBD\u7530\u570B\u969B\u6A5F\u5834", "hnd", "haneda airport"]
+  },
+  {
+    name: "\u5927\u962A\u99C5\uFF08\u5927\u962A\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u5927\u962A\u5E9C\u5927\u962A\u5E02\u5317\u533A\u6885\u75303-1-1",
+    aliases: ["\u5927\u962A\u8ECA\u7AD9", "\u5927\u962A\u99C5", "\u5927\u962A\u7AD9", "osaka station"]
+  },
+  {
+    name: "\u96E3\u6CE2\u99C5\uFF08\u96E3\u6CE2\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u5927\u962A\u5E9C\u5927\u962A\u5E02\u4E2D\u592E\u533A\u96E3\u6CE25-1-60",
+    aliases: ["\u96E3\u6CE2\u8ECA\u7AD9", "\u96E3\u6CE2\u99C5", "\u306A\u3093\u3070\u99C5", "\u96E3\u6CE2\u7AD9", "namba station"]
+  },
+  {
+    name: "\u9053\u9813\u5800",
+    country: "JP",
+    address: "\u5927\u962A\u5E9C\u5927\u962A\u5E02\u4E2D\u592E\u533A\u9053\u9813\u58001-9",
+    aliases: ["\u9053\u9813\u5800", "\u9053\u9813\u5800\u56FA\u529B\u679C", "dotonbori"]
+  },
+  {
+    name: "\u5927\u962A\u57CE",
+    country: "JP",
+    address: "\u5927\u962A\u5E9C\u5927\u962A\u5E02\u4E2D\u592E\u533A\u5927\u962A\u57CE1-1",
+    aliases: ["\u5927\u962A\u57CE", "osaka castle"]
+  },
+  {
+    name: "\u30E6\u30CB\u30D0\u30FC\u30B5\u30EB\u30FB\u30B9\u30BF\u30B8\u30AA\u30FB\u30B8\u30E3\u30D1\u30F3\uFF08\u65E5\u672C\u74B0\u7403\u5F71\u57CE\uFF09",
+    country: "JP",
+    address: "\u5927\u962A\u5E9C\u5927\u962A\u5E02\u6B64\u82B1\u533A\u685C\u5CF62-1-33",
+    aliases: ["\u74B0\u7403\u5F71\u57CE", "\u65E5\u672C\u74B0\u7403\u5F71\u57CE", "\u5927\u962A\u74B0\u7403\u5F71\u57CE", "usj", "universal studios japan", "\u30E6\u30CB\u30D0\u30FC\u30B5\u30EB\u30FB\u30B9\u30BF\u30B8\u30AA\u30FB\u30B8\u30E3\u30D1\u30F3"]
+  },
+  {
+    name: "\u95A2\u897F\u56FD\u969B\u7A7A\u6E2F\uFF08\u95DC\u897F\u6A5F\u5834\uFF09",
+    country: "JP",
+    address: "\u5927\u962A\u5E9C\u6CC9\u4F50\u91CE\u5E02\u6CC9\u5DDE\u7A7A\u6E2F\u53171",
+    aliases: ["\u95DC\u897F\u6A5F\u5834", "\u95A2\u897F\u7A7A\u6E2F", "\u95DC\u897F\u570B\u969B\u6A5F\u5834", "\u95A2\u897F\u56FD\u969B\u7A7A\u6E2F", "kix", "kansai airport"]
+  },
+  {
+    name: "\u4EAC\u90FD\u99C5\uFF08\u4EAC\u90FD\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u4EAC\u90FD\u5E9C\u4EAC\u90FD\u5E02\u4E0B\u4EAC\u533A\u6771\u5869\u5C0F\u8DEF\u753A",
+    aliases: ["\u4EAC\u90FD\u8ECA\u7AD9", "\u4EAC\u90FD\u99C5", "\u4EAC\u90FD\u7AD9", "kyoto station"]
+  },
+  {
+    name: "\u6E05\u6C34\u5BFA",
+    country: "JP",
+    address: "\u4EAC\u90FD\u5E9C\u4EAC\u90FD\u5E02\u6771\u5C71\u533A\u6E05\u6C341-294",
+    aliases: ["\u6E05\u6C34\u5BFA", "kiyomizu-dera", "kiyomizudera", "kiyomizu temple"]
+  },
+  {
+    name: "\u4F0F\u898B\u7A32\u8377\u5927\u793E\uFF08\u4F0F\u898B\u7A3B\u8377\u5927\u793E\uFF09",
+    country: "JP",
+    address: "\u4EAC\u90FD\u5E9C\u4EAC\u90FD\u5E02\u4F0F\u898B\u533A\u6DF1\u8349\u85AE\u4E4B\u5185\u753A68",
+    aliases: ["\u4F0F\u898B\u7A3B\u8377", "\u4F0F\u898B\u7A3B\u8377\u5927\u793E", "\u4F0F\u898B\u7A32\u8377\u5927\u793E", "fushimi inari", "fushimi inari taisha"]
+  },
+  {
+    name: "\u672D\u5E4C\u99C5\uFF08\u672D\u5E4C\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u5317\u6D77\u9053\u672D\u5E4C\u5E02\u5317\u533A\u5317\u516D\u6761\u897F4",
+    aliases: ["\u672D\u5E4C\u8ECA\u7AD9", "\u672D\u5E4C\u99C5", "\u672D\u5E4C\u7AD9", "sapporo station"]
+  },
+  {
+    name: "\u65B0\u5343\u6B73\u7A7A\u6E2F\uFF08\u65B0\u5343\u6B72\u6A5F\u5834\uFF09",
+    country: "JP",
+    address: "\u5317\u6D77\u9053\u5343\u6B73\u5E02\u7F8E\u3005",
+    aliases: ["\u65B0\u5343\u6B72\u6A5F\u5834", "\u65B0\u5343\u6B73\u7A7A\u6E2F", "cts", "new chitose airport"]
+  },
+  {
+    name: "\u535A\u591A\u99C5\uFF08\u535A\u591A\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u798F\u5CA1\u770C\u798F\u5CA1\u5E02\u535A\u591A\u533A\u535A\u591A\u99C5\u4E2D\u592E\u88571-1",
+    aliases: ["\u535A\u591A\u8ECA\u7AD9", "\u535A\u591A\u99C5", "\u535A\u591A\u7AD9", "hakata station"]
+  },
+  {
+    name: "\u540D\u53E4\u5C4B\u99C5\uFF08\u540D\u53E4\u5C4B\u8ECA\u7AD9\uFF09",
+    country: "JP",
+    address: "\u611B\u77E5\u770C\u540D\u53E4\u5C4B\u5E02\u4E2D\u6751\u533A\u540D\u99C51-1-4",
+    aliases: ["\u540D\u53E4\u5C4B\u8ECA\u7AD9", "\u540D\u53E4\u5C4B\u99C5", "\u540D\u53E4\u5C4B\u7AD9", "nagoya station"]
+  },
+  {
+    name: "\u90A3\u8987\u7A7A\u6E2F\uFF08\u90A3\u9738\u6A5F\u5834\uFF09",
+    country: "JP",
+    address: "\u6C96\u7E04\u770C\u90A3\u8987\u5E02\u93E1\u6C34150",
+    aliases: ["\u90A3\u9738\u6A5F\u5834", "\u90A3\u8987\u7A7A\u6E2F", "oka", "naha airport"]
+  },
+  {
+    name: "\u56FD\u969B\u901A\u308A\uFF08\u570B\u969B\u901A\uFF09",
+    country: "JP",
+    address: "\u6C96\u7E04\u770C\u90A3\u8987\u5E02\u7267\u5FD71-2",
+    aliases: ["\u570B\u969B\u901A", "\u56FD\u969B\u901A\u308A", "kokusai dori", "kokusai street"]
+  }
+];
+function normalizeLandmarkKey(raw) {
+  return raw.normalize("NFKC").trim().toLowerCase().replace(/臺/g, "\u53F0").replace(/\s+/g, " ");
+}
+var LANDMARK_INDEX = /* @__PURE__ */ new Map();
+for (const entry of OFFLINE_LANDMARKS) {
+  for (const alias of entry.aliases) {
+    LANDMARK_INDEX.set(normalizeLandmarkKey(alias), entry);
+  }
+}
+function lookupOfflineLandmark(rawInput) {
+  const key = normalizeLandmarkKey(rawInput);
+  if (!key) return null;
+  return LANDMARK_INDEX.get(key) ?? null;
+}
+
 // src/core/tsv.ts
 function decodePackedTsv(tsv) {
   const entries = [];
@@ -2001,6 +2315,16 @@ var ZipcodeEngine = class {
         googleMapsCoordinates: gmaps.coordinates,
         googleMapsUrl: inner.googleMapsUrl || buildGoogleMapsUrl(gmaps.extractedQuery) || (gmaps.sourceUrl ?? ""),
         googleMapsEmbedUrl: inner.googleMapsEmbedUrl || buildGoogleMapsEmbedUrl(gmaps.extractedQuery)
+      };
+    }
+    const landmark = lookupOfflineLandmark(input);
+    if (landmark) {
+      const inner = this.resolve(landmark.address, options);
+      return {
+        ...inner,
+        input,
+        detectedInputLang: "landmark",
+        landmarkName: landmark.name
       };
     }
     if (this.japanEngine && looksLikeJapanInput(input)) {

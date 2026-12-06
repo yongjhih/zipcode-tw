@@ -1,5 +1,6 @@
 import readline from 'node:readline';
 import { expandGoogleMapsShortUrl, isShortGoogleMapsUrl } from '../core/googleMaps.ts';
+import { searchOnlineLandmark } from '../core/landmarks.ts';
 import { getNodeEngine } from '../core/node.ts';
 import type { AddressLookupOutput } from '../core/types.ts';
 
@@ -131,6 +132,7 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
 
   const en = opts.noCountry ? res.englishAddressNoCountry : res.englishAddress;
   const lines = [
+    ...(res.landmarkName ? [`地標    : ${res.landmarkName}`] : []),
     `ZIP (${res.country} · ${res.resolution}): ${res.zipcode || '—'}`,
     `${localLabel}: ${res.chineseAddressWithZip || '—'}`,
     `English : ${en || '—'}`,
@@ -155,9 +157,24 @@ async function resolveWithShortUrlExpansion(
       // Offline or network failure: fall back to raw short URL
     }
   }
-  return engine.resolve(effectiveQuery, {
+  const initial = engine.resolve(effectiveQuery, {
     country: opts.noCountry ? null : 'Taiwan (R.O.C.)',
   });
+  if (initial.resolution === 'none' && !initial.fromGoogleMapsUrl && rawQuery.trim().length >= 2) {
+    const online = await searchOnlineLandmark(rawQuery);
+    if (online) {
+      const resolved = engine.resolve(online.address, {
+        country: opts.noCountry ? null : 'Taiwan (R.O.C.)',
+      });
+      return {
+        ...resolved,
+        input: rawQuery,
+        detectedInputLang: 'landmark',
+        landmarkName: online.name,
+      };
+    }
+  }
+  return initial;
 }
 
 function runInteractive(opts: CliOptions): void {

@@ -2,6 +2,7 @@ import { Zipcode, normalize } from 'tw-address-tools/browser';
 import { Translator } from 'tw-address-tools/translate';
 import { buildGoogleMapsEmbedUrl, buildGoogleMapsUrl, parseGoogleMapsInput } from './googleMaps.ts';
 import { JapanPostalEngine, looksLikeJapanInput } from './japan.ts';
+import { lookupOfflineLandmark } from './landmarks.ts';
 import { buildReverseIndex, parseAndReverseEnglishAddress, type ReverseIndex } from './reverseIndex.ts';
 import { decodePackedTsv } from './tsv.ts';
 import type {
@@ -219,6 +220,18 @@ export class ZipcodeEngine {
         googleMapsEmbedUrl:
           inner.googleMapsEmbedUrl ||
           buildGoogleMapsEmbedUrl(gmaps.extractedQuery),
+      };
+    }
+
+    // 0.25. Check offline Taiwan & Japan landmarks (e.g. "101", "台北車站", "東京車站")
+    const landmark = lookupOfflineLandmark(input);
+    if (landmark) {
+      const inner = this.resolve(landmark.address, options);
+      return {
+        ...inner,
+        input,
+        detectedInputLang: 'landmark',
+        landmarkName: landmark.name,
       };
     }
 

@@ -29,6 +29,9 @@ export interface Translations {
   modeEn: string;
   modeZip: string;
   modeGmaps: string;
+  modeLandmark: string;
+  landmarkLabel: string;
+  searchingLandmark: string;
   openGoogleMaps: string;
   copyGoogleMaps: string;
   mapSectionTitle: string;
@@ -113,6 +116,9 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     modeEn: '英文反查',
     modeZip: '郵遞區號反查',
     modeGmaps: 'Google Maps 連結',
+    modeLandmark: '地標查詢',
+    landmarkLabel: '地標對應地址',
+    searchingLandmark: '正在搜尋台日地標地址…',
     openGoogleMaps: 'Google Maps',
     copyGoogleMaps: '複製地圖連結',
     mapSectionTitle: '地圖預覽',
@@ -213,6 +219,9 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     modeEn: 'English reverse',
     modeZip: 'ZIP lookup',
     modeGmaps: 'Google Maps link',
+    modeLandmark: 'Landmark',
+    landmarkLabel: 'Landmark',
+    searchingLandmark: 'Searching Taiwan/Japan landmark…',
     openGoogleMaps: 'Google Maps',
     copyGoogleMaps: 'Copy Maps link',
     mapSectionTitle: 'Map Preview',
