@@ -24,19 +24,31 @@ export function loadBrowserEngine(options: LoadBrowserEngineOptions = {}): Promi
     return res.text();
   };
 
+  const loadOptionalText = async (file: string): Promise<string | undefined> => {
+    try {
+      const res = await fetchFn(`${base}/${file}`, { signal: options.signal });
+      if (!res.ok) return undefined;
+      return res.text();
+    } catch {
+      return undefined;
+    }
+  };
+
   const promise = Promise.all([
     loadText('gradual.tsv'),
     loadText('precise.tsv'),
     loadText('mailbox.tsv'),
     loadText('road_en.tsv'),
     loadText('district_en.tsv'),
-  ]).then(([gradualTsv, preciseTsv, mailboxTsv, roadTsv, districtTsv]) => {
+    loadOptionalText('jp_postal.tsv'),
+  ]).then(([gradualTsv, preciseTsv, mailboxTsv, roadTsv, districtTsv, jpPostalTsv]) => {
     return new ZipcodeEngine({
       gradualTsv,
       preciseTsv,
       mailboxTsv,
       roadTsv,
       districtTsv,
+      jpPostalTsv,
     });
   });
 

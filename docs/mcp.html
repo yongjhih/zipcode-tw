@@ -46,18 +46,18 @@
       {
         name: 'lookup_taiwan_address',
         description:
-          'Resolve a Taiwan 3+3 (6-digit) or 3-digit postal code (郵遞區號), standardize a Chinese address, translate to Chunghwa Post English address, or reverse-lookup an English Taiwan address or ZIP code into Chinese.',
+          'Resolve a Taiwan 3+3 (6-digit) / 3-digit postal code or Japan 7-digit postal code (〒NNN-NNNN), standardize Chinese/Japanese addresses, translate to English, reverse-lookup English addresses or ZIP codes, or parse Google Maps URLs.',
         inputSchema: {
           type: 'object',
           properties: {
             address: {
               type: 'string',
               description:
-                'Raw Taiwan address (Chinese, partial, P.O. Box, English) or 3/6-digit ZIP code.',
+                'Raw Taiwan or Japan address (Chinese, Japanese, English, P.O. Box), postal code, or Google Maps URL.',
             },
             includeCountry: {
               type: 'boolean',
-              description: 'Append "Taiwan (R.O.C.)" to the English address (default true).',
+              description: 'Append country name ("Taiwan (R.O.C.)" or "Japan") to the English address (default true).',
             },
           },
           required: ['address'],

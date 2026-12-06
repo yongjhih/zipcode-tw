@@ -8,10 +8,12 @@ export {
   isShortGoogleMapsUrl,
   expandGoogleMapsShortUrl,
 } from './googleMaps.ts';
+export { JapanPostalEngine, looksLikeJapanInput, formatJpZip, normalizeJpText } from './japan.ts';
 export type { ParsedGoogleMapsInput } from './googleMaps.ts';
 export type {
   AddressLookupOutput,
   ChineseAddressParts,
+  CountryCode,
   EngineData,
   InputLanguage,
   LookupResolution,

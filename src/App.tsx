@@ -24,10 +24,10 @@ type TabMode = 'single' | 'batch';
 const SAMPLES = [
   '臺北市信義區市府路1號',
   '松江路100號',
-  '台北市大安區忠孝東路四段100號5樓之2',
-  '基隆愛三路郵局第5號信箱',
   'No. 1, Shifu Rd., Xinyi Dist., Taipei City',
-  '407',
+  '東京都渋谷区神宮前1-2-3',
+  '100-0001',
+  '1-2-3 Jingumae, Shibuya-ku, Tokyo, Japan',
 ];
 
 function getInitialTheme(): Theme {
@@ -174,6 +174,7 @@ export function App() {
   const modeBadgeLabel = useMemo(() => {
     if (!result) return '';
     if (result.detectedInputLang === 'gmaps') return t.modeGmaps;
+    if (result.detectedInputLang === 'ja') return t.modeJa;
     if (result.detectedInputLang === 'en') return t.modeEn;
     if (result.detectedInputLang === 'zip') return t.modeZip;
     return t.modeZh;
@@ -182,6 +183,8 @@ export function App() {
   const resolutionInfo = useMemo(() => {
     if (!result) return { label: t.resNone, tone: 'neutral' as const };
     switch (result.resolution) {
+      case 'seven-digit':
+        return { label: t.resSevenDigit, tone: 'success' as const };
       case 'six-digit':
         return { label: t.resSixDigit, tone: 'success' as const };
       case 'three-digit':
@@ -204,6 +207,8 @@ export function App() {
         return t.sourceMailbox;
       case 'zip-table':
         return t.sourceZipTable;
+      case 'jp-postal':
+        return t.sourceJpPostal;
       default:
         return '';
     }
@@ -222,13 +227,19 @@ export function App() {
       'city', 'district', 'postOffice', 'poBox', 'road', 'section',
       'lane', 'alley', 'subAlley', 'number', 'floor', 'room',
     ] as const;
+    const labelMap = result.country === 'JP' ? t.jpPartLabels : t.partLabels;
     return order
       .filter((k) => Boolean(result.zhParts[k]))
-      .map((k) => ({ key: k, label: t.partLabels[k] ?? k, value: result.zhParts[k] as string }));
+      .map((k) => ({ key: k, label: labelMap[k] ?? k, value: result.zhParts[k] as string }));
   }, [result, t]);
 
-  const zipFirst3 = result?.zipcode ? result.zipcode.slice(0, 3) : '';
-  const zipLast3 = result?.zipcode && result.zipcode.length > 3 ? result.zipcode.slice(3, 6) : '';
+  const isJp = result?.country === 'JP';
+  const zipFirst3 = result?.zipcode ? result.zipcode.replace('-', '').slice(0, 3) : '';
+  const zipLastPart = result?.zipcode
+    ? isJp
+      ? result.zipcode.replace('-', '').slice(3, 7)
+      : result.zipcode.slice(3, 6)
+    : '';
 
   return (
     <div className="page">
@@ -239,7 +250,7 @@ export function App() {
               <PostalMarkIcon size={19} />
             </span>
             <span className="brand-name">zipcode-tw</span>
-            <span className="brand-tag">3+3</span>
+            <span className="brand-tag">TW · JP</span>
           </a>
 
           <div className="topbar-controls">
@@ -426,21 +437,40 @@ export function App() {
                       )}
                     </div>
                     <div className="ledger-actions">
-                      {result.zipcode6 && (
-                        <CopyButton
-                          text={result.zipcode6}
-                          label={t.copyZip6}
-                          copiedLabel={t.copied}
-                          variant="primary"
-                        />
-                      )}
-                      {result.zipcode3 && (
-                        <CopyButton
-                          text={result.zipcode3}
-                          label={t.copyZip3}
-                          copiedLabel={t.copied}
-                          variant={result.zipcode6 ? 'default' : 'primary'}
-                        />
+                      {isJp && result.zipcode7 ? (
+                        <>
+                          <CopyButton
+                            text={result.zipcode}
+                            label={t.copyZip7}
+                            copiedLabel={t.copied}
+                            variant="primary"
+                          />
+                          <CopyButton
+                            text={result.zipcode7}
+                            label={t.copyZip7Plain}
+                            copiedLabel={t.copied}
+                            variant="default"
+                          />
+                        </>
+                      ) : (
+                        <>
+                          {result.zipcode6 && (
+                            <CopyButton
+                              text={result.zipcode6}
+                              label={t.copyZip6}
+                              copiedLabel={t.copied}
+                              variant="primary"
+                            />
+                          )}
+                          {result.zipcode3 && (
+                            <CopyButton
+                              text={result.zipcode3}
+                              label={t.copyZip3}
+                              copiedLabel={t.copied}
+                              variant={result.zipcode6 ? 'default' : 'primary'}
+                            />
+                          )}
+                        </>
                       )}
                       <CopyButton
                         text={shareUrl}
@@ -497,11 +527,12 @@ export function App() {
                   <div className="zip-display">
                     {result.zipcode ? (
                       <div className="zip-digits" aria-label={`ZIP ${result.zipcode}`}>
+                        {isJp && <span className="zip-sep" aria-hidden="true">〒</span>}
                         <span className="zip-part zip-major">{zipFirst3}</span>
-                        {zipLast3 && (
+                        {zipLastPart && (
                           <>
-                            <span className="zip-sep" aria-hidden="true">·</span>
-                            <span className="zip-part zip-minor">{zipLast3}</span>
+                            <span className="zip-sep" aria-hidden="true">{isJp ? '-' : '·'}</span>
+                            <span className="zip-part zip-minor">{zipLastPart}</span>
                           </>
                         )}
                       </div>
@@ -511,11 +542,11 @@ export function App() {
                   </div>
                 </div>
 
-                {/* Row 2: Standardized Chinese Address */}
+                {/* Row 2: Standardized Chinese / Japanese Address */}
                 <div className="ledger-row">
                   <div className="ledger-head">
                     <div className="ledger-title-group">
-                      <h2>{t.zhSectionTitle}</h2>
+                      <h2>{isJp ? t.jaSectionTitle : t.zhSectionTitle}</h2>
                     </div>
                     <div className="ledger-actions">
                       <label className="inline-toggle">
@@ -583,11 +614,11 @@ export function App() {
                   )}
                 </div>
 
-                {/* Row 3: Chunghwa Post English Address */}
+                {/* Row 3: English Address */}
                 <div className="ledger-row">
                   <div className="ledger-head">
                     <div className="ledger-title-group">
-                      <h2>{t.enSectionTitle}</h2>
+                      <h2>{isJp ? t.enSectionTitleJp : t.enSectionTitle}</h2>
                     </div>
                     <div className="ledger-actions">
                       <label className="inline-toggle">
@@ -596,7 +627,7 @@ export function App() {
                           checked={includeCountry}
                           onChange={(e) => setIncludeCountry(e.target.checked)}
                         />
-                        <span>{t.includeCountry}</span>
+                        <span>{isJp ? t.includeCountryJp : t.includeCountry}</span>
                       </label>
                       <CopyButton
                         text={enDisplay}

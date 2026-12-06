@@ -1084,6 +1084,411 @@ function parseGoogleMapsInput(rawInput) {
   };
 }
 
+// src/core/japan.ts
+var TRAD_TO_JP_MAP = {
+  \u7E23: "\u770C",
+  \u5340: "\u533A",
+  \u5EE3: "\u5E83",
+  \u6F80: "\u6E0B",
+  \u6FA4: "\u6CA2",
+  \u9A5B: "\u99C5",
+  \u6AFB: "\u685C",
+  \u6FF1: "\u6D5C",
+  \u6DFA: "\u6D45",
+  \u908A: "\u8FBA",
+  \u69AE: "\u6804",
+  \u570B: "\u56FD",
+  \u5CF6: "\u5CF6",
+  \u5D8B: "\u5CF6",
+  \u95DC: "\u95A2",
+  \u8C50: "\u8C4A",
+  \u9F8D: "\u7ADC",
+  \u6A6B: "\u6A2A",
+  \u975C: "\u9759",
+  \u5CA1: "\u5CA1",
+  \u5D0E: "\u5D0E",
+  \u9E7D: "\u5869",
+  \u9435: "\u9244",
+  \u842C: "\u4E07",
+  \u8207: "\u4E0E",
+  \u9F9C: "\u4E80"
+};
+var JP_PREF_RE = /(?:北海道|東京都|京都府|大阪府|(?:青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)[県縣])/;
+var JP_ZIP_ONLY_RE = /^\s*〒?\s*(\d{3})\s*[-ー－]?\s*(\d{4})\s*$/;
+var JP_ZIP_IN_TEXT_RE = /〒\s*(\d{3})\s*[-ー－]?\s*(\d{4})|\b(\d{3})-(\d{4})\b/;
+var HIRAGANA_KATAKANA_RE = /[\u3040-\u30ff]/;
+var JP_EN_HINT_RE = /(?:\bJapan\b|\bTokyo\b|\bOsaka\b|\bKyoto\b|\bHokkaido\b|\bKanagawa\b|\bYokohama\b|\bNagoya\b|\bSapporo\b|\bFukuoka\b|\bOkinawa\b|\bShibuya\b|\bShinjuku\b|\bChiyoda\b|\bMinato\b|\bGinza\b|\bUmeda\b|\b[A-Za-z]+-(?:ku|shi|gun|cho|machi|mura|to|fu|ken)\b)/i;
+function normalizeJpText(raw) {
+  let s = raw.normalize("NFKC").trim();
+  let out = "";
+  for (const ch of s) {
+    out += TRAD_TO_JP_MAP[ch] ?? ch;
+  }
+  return out.replace(/[−ー―‐–—]/g, "-").replace(/\s+/g, " ").trim();
+}
+function normalizeEnToken(s) {
+  return s.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+}
+function looksLikeJapanInput(raw) {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  if (JP_ZIP_ONLY_RE.test(trimmed)) return true;
+  if (trimmed.includes("\u3012")) return true;
+  if (JP_ZIP_IN_TEXT_RE.test(trimmed)) return true;
+  if (JP_PREF_RE.test(trimmed)) return true;
+  if (HIRAGANA_KATAKANA_RE.test(trimmed)) return true;
+  if (/(?:丁目|番地)/.test(trimmed)) return true;
+  if (!/[\u4e00-\u9fff]/.test(trimmed) && JP_EN_HINT_RE.test(trimmed)) return true;
+  const norm = normalizeJpText(trimmed);
+  if (/(?:渋谷区|新宿区|千代田区|港区|品川区|目黒区|世田谷区|豊島区|台東区|墨田区|江東区|杉並区|中野区|文京区|練馬区|板橋区|大田区|北区梅田|中央区銀座)/.test(norm)) {
+    return true;
+  }
+  return false;
+}
+function formatJpZip(zip7) {
+  if (zip7.length === 7) return `${zip7.slice(0, 3)}-${zip7.slice(3)}`;
+  return zip7;
+}
+function formatBlockEn(restJa) {
+  if (!restJa) return "";
+  let s = restJa.normalize("NFKC").trim();
+  s = s.replace(/(\d+)\s*丁目\s*(\d+)\s*(?:番地?|[-−ー])\s*(\d+)\s*号?/g, "$1-$2-$3").replace(/(\d+)\s*丁目\s*(\d+)\s*番地?/g, "$1-$2").replace(/(\d+)\s*丁目/g, "$1-chome").replace(/(\d+)\s*番地?\s*(\d+)\s*号?/g, "$1-$2").replace(/(\d+)\s*番地?/g, "$1").replace(/[−ー―‐–—]/g, "-").trim();
+  return s;
+}
+var JapanPostalEngine = class {
+  prefsById = /* @__PURE__ */ new Map();
+  prefsByJa = /* @__PURE__ */ new Map();
+  prefsByEn = /* @__PURE__ */ new Map();
+  citiesById = /* @__PURE__ */ new Map();
+  citiesByPrefId = /* @__PURE__ */ new Map();
+  citiesByJa = /* @__PURE__ */ new Map();
+  citiesByEn = /* @__PURE__ */ new Map();
+  townsByZip = /* @__PURE__ */ new Map();
+  townsByCityId = /* @__PURE__ */ new Map();
+  constructor(tsv) {
+    let section = "";
+    for (const line of tsv.split(/\r?\n/)) {
+      if (!line) continue;
+      if (line === "#P") {
+        section = "P";
+        continue;
+      }
+      if (line === "#C") {
+        section = "C";
+        continue;
+      }
+      if (line === "#T") {
+        section = "T";
+        continue;
+      }
+      const parts = line.split("	");
+      if (section === "P" && parts.length >= 3) {
+        const pref = {
+          id: Number.parseInt(parts[0], 10),
+          ja: parts[1],
+          en: parts[2]
+        };
+        this.prefsById.set(pref.id, pref);
+        this.prefsByJa.set(pref.ja, pref);
+        this.prefsByEn.set(normalizeEnToken(pref.en), pref);
+        this.prefsByEn.set(normalizeEnToken(`${pref.en} prefecture`), pref);
+      } else if (section === "C" && parts.length >= 4) {
+        const city = {
+          id: Number.parseInt(parts[0], 10),
+          prefId: Number.parseInt(parts[1], 10),
+          ja: parts[2],
+          en: parts[3]
+        };
+        this.citiesById.set(city.id, city);
+        const byPref = this.citiesByPrefId.get(city.prefId) ?? [];
+        byPref.push(city);
+        this.citiesByPrefId.set(city.prefId, byPref);
+        const byJa = this.citiesByJa.get(city.ja) ?? [];
+        byJa.push(city);
+        this.citiesByJa.set(city.ja, byJa);
+        const enKey = normalizeEnToken(city.en);
+        const byEn = this.citiesByEn.get(enKey) ?? [];
+        byEn.push(city);
+        this.citiesByEn.set(enKey, byEn);
+        const bareEn = enKey.replace(/-(?:ku|shi|cho|machi|mura|son)$/, "");
+        if (bareEn && bareEn !== enKey && !enKey.includes(",")) {
+          const byBare = this.citiesByEn.get(bareEn) ?? [];
+          byBare.push(city);
+          this.citiesByEn.set(bareEn, byBare);
+        }
+      } else if (section === "T" && parts.length >= 4) {
+        const town = {
+          zip7: parts[0],
+          cityId: Number.parseInt(parts[1], 10),
+          ja: parts[2],
+          en: parts[3]
+        };
+        const byZip = this.townsByZip.get(town.zip7) ?? [];
+        byZip.push(town);
+        this.townsByZip.set(town.zip7, byZip);
+        const byCity = this.townsByCityId.get(town.cityId) ?? [];
+        byCity.push(town);
+        this.townsByCityId.set(town.cityId, byCity);
+      }
+    }
+    for (const list of this.citiesByPrefId.values()) {
+      list.sort((a, b) => b.ja.length - a.ja.length);
+    }
+    for (const list of this.townsByCityId.values()) {
+      list.sort((a, b) => b.ja.length - a.ja.length);
+    }
+  }
+  buildOutput(params) {
+    const { input, detectedInputLang, zip7, pref, city, town, restJa = "", restEn, country } = params;
+    const formattedZip = formatJpZip(zip7);
+    const jaAddr = [pref?.ja, city?.ja, town?.ja, restJa].filter(Boolean).join("");
+    const jaWithZip = formattedZip && jaAddr ? `\u3012${formattedZip} ${jaAddr}` : jaAddr;
+    const blockEn = restEn !== void 0 ? restEn : formatBlockEn(restJa);
+    const enMainParts = [];
+    if (blockEn && town?.en) {
+      enMainParts.push(`${blockEn} ${town.en}`);
+    } else if (blockEn) {
+      enMainParts.push(blockEn);
+    } else if (town?.en) {
+      enMainParts.push(town.en);
+    }
+    if (city?.en) enMainParts.push(city.en);
+    if (pref?.en) {
+      enMainParts.push(formattedZip ? `${pref.en} ${formattedZip}` : pref.en);
+    }
+    const enNoCountry = enMainParts.join(", ");
+    const enFull = enNoCountry && country ? `${enNoCountry}, ${country}` : enNoCountry;
+    const zhParts = {};
+    if (pref?.ja) zhParts.city = pref.ja;
+    if (city?.ja) zhParts.district = city.ja;
+    if (town?.ja) zhParts.road = town.ja;
+    if (restJa) zhParts.number = restJa;
+    return {
+      country: "JP",
+      input,
+      detectedInputLang,
+      zipcode: formattedZip,
+      zipcode3: zip7.length >= 3 ? zip7.slice(0, 3) : "",
+      zipcode6: "",
+      zipcode7: zip7.length === 7 ? zip7 : "",
+      resolution: zip7.length === 7 ? "seven-digit" : pref || city ? "prefix" : "none",
+      source: zip7.length === 7 || pref || city ? "jp-postal" : "none",
+      chineseAddress: jaAddr,
+      chineseAddressWithZip: jaWithZip,
+      englishAddress: enFull,
+      englishAddressNoCountry: enNoCountry,
+      englishComplete: Boolean(enNoCountry && pref),
+      untranslated: [],
+      zhParts,
+      enParts: {
+        city: pref?.en,
+        district: city?.en,
+        road: town?.en,
+        number: blockEn || void 0,
+        zipcode: formattedZip || void 0
+      },
+      googleMapsUrl: buildGoogleMapsUrl(jaWithZip || enFull || input)
+    };
+  }
+  resolve(rawInput, options = {}) {
+    const input = rawInput.trim();
+    const jpCountry = options.country === null ? null : options.country === void 0 || options.country === "Taiwan (R.O.C.)" ? "Japan" : options.country;
+    const pureZip = JP_ZIP_ONLY_RE.exec(input);
+    if (pureZip) {
+      const zip7 = `${pureZip[1]}${pureZip[2]}`;
+      const hits = this.townsByZip.get(zip7);
+      if (hits && hits.length > 0) {
+        const town2 = hits[0];
+        const city2 = this.citiesById.get(town2.cityId);
+        const pref2 = city2 ? this.prefsById.get(city2.prefId) : void 0;
+        return this.buildOutput({
+          input,
+          detectedInputLang: "zip",
+          zip7,
+          pref: pref2,
+          city: city2,
+          town: town2,
+          country: jpCountry
+        });
+      }
+      return this.buildOutput({
+        input,
+        detectedInputLang: "zip",
+        zip7: "",
+        country: jpCountry
+      });
+    }
+    if (!/[\u4e00-\u9fff\u3040-\u30ff]/.test(input)) {
+      return this.resolveEnglish(input, jpCountry);
+    }
+    const norm = normalizeJpText(input);
+    let zipHint = "";
+    const zipMatch = JP_ZIP_IN_TEXT_RE.exec(norm);
+    if (zipMatch) {
+      zipHint = zipMatch[1] ? `${zipMatch[1]}${zipMatch[2]}` : `${zipMatch[3]}${zipMatch[4]}`;
+    }
+    let rest = norm.replace(/〒?\s*\d{3}-?\d{4}\s*/g, "").replace(/^日本\s*/, "").replace(/\s+/g, "").trim();
+    let pref;
+    for (const [prefJa, p] of this.prefsByJa.entries()) {
+      if (rest.startsWith(prefJa)) {
+        pref = p;
+        rest = rest.slice(prefJa.length);
+        break;
+      }
+    }
+    let city;
+    if (pref) {
+      const candidates = this.citiesByPrefId.get(pref.id) ?? [];
+      for (const c of candidates) {
+        if (rest.startsWith(c.ja)) {
+          city = c;
+          rest = rest.slice(c.ja.length);
+          break;
+        }
+      }
+    } else {
+      let bestCity;
+      for (const [cityJa, list] of this.citiesByJa.entries()) {
+        if (rest.startsWith(cityJa) && (!bestCity || cityJa.length > bestCity.ja.length)) {
+          bestCity = list[0];
+        }
+      }
+      if (bestCity) {
+        city = bestCity;
+        pref = this.prefsById.get(bestCity.prefId);
+        rest = rest.slice(bestCity.ja.length);
+      }
+    }
+    let town;
+    let resolvedZip = "";
+    if (city) {
+      const towns = this.townsByCityId.get(city.id) ?? [];
+      for (const t of towns) {
+        if (t.ja && rest.startsWith(t.ja)) {
+          town = t;
+          resolvedZip = t.zip7;
+          rest = rest.slice(t.ja.length);
+          break;
+        }
+      }
+      if (!town) {
+        const defaultTown = towns.find((t) => t.ja === "");
+        if (defaultTown) {
+          resolvedZip = defaultTown.zip7;
+        }
+      }
+    }
+    if (!resolvedZip && zipHint && this.townsByZip.has(zipHint)) {
+      const hit = this.townsByZip.get(zipHint)[0];
+      town = town ?? hit;
+      city = city ?? this.citiesById.get(hit.cityId);
+      pref = pref ?? (city ? this.prefsById.get(city.prefId) : void 0);
+      resolvedZip = zipHint;
+    }
+    return this.buildOutput({
+      input,
+      detectedInputLang: "ja",
+      zip7: resolvedZip,
+      pref,
+      city,
+      town,
+      restJa: rest,
+      country: jpCountry
+    });
+  }
+  resolveEnglish(input, jpCountry) {
+    let text = input.replace(/,?\s*Japan\s*$/i, "").trim();
+    let zipHint = "";
+    const zipMatch = text.match(/(?:^|[\s,])(\d{3})-?(\d{4})(?=\s*$|\s*,)/);
+    if (zipMatch) {
+      zipHint = `${zipMatch[1]}${zipMatch[2]}`;
+      text = text.replace(zipMatch[0], " ").replace(/\s+,/g, ",").trim();
+    }
+    const segments = text.split(",").map((s) => s.trim()).filter(Boolean);
+    let pref;
+    let city;
+    const remaining = [];
+    for (let i = segments.length - 1; i >= 0; i--) {
+      const seg = segments[i];
+      const norm = normalizeEnToken(seg.replace(/\b\d{3}-?\d{4}\b/, "").trim());
+      if (!pref) {
+        const pHit = this.prefsByEn.get(norm);
+        if (pHit) {
+          pref = pHit;
+          continue;
+        }
+      }
+      if (!city) {
+        const prevSeg = i > 0 ? normalizeEnToken(segments[i - 1]) : "";
+        const compoundKey = prevSeg ? `${prevSeg} ${norm}` : "";
+        const compoundHit = compoundKey ? this.citiesByEn.get(compoundKey) : void 0;
+        if (compoundHit && compoundHit.length > 0) {
+          city = pref ? compoundHit.find((c) => c.prefId === pref.id) ?? compoundHit[0] : compoundHit[0];
+          pref = pref ?? this.prefsById.get(city.prefId);
+          i--;
+          continue;
+        }
+        const cHits = this.citiesByEn.get(norm);
+        if (cHits && cHits.length > 0) {
+          city = pref ? cHits.find((c) => c.prefId === pref.id) ?? cHits[0] : cHits[0];
+          pref = pref ?? this.prefsById.get(city.prefId);
+          continue;
+        }
+      }
+      remaining.unshift(seg);
+    }
+    let town;
+    let blockRest = "";
+    if (city && remaining.length > 0) {
+      const towns = this.townsByCityId.get(city.id) ?? [];
+      for (const seg of remaining) {
+        const numLead = /^(\d+(?:-\d+)*(?:\s*[A-Za-z0-9#-]*)?)\s+(.+)$/.exec(seg);
+        const numTrail = /^([A-Za-z\s-]+?)\s+(\d+(?:-\d+)*)$/.exec(seg);
+        const candidatesToTry = [
+          { townStr: seg, numStr: "" },
+          ...numLead ? [{ townStr: numLead[2], numStr: numLead[1] }] : [],
+          ...numTrail ? [{ townStr: numTrail[1], numStr: numTrail[2] }] : []
+        ];
+        for (const cand of candidatesToTry) {
+          const normTown = normalizeEnToken(cand.townStr).replace(/[\s-]/g, "");
+          const hit = towns.find(
+            (t) => t.en && normalizeEnToken(t.en).replace(/[\s-]/g, "") === normTown
+          );
+          if (hit) {
+            town = hit;
+            if (cand.numStr) blockRest = cand.numStr;
+            break;
+          }
+        }
+        if (town) break;
+      }
+      if (!blockRest && remaining.length > 1) {
+        const numSeg = remaining.find((s) => /^\d+(?:-\d+)*$/.test(s.trim()));
+        if (numSeg) blockRest = numSeg.trim();
+      }
+    }
+    let resolvedZip = town?.zip7 ?? "";
+    if (!resolvedZip && zipHint && this.townsByZip.has(zipHint)) {
+      const hit = this.townsByZip.get(zipHint)[0];
+      town = town ?? hit;
+      city = city ?? this.citiesById.get(hit.cityId);
+      pref = pref ?? (city ? this.prefsById.get(city.prefId) : void 0);
+      resolvedZip = zipHint;
+    }
+    return this.buildOutput({
+      input,
+      detectedInputLang: "en",
+      zip7: resolvedZip,
+      pref,
+      city,
+      town,
+      restJa: blockRest,
+      restEn: blockRest,
+      country: jpCountry
+    });
+  }
+};
+
 // src/core/tsv.ts
 function decodePackedTsv(tsv) {
   const entries = [];
@@ -1449,6 +1854,7 @@ var ZipcodeEngine = class {
   translator;
   reverseIndex;
   zip3Map;
+  japanEngine;
   constructor(data) {
     this.zipcode = new Zipcode({
       gradualTsv: data.gradualTsv,
@@ -1463,12 +1869,14 @@ var ZipcodeEngine = class {
     });
     this.reverseIndex = buildReverseIndex(data.districtTsv, data.roadTsv, data.mailboxTsv);
     this.zip3Map = buildZip3Map(data.districtTsv, this.zipcode);
+    this.japanEngine = data.jpPostalTsv ? new JapanPostalEngine(data.jpPostalTsv) : null;
   }
   resolve(rawInput, options = {}) {
     const input = rawInput.trim();
     const country = options.country === void 0 ? "Taiwan (R.O.C.)" : options.country;
     if (!input) {
       return {
+        country: "TW",
         input: "",
         detectedInputLang: "zh",
         zipcode: "",
@@ -1492,6 +1900,7 @@ var ZipcodeEngine = class {
       if (!gmaps.extractedQuery) {
         const fallbackMapsUrl = gmaps.coordinates ? buildGoogleMapsUrl(`${gmaps.coordinates.lat},${gmaps.coordinates.lng}`) : gmaps.sourceUrl ?? "";
         return {
+          country: "TW",
           input,
           detectedInputLang: "gmaps",
           zipcode: "",
@@ -1524,6 +1933,9 @@ var ZipcodeEngine = class {
         googleMapsUrl: inner.googleMapsUrl || buildGoogleMapsUrl(gmaps.extractedQuery) || (gmaps.sourceUrl ?? "")
       };
     }
+    if (this.japanEngine && looksLikeJapanInput(input)) {
+      return this.japanEngine.resolve(input, options);
+    }
     const detectedInputLang = detectInputLanguage(input);
     if (detectedInputLang === "zip") {
       const zip3 = input.slice(0, 3);
@@ -1533,6 +1945,7 @@ var ZipcodeEngine = class {
         const enNoCountry = `${hit.enDistrict}, ${hit.enCity} ${input}`;
         const enFull = country ? `${enNoCountry}, ${country}` : enNoCountry;
         return {
+          country: "TW",
           input,
           detectedInputLang: "zip",
           zipcode: input,
@@ -1568,6 +1981,7 @@ var ZipcodeEngine = class {
       const translated2 = zhCandidate ? this.translator.translate(zhCandidate, { zipcode: effectiveZip || void 0, country }) : { english: "", parts: {}, untranslated: [], complete: false };
       const translatedNoCountry2 = zhCandidate ? this.translator.translate(zhCandidate, { zipcode: effectiveZip || void 0, country: null }) : { english: "", parts: {}, untranslated: [], complete: false };
       return {
+        country: "TW",
         input,
         detectedInputLang: "en",
         zipcode: resolvedZip || effectiveZip,
@@ -1624,6 +2038,7 @@ var ZipcodeEngine = class {
       country: null
     });
     return {
+      country: "TW",
       input,
       detectedInputLang: "zh",
       zipcode: rawZip,
@@ -1662,19 +2077,30 @@ function loadBrowserEngine(options = {}) {
     }
     return res.text();
   };
+  const loadOptionalText = async (file) => {
+    try {
+      const res = await fetchFn(`${base}/${file}`, { signal: options.signal });
+      if (!res.ok) return void 0;
+      return res.text();
+    } catch {
+      return void 0;
+    }
+  };
   const promise = Promise.all([
     loadText("gradual.tsv"),
     loadText("precise.tsv"),
     loadText("mailbox.tsv"),
     loadText("road_en.tsv"),
-    loadText("district_en.tsv")
-  ]).then(([gradualTsv, preciseTsv, mailboxTsv, roadTsv, districtTsv]) => {
+    loadText("district_en.tsv"),
+    loadOptionalText("jp_postal.tsv")
+  ]).then(([gradualTsv, preciseTsv, mailboxTsv, roadTsv, districtTsv, jpPostalTsv]) => {
     return new ZipcodeEngine({
       gradualTsv,
       preciseTsv,
       mailboxTsv,
       roadTsv,
-      districtTsv
+      districtTsv,
+      jpPostalTsv
     });
   });
   if (!options.basePath && !options.signal && !options.fetch) {

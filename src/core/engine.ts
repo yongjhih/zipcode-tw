@@ -1,6 +1,7 @@
 import { Zipcode, normalize } from 'tw-address-tools/browser';
 import { Translator } from 'tw-address-tools/translate';
 import { buildGoogleMapsUrl, parseGoogleMapsInput } from './googleMaps.ts';
+import { JapanPostalEngine, looksLikeJapanInput } from './japan.ts';
 import { buildReverseIndex, parseAndReverseEnglishAddress, type ReverseIndex } from './reverseIndex.ts';
 import { decodePackedTsv } from './tsv.ts';
 import type {
@@ -118,6 +119,7 @@ export class ZipcodeEngine {
   readonly translator: Translator;
   readonly reverseIndex: ReverseIndex;
   readonly zip3Map: Map<string, { zhCity: string; zhDistrict: string; enDistrict: string; enCity: string }>;
+  readonly japanEngine: JapanPostalEngine | null;
 
   constructor(data: EngineData) {
     this.zipcode = new Zipcode({
@@ -133,6 +135,7 @@ export class ZipcodeEngine {
     });
     this.reverseIndex = buildReverseIndex(data.districtTsv, data.roadTsv, data.mailboxTsv);
     this.zip3Map = buildZip3Map(data.districtTsv, this.zipcode);
+    this.japanEngine = data.jpPostalTsv ? new JapanPostalEngine(data.jpPostalTsv) : null;
   }
 
   resolve(rawInput: string, options: ResolveOptions = {}): AddressLookupOutput {
@@ -141,6 +144,7 @@ export class ZipcodeEngine {
 
     if (!input) {
       return {
+        country: 'TW',
         input: '',
         detectedInputLang: 'zh',
         zipcode: '',
@@ -168,6 +172,7 @@ export class ZipcodeEngine {
           ? buildGoogleMapsUrl(`${gmaps.coordinates.lat},${gmaps.coordinates.lng}`)
           : (gmaps.sourceUrl ?? '');
         return {
+          country: 'TW',
           input,
           detectedInputLang: 'gmaps',
           zipcode: '',
@@ -205,6 +210,11 @@ export class ZipcodeEngine {
       };
     }
 
+    // 0.5. Route Japan addresses & 7-digit postal codes to JapanPostalEngine
+    if (this.japanEngine && looksLikeJapanInput(input)) {
+      return this.japanEngine.resolve(input, options);
+    }
+
     const detectedInputLang = detectInputLanguage(input);
 
     // 1. Pure 3-digit or 6-digit ZIP code lookup
@@ -216,6 +226,7 @@ export class ZipcodeEngine {
         const enNoCountry = `${hit.enDistrict}, ${hit.enCity} ${input}`;
         const enFull = country ? `${enNoCountry}, ${country}` : enNoCountry;
         return {
+          country: 'TW',
           input,
           detectedInputLang: 'zip',
           zipcode: input,
@@ -267,6 +278,7 @@ export class ZipcodeEngine {
         : { english: '', parts: {}, untranslated: [], complete: false };
 
       return {
+        country: 'TW',
         input,
         detectedInputLang: 'en',
         zipcode: resolvedZip || effectiveZip,
@@ -333,6 +345,7 @@ export class ZipcodeEngine {
     });
 
     return {
+      country: 'TW',
       input,
       detectedInputLang: 'zh',
       zipcode: rawZip,

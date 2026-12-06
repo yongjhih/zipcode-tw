@@ -1,8 +1,9 @@
 import type { TranslationParts } from 'tw-address-tools/translate';
 
-export type InputLanguage = 'zh' | 'en' | 'zip' | 'gmaps';
-export type LookupResolution = 'six-digit' | 'three-digit' | 'prefix' | 'none';
-export type LookupSource = 'precise' | 'gradual' | 'mailbox' | 'zip-table' | 'none';
+export type CountryCode = 'TW' | 'JP';
+export type InputLanguage = 'zh' | 'ja' | 'en' | 'zip' | 'gmaps';
+export type LookupResolution = 'seven-digit' | 'six-digit' | 'three-digit' | 'prefix' | 'none';
+export type LookupSource = 'precise' | 'gradual' | 'mailbox' | 'zip-table' | 'jp-postal' | 'none';
 
 export interface ChineseAddressParts {
   city?: string;
@@ -22,11 +23,13 @@ export interface ChineseAddressParts {
 }
 
 export interface AddressLookupOutput {
+  country: CountryCode;
   input: string;
   detectedInputLang: InputLanguage;
   zipcode: string;
   zipcode3: string;
   zipcode6: string;
+  zipcode7?: string;
   resolution: LookupResolution;
   source: LookupSource;
   chineseAddress: string;
@@ -52,6 +55,7 @@ export interface EngineData {
   mailboxTsv: string;
   roadTsv: string;
   districtTsv: string;
+  jpPostalTsv?: string;
 }
 
 export interface ResolveOptions {

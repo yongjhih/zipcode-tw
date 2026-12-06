@@ -105,7 +105,7 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
     return JSON.stringify(res, null, 2);
   }
   if (opts.zipOnly) {
-    return res.zipcode6 || res.zipcode3 || res.zipcode || '';
+    return res.zipcode6 || res.zipcode || res.zipcode3 || '';
   }
   if (opts.enOnly) {
     return opts.noCountry ? res.englishAddressNoCountry : res.englishAddress;
@@ -116,13 +116,14 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
   if (opts.mapsOnly) {
     return res.googleMapsUrl;
   }
+  const localLabel = res.country === 'JP' ? '日文地址' : '中文地址';
   if (opts.markdown) {
     const en = opts.noCountry ? res.englishAddressNoCountry : res.englishAddress;
     return [
       '| 欄位 (Field) | 結果 (Result) |',
       '| --- | --- |',
-      `| 郵遞區號 (ZIP) | \`${res.zipcode || '—'}\` (${res.resolution}) |`,
-      `| 中文地址 (Chinese) | ${res.chineseAddressWithZip || '—'} |`,
+      `| 郵遞區號 (ZIP) | \`${res.zipcode || '—'}\` (${res.country} · ${res.resolution}) |`,
+      `| ${localLabel} (${res.country === 'JP' ? 'Japanese' : 'Chinese'}) | ${res.chineseAddressWithZip || '—'} |`,
       `| 英文地址 (English) | ${en || '—'} |`,
       `| Google Maps | ${res.googleMapsUrl || '—'} |`,
     ].join('\n');
@@ -130,8 +131,8 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
 
   const en = opts.noCountry ? res.englishAddressNoCountry : res.englishAddress;
   const lines = [
-    `ZIP (${res.resolution}): ${res.zipcode || '—'}`,
-    `中文地址: ${res.chineseAddressWithZip || '—'}`,
+    `ZIP (${res.country} · ${res.resolution}): ${res.zipcode || '—'}`,
+    `${localLabel}: ${res.chineseAddressWithZip || '—'}`,
     `English : ${en || '—'}`,
     `Maps    : ${res.googleMapsUrl || '—'}`,
   ];
