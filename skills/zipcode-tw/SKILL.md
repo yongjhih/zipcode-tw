@@ -26,6 +26,11 @@ Offline Taiwan 3+3 postal code (`郵遞區號`) and bidirectional Chinese ↔ En
 # Extract a single field
 ./bin/zipcode-tw 臺北市大安區忠孝東路四段100號 --zip
 ./bin/zipcode-tw 臺北市大安區忠孝東路四段100號 --en --no-country
+./bin/zipcode-tw 臺北市信義區市府路1號 --maps
+
+# Paste a Google Maps URL (full URL or maps.app.goo.gl short link)
+./bin/zipcode-tw "https://www.google.com/maps/place/臺北市信義區市府路1號/@25.0375,121.5637,17z" --json
+./bin/zipcode-tw "https://maps.app.goo.gl/..." --markdown
 ```
 
 If `dist/cli.mjs` has not been built yet:

@@ -1,4 +1,5 @@
 import readline from 'node:readline';
+import { expandGoogleMapsShortUrl, isShortGoogleMapsUrl } from '../core/googleMaps.ts';
 import { getNodeEngine } from '../core/node.ts';
 import type { AddressLookupOutput } from '../core/types.ts';
 
@@ -8,6 +9,7 @@ interface CliOptions {
   zipOnly: boolean;
   enOnly: boolean;
   zhOnly: boolean;
+  mapsOnly: boolean;
   noCountry: boolean;
   interactive: boolean;
   help: boolean;
@@ -18,13 +20,15 @@ function printHelp(): void {
   console.log(`zipcode-tw — Taiwan 3+3 postal code & bidirectional Chinese/English address CLI
 
 Usage:
-  zipcode-tw <address or zipcode> [options]
+  zipcode-tw <address, zipcode, or Google Maps URL> [options]
   zipcode-tw -i
 
 Examples:
   zipcode-tw 臺北市信義區市府路1號
   zipcode-tw 松江路100號 --json
   zipcode-tw "No. 1, Shifu Rd., Xinyi Dist., Taipei City" --markdown
+  zipcode-tw "https://www.google.com/maps/place/臺北市信義區市府路1號/@25.0375,121.5637,17z"
+  zipcode-tw "https://maps.app.goo.gl/..." --json
   zipcode-tw 110
   zipcode-tw 基隆愛三路郵局第5號信箱 --zip
 
@@ -34,6 +38,7 @@ Options:
   --zip            Output resolved ZIP code only
   --en             Output English address only
   --zh             Output standardized Chinese address only
+  --maps           Output Google Maps URL only
   --no-country     Omit trailing "Taiwan (R.O.C.)" in English address
   -i, --interactive Interactive REPL mode
   -h, --help       Show this help message`);
@@ -46,6 +51,7 @@ function parseArgs(argv: string[]): CliOptions {
     zipOnly: false,
     enOnly: false,
     zhOnly: false,
+    mapsOnly: false,
     noCountry: false,
     interactive: false,
     help: false,
@@ -70,6 +76,9 @@ function parseArgs(argv: string[]): CliOptions {
         break;
       case '--zh':
         opts.zhOnly = true;
+        break;
+      case '--maps':
+        opts.mapsOnly = true;
         break;
       case '--no-country':
         opts.noCountry = true;
@@ -104,6 +113,9 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
   if (opts.zhOnly) {
     return res.chineseAddressWithZip || res.chineseAddress;
   }
+  if (opts.mapsOnly) {
+    return res.googleMapsUrl;
+  }
   if (opts.markdown) {
     const en = opts.noCountry ? res.englishAddressNoCountry : res.englishAddress;
     return [
@@ -112,6 +124,7 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
       `| 郵遞區號 (ZIP) | \`${res.zipcode || '—'}\` (${res.resolution}) |`,
       `| 中文地址 (Chinese) | ${res.chineseAddressWithZip || '—'} |`,
       `| 英文地址 (English) | ${en || '—'} |`,
+      `| Google Maps | ${res.googleMapsUrl || '—'} |`,
     ].join('\n');
   }
 
@@ -120,6 +133,7 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
     `ZIP (${res.resolution}): ${res.zipcode || '—'}`,
     `中文地址: ${res.chineseAddressWithZip || '—'}`,
     `English : ${en || '—'}`,
+    `Maps    : ${res.googleMapsUrl || '—'}`,
   ];
   if (res.reverseCandidates && res.reverseCandidates.length > 1) {
     lines.push(`候選路名: ${res.reverseCandidates.join(' / ')}`);
@@ -127,15 +141,32 @@ function formatOutput(res: AddressLookupOutput, opts: CliOptions): string {
   return lines.join('\n');
 }
 
-function runInteractive(opts: CliOptions): void {
+async function resolveWithShortUrlExpansion(
+  rawQuery: string,
+  opts: CliOptions,
+): Promise<AddressLookupOutput> {
   const engine = getNodeEngine();
+  let effectiveQuery = rawQuery;
+  if (isShortGoogleMapsUrl(rawQuery)) {
+    try {
+      effectiveQuery = await expandGoogleMapsShortUrl(rawQuery);
+    } catch {
+      // Offline or network failure: fall back to raw short URL
+    }
+  }
+  return engine.resolve(effectiveQuery, {
+    country: opts.noCountry ? null : 'Taiwan (R.O.C.)',
+  });
+}
+
+function runInteractive(opts: CliOptions): void {
   const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
     prompt: 'zipcode-tw> ',
   });
 
-  console.log('zipcode-tw interactive mode (type an address or ZIP, or "exit" to quit)');
+  console.log('zipcode-tw interactive mode (type an address, ZIP, or Google Maps URL, or "exit" to quit)');
   rl.prompt();
   rl.on('line', (line) => {
     const q = line.trim();
@@ -147,14 +178,15 @@ function runInteractive(opts: CliOptions): void {
       rl.prompt();
       return;
     }
-    const res = engine.resolve(q, { country: opts.noCountry ? null : 'Taiwan (R.O.C.)' });
-    console.log(formatOutput(res, opts));
-    console.log('');
-    rl.prompt();
+    void resolveWithShortUrlExpansion(q, opts).then((res) => {
+      console.log(formatOutput(res, opts));
+      console.log('');
+      rl.prompt();
+    });
   });
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
     printHelp();
@@ -172,11 +204,8 @@ function main(): void {
     return;
   }
 
-  const engine = getNodeEngine();
-  const res = engine.resolve(opts.query, {
-    country: opts.noCountry ? null : 'Taiwan (R.O.C.)',
-  });
+  const res = await resolveWithShortUrlExpansion(opts.query, opts);
   console.log(formatOutput(res, opts));
 }
 
-main();
+void main();

@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { loadBrowserEngine, type AddressLookupOutput, type ZipcodeEngine } from './core/index.ts';
+import {
+  loadBrowserEngine,
+  parseGoogleMapsInput,
+  type AddressLookupOutput,
+  type ZipcodeEngine,
+} from './core/index.ts';
 import { detectInitialLang, TRANSLATIONS, type UiLang } from './i18n/translations.ts';
 import { CopyButton } from './components/CopyButton.tsx';
 import {
   ChevronIcon,
   ClearIcon,
   LinkIcon,
+  MapPinIcon,
   MoonIcon,
   PasteIcon,
   PostalMarkIcon,
@@ -123,22 +129,31 @@ export function App() {
 
   const batchTsv = useMemo(() => {
     if (batchResults.length === 0) return '';
-    const header = [t.batchColInput, t.batchColZip, t.batchColZh, t.batchColEn].join('\t');
+    const header = [t.batchColInput, t.batchColZip, t.batchColZh, t.batchColEn, 'Google Maps'].join('\t');
     const rows = batchResults.map((r) => [
       r.input,
       r.zipcode6 || r.zipcode3 || r.zipcode,
       includeZipInZh ? r.chineseAddressWithZip : r.chineseAddress,
       includeCountry ? r.englishAddress : r.englishAddressNoCountry,
+      r.googleMapsUrl,
     ].join('\t'));
     return [header, ...rows].join('\n');
   }, [batchResults, t, includeZipInZh, includeCountry]);
+
+  const normalizePastedSingle = useCallback((raw: string): string => {
+    const parsed = parseGoogleMapsInput(raw);
+    if (parsed.isGoogleMapsUrl && parsed.extractedQuery && raw.includes('\n')) {
+      return parsed.extractedQuery;
+    }
+    return raw.replace(/\s+/g, ' ').trim();
+  }, []);
 
   const handlePaste = useCallback(async () => {
     try {
       const text = await navigator.clipboard.readText();
       if (text) {
         if (tab === 'single') {
-          setQuery(text.replace(/\s+/g, ' ').trim());
+          setQuery(normalizePastedSingle(text));
           inputRef.current?.focus();
         } else {
           setBatchText(text);
@@ -147,7 +162,7 @@ export function App() {
     } catch {
       inputRef.current?.focus();
     }
-  }, [tab]);
+  }, [tab, normalizePastedSingle]);
 
   const shareUrl = useMemo(() => {
     const url = new URL(window.location.href);
@@ -158,6 +173,7 @@ export function App() {
 
   const modeBadgeLabel = useMemo(() => {
     if (!result) return '';
+    if (result.detectedInputLang === 'gmaps') return t.modeGmaps;
     if (result.detectedInputLang === 'en') return t.modeEn;
     if (result.detectedInputLang === 'zip') return t.modeZip;
     return t.modeZh;
@@ -310,6 +326,16 @@ export function App() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  onPaste={(e) => {
+                    const pasted = e.clipboardData.getData('text');
+                    if (pasted && pasted.includes('\n')) {
+                      const parsed = parseGoogleMapsInput(pasted);
+                      if (parsed.isGoogleMapsUrl && parsed.extractedQuery) {
+                        e.preventDefault();
+                        setQuery(parsed.extractedQuery);
+                      }
+                    }
+                  }}
                   placeholder={t.inputPlaceholder}
                   autoComplete="off"
                   spellCheck={false}
@@ -423,8 +449,50 @@ export function App() {
                         variant="ghost"
                         icon={<LinkIcon size={14} />}
                       />
+                      {result.googleMapsUrl && (
+                        <a
+                          href={result.googleMapsUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-default btn-link"
+                        >
+                          <MapPinIcon size={14} />
+                          <span>{t.openGoogleMaps}</span>
+                        </a>
+                      )}
+                      {result.googleMapsUrl && (
+                        <CopyButton
+                          text={result.googleMapsUrl}
+                          label={t.copyGoogleMaps}
+                          copiedLabel={t.copied}
+                          variant="ghost"
+                        />
+                      )}
                     </div>
                   </div>
+
+                  {result.fromGoogleMapsUrl && result.googleMapsExtractedQuery && (
+                    <p className="gmaps-meta">
+                      <MapPinIcon size={13} />
+                      <span>{t.gmapsExtractedLabel}: <strong>{result.googleMapsExtractedQuery}</strong></span>
+                    </p>
+                  )}
+
+                  {result.googleMapsShortUrl && (
+                    <p className="inline-warning">
+                      {t.gmapsShortUrlNotice}{' '}
+                      <a href={result.googleMapsShortUrl} target="_blank" rel="noreferrer">
+                        {t.gmapsOpenShortUrl}
+                      </a>
+                    </p>
+                  )}
+
+                  {result.fromGoogleMapsUrl && !result.googleMapsExtractedQuery && !result.googleMapsShortUrl && result.googleMapsCoordinates && (
+                    <p className="inline-warning">
+                      {t.gmapsCoordsOnlyNotice}{' '}
+                      <code>{result.googleMapsCoordinates.lat}, {result.googleMapsCoordinates.lng}</code>
+                    </p>
+                  )}
 
                   <div className="zip-display">
                     {result.zipcode ? (

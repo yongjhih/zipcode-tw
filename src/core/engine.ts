@@ -1,5 +1,6 @@
 import { Zipcode, normalize } from 'tw-address-tools/browser';
 import { Translator } from 'tw-address-tools/translate';
+import { buildGoogleMapsUrl, parseGoogleMapsInput } from './googleMaps.ts';
 import { buildReverseIndex, parseAndReverseEnglishAddress, type ReverseIndex } from './reverseIndex.ts';
 import { decodePackedTsv } from './tsv.ts';
 import type {
@@ -155,6 +156,52 @@ export class ZipcodeEngine {
         untranslated: [],
         zhParts: {},
         enParts: {},
+        googleMapsUrl: '',
+      };
+    }
+
+    // 0. Check if input is (or contains) a Google Maps URL
+    const gmaps = parseGoogleMapsInput(input);
+    if (gmaps.isGoogleMapsUrl) {
+      if (!gmaps.extractedQuery) {
+        const fallbackMapsUrl = gmaps.coordinates
+          ? buildGoogleMapsUrl(`${gmaps.coordinates.lat},${gmaps.coordinates.lng}`)
+          : (gmaps.sourceUrl ?? '');
+        return {
+          input,
+          detectedInputLang: 'gmaps',
+          zipcode: '',
+          zipcode3: '',
+          zipcode6: '',
+          resolution: 'none',
+          source: 'none',
+          chineseAddress: '',
+          chineseAddressWithZip: '',
+          englishAddress: '',
+          englishAddressNoCountry: '',
+          englishComplete: false,
+          untranslated: [],
+          zhParts: {},
+          enParts: {},
+          googleMapsUrl: fallbackMapsUrl,
+          fromGoogleMapsUrl: true,
+          googleMapsShortUrl: gmaps.isShortUrl ? gmaps.sourceUrl : undefined,
+          googleMapsCoordinates: gmaps.coordinates,
+        };
+      }
+
+      const inner = this.resolve(gmaps.extractedQuery, options);
+      return {
+        ...inner,
+        input,
+        detectedInputLang: 'gmaps',
+        fromGoogleMapsUrl: true,
+        googleMapsExtractedQuery: gmaps.extractedQuery,
+        googleMapsCoordinates: gmaps.coordinates,
+        googleMapsUrl:
+          inner.googleMapsUrl ||
+          buildGoogleMapsUrl(gmaps.extractedQuery) ||
+          (gmaps.sourceUrl ?? ''),
       };
     }
 
@@ -184,6 +231,7 @@ export class ZipcodeEngine {
           untranslated: [],
           zhParts: { city: hit.zhCity, district: hit.zhDistrict },
           enParts: { city: hit.enCity, district: hit.enDistrict, zipcode: input },
+          googleMapsUrl: buildGoogleMapsUrl(`${input} ${zhAddr}`),
         };
       }
     }
@@ -236,6 +284,11 @@ export class ZipcodeEngine {
         enParts: translated.parts,
         reverseCandidates: reversed.candidates.length > 0 ? reversed.candidates : undefined,
         inputZipcodeHint: reversed.inputZipcodeHint,
+        googleMapsUrl: buildGoogleMapsUrl(
+          (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) ||
+            translated.english ||
+            input,
+        ),
       };
     }
 
@@ -296,6 +349,11 @@ export class ZipcodeEngine {
       zhParts: parsedZhParts,
       enParts: translated.parts,
       inputZipcodeHint,
+      googleMapsUrl: buildGoogleMapsUrl(
+        (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) ||
+          translated.english ||
+          stripped,
+      ),
     };
   }
 }

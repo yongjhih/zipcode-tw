@@ -921,6 +921,169 @@ function formatEnglish(parts, country = DEFAULT_COUNTRY) {
   return fields.join(", ");
 }
 
+// src/core/googleMaps.ts
+var GOOGLE_MAPS_HOST_RE = /^(?:(?:www|maps)\.)?google\.[a-z.]{2,6}$/i;
+var SHORT_MAPS_HOST_RE = /^(?:maps\.app\.goo\.gl|goo\.gl)$/i;
+var COORDS_ONLY_RE = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/;
+var AT_COORDS_RE = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/;
+var URL_IN_TEXT_RE = /https?:\/\/[^\s<>]+/i;
+var TAIWAN_ADDR_HINT_RE = /(?:[縣市區鄉鎮路街道段巷弄號樓]|郵局|信箱|\b(?:Rd\.?|St\.?|Sec\.?|Dist\.?|City|County|Taiwan)\b)/i;
+function safeDecode(segment) {
+  const replaced = segment.replace(/\+/g, " ");
+  try {
+    return decodeURIComponent(replaced).trim();
+  } catch {
+    return replaced.trim();
+  }
+}
+function buildGoogleMapsUrl(query) {
+  const trimmed = query.trim();
+  if (!trimmed) return "";
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;
+}
+function isShortGoogleMapsUrl(rawUrl) {
+  try {
+    const u = new URL(rawUrl.trim());
+    if (u.hostname.toLowerCase() === "maps.app.goo.gl") return true;
+    if (u.hostname.toLowerCase() === "goo.gl" && u.pathname.startsWith("/maps")) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+function isGoogleMapsUrl(u) {
+  if (SHORT_MAPS_HOST_RE.test(u.hostname)) {
+    return u.hostname.toLowerCase() === "maps.app.goo.gl" || u.pathname.startsWith("/maps");
+  }
+  if (!GOOGLE_MAPS_HOST_RE.test(u.hostname)) return false;
+  return u.hostname.toLowerCase().startsWith("maps.") || u.pathname.startsWith("/maps") || u.searchParams.has("q") || u.searchParams.has("query");
+}
+function parseGoogleMapsInput(rawInput) {
+  const trimmed = rawInput.trim();
+  if (!trimmed) {
+    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: "" };
+  }
+  const urlMatch = URL_IN_TEXT_RE.exec(trimmed);
+  if (!urlMatch) {
+    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };
+  }
+  const rawUrl = urlMatch[0];
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(rawUrl);
+  } catch {
+    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };
+  }
+  if (!isGoogleMapsUrl(parsedUrl)) {
+    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };
+  }
+  let coordinates;
+  const atMatch = AT_COORDS_RE.exec(parsedUrl.pathname);
+  if (atMatch) {
+    const lat = Number.parseFloat(atMatch[1]);
+    const lng = Number.parseFloat(atMatch[2]);
+    if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+      coordinates = { lat, lng };
+    }
+  }
+  const textWithoutUrl = trimmed.replace(rawUrl, "").trim();
+  if (textWithoutUrl) {
+    const lines = textWithoutUrl.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    let bestLine = "";
+    let bestScore = 0;
+    for (const line of lines) {
+      let score = 0;
+      if (/(?:[路街道段巷弄號樓]|郵局|信箱|\b(?:No\.?|Rd\.?|St\.?|Sec\.?|Ln\.?|Aly\.?)\b)/i.test(line)) score += 3;
+      if (/(?:[區鄉鎮]|\b(?:Dist\.?|Township)\b)/i.test(line)) score += 2;
+      if (/(?:[縣市]|\b(?:City|County|Taiwan)\b)/i.test(line)) score += 1;
+      if (/^\d{3,6}\s*/.test(line)) score += 2;
+      if (score > bestScore) {
+        bestScore = score;
+        bestLine = line;
+      }
+    }
+    if (bestLine && TAIWAN_ADDR_HINT_RE.test(bestLine)) {
+      return {
+        isGoogleMapsUrl: true,
+        isShortUrl: false,
+        sourceUrl: rawUrl,
+        extractedQuery: bestLine,
+        coordinates
+      };
+    }
+  }
+  if (isShortGoogleMapsUrl(rawUrl)) {
+    return {
+      isGoogleMapsUrl: true,
+      isShortUrl: true,
+      sourceUrl: rawUrl,
+      extractedQuery: "",
+      coordinates
+    };
+  }
+  for (const key of ["query", "q", "destination", "daddr"]) {
+    const val = parsedUrl.searchParams.get(key);
+    if (val) {
+      const decoded = safeDecode(val);
+      const coordMatch = COORDS_ONLY_RE.exec(decoded);
+      if (coordMatch) {
+        coordinates = {
+          lat: Number.parseFloat(coordMatch[1]),
+          lng: Number.parseFloat(coordMatch[2])
+        };
+      } else if (decoded) {
+        return {
+          isGoogleMapsUrl: true,
+          isShortUrl: false,
+          sourceUrl: rawUrl,
+          extractedQuery: decoded,
+          coordinates
+        };
+      }
+    }
+  }
+  const placeMatch = /\/maps\/(?:place|search)\/([^/]+)/i.exec(parsedUrl.pathname);
+  if (placeMatch?.[1]) {
+    const decoded = safeDecode(placeMatch[1]);
+    const coordMatch = COORDS_ONLY_RE.exec(decoded);
+    if (coordMatch) {
+      coordinates = {
+        lat: Number.parseFloat(coordMatch[1]),
+        lng: Number.parseFloat(coordMatch[2])
+      };
+    } else if (decoded && !decoded.startsWith("@") && !decoded.startsWith("data=")) {
+      return {
+        isGoogleMapsUrl: true,
+        isShortUrl: false,
+        sourceUrl: rawUrl,
+        extractedQuery: decoded,
+        coordinates
+      };
+    }
+  }
+  const dirMatch = /\/maps\/dir\/(.+)$/i.exec(parsedUrl.pathname);
+  if (dirMatch?.[1]) {
+    const segments = dirMatch[1].split("/").map((s) => safeDecode(s)).filter((s) => s && !s.startsWith("@") && !s.startsWith("data="));
+    const destination = segments[segments.length - 1];
+    if (destination && !COORDS_ONLY_RE.test(destination)) {
+      return {
+        isGoogleMapsUrl: true,
+        isShortUrl: false,
+        sourceUrl: rawUrl,
+        extractedQuery: destination,
+        coordinates
+      };
+    }
+  }
+  return {
+    isGoogleMapsUrl: true,
+    isShortUrl: false,
+    sourceUrl: rawUrl,
+    extractedQuery: "",
+    coordinates
+  };
+}
+
 // src/core/tsv.ts
 function decodePackedTsv(tsv) {
   const entries = [];
@@ -1320,7 +1483,45 @@ var ZipcodeEngine = class {
         englishComplete: false,
         untranslated: [],
         zhParts: {},
-        enParts: {}
+        enParts: {},
+        googleMapsUrl: ""
+      };
+    }
+    const gmaps = parseGoogleMapsInput(input);
+    if (gmaps.isGoogleMapsUrl) {
+      if (!gmaps.extractedQuery) {
+        const fallbackMapsUrl = gmaps.coordinates ? buildGoogleMapsUrl(`${gmaps.coordinates.lat},${gmaps.coordinates.lng}`) : gmaps.sourceUrl ?? "";
+        return {
+          input,
+          detectedInputLang: "gmaps",
+          zipcode: "",
+          zipcode3: "",
+          zipcode6: "",
+          resolution: "none",
+          source: "none",
+          chineseAddress: "",
+          chineseAddressWithZip: "",
+          englishAddress: "",
+          englishAddressNoCountry: "",
+          englishComplete: false,
+          untranslated: [],
+          zhParts: {},
+          enParts: {},
+          googleMapsUrl: fallbackMapsUrl,
+          fromGoogleMapsUrl: true,
+          googleMapsShortUrl: gmaps.isShortUrl ? gmaps.sourceUrl : void 0,
+          googleMapsCoordinates: gmaps.coordinates
+        };
+      }
+      const inner = this.resolve(gmaps.extractedQuery, options);
+      return {
+        ...inner,
+        input,
+        detectedInputLang: "gmaps",
+        fromGoogleMapsUrl: true,
+        googleMapsExtractedQuery: gmaps.extractedQuery,
+        googleMapsCoordinates: gmaps.coordinates,
+        googleMapsUrl: inner.googleMapsUrl || buildGoogleMapsUrl(gmaps.extractedQuery) || (gmaps.sourceUrl ?? "")
       };
     }
     const detectedInputLang = detectInputLanguage(input);
@@ -1346,7 +1547,8 @@ var ZipcodeEngine = class {
           englishComplete: true,
           untranslated: [],
           zhParts: { city: hit.zhCity, district: hit.zhDistrict },
-          enParts: { city: hit.enCity, district: hit.enDistrict, zipcode: input }
+          enParts: { city: hit.enCity, district: hit.enDistrict, zipcode: input },
+          googleMapsUrl: buildGoogleMapsUrl(`${input} ${zhAddr}`)
         };
       }
     }
@@ -1382,7 +1584,10 @@ var ZipcodeEngine = class {
         zhParts: reversed.zhParts,
         enParts: translated2.parts,
         reverseCandidates: reversed.candidates.length > 0 ? reversed.candidates : void 0,
-        inputZipcodeHint: reversed.inputZipcodeHint
+        inputZipcodeHint: reversed.inputZipcodeHint,
+        googleMapsUrl: buildGoogleMapsUrl(
+          (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) || translated2.english || input
+        )
       };
     }
     const prefixMatch = LEADING_PREFIX_RE.exec(input);
@@ -1434,7 +1639,10 @@ var ZipcodeEngine = class {
       untranslated: translated.untranslated,
       zhParts: parsedZhParts,
       enParts: translated.parts,
-      inputZipcodeHint
+      inputZipcodeHint,
+      googleMapsUrl: buildGoogleMapsUrl(
+        (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) || translated.english || stripped
+      )
     };
   }
 };

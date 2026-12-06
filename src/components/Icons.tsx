@@ -78,3 +78,12 @@ export function ChevronIcon({ size = 15 }: { size?: number }) {
     </svg>
   );
 }
+
+export function MapPinIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 21C15.5 17.2 19 13.9 19 9.8C19 6 15.9 3 12 3C8.1 3 5 6 5 9.8C5 13.9 8.5 17.2 12 21Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <circle cx="12" cy="9.8" r="2.4" stroke="currentColor" strokeWidth="1.75" />
+    </svg>
+  );
+}

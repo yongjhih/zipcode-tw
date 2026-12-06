@@ -25,6 +25,13 @@ export interface Translations {
   modeZh: string;
   modeEn: string;
   modeZip: string;
+  modeGmaps: string;
+  openGoogleMaps: string;
+  copyGoogleMaps: string;
+  gmapsExtractedLabel: string;
+  gmapsShortUrlNotice: string;
+  gmapsOpenShortUrl: string;
+  gmapsCoordsOnlyNotice: string;
   resSixDigit: string;
   resThreeDigit: string;
   resPrefix: string;
@@ -65,11 +72,11 @@ export interface Translations {
 export const TRANSLATIONS: Record<UiLang, Translations> = {
   'zh-TW': {
     title: '台灣 3+3 郵遞區號與中英地址查詢',
-    subtitle: '貼上完整地址、隨打片段、郵政信箱或英文地址，100% 離線即時推測 6 碼郵遞區號並雙向轉換中英文。',
+    subtitle: '貼上完整地址、隨打片段、郵政信箱、英文地址或 Google Maps 連結，100% 離線即時推測 6 碼郵遞區號並雙向轉換中英文。',
     tabSingle: '單筆即時查詢',
     tabBatch: '批次貼上',
-    inputLabel: '輸入台灣中文地址、英文地址或郵遞區號',
-    inputPlaceholder: '例如：臺北市信義區市府路1號、松江路100號，或 No. 1, Shifu Rd., Xinyi Dist., Taipei City',
+    inputLabel: '輸入台灣中文地址、英文地址、郵遞區號或 Google Maps 連結',
+    inputPlaceholder: '貼上地址或 Google Maps 連結，例如：臺北市信義區市府路1號、No. 1, Shifu Rd. 或 google.com/maps/place/...',
     batchLabel: '每行貼上一筆地址（支援中英文與郵政信箱混排）',
     batchPlaceholder: '臺北市信義區市府路1號\n松江路100號\nNo. 1, Shifu Rd., Xinyi Dist., Taipei City',
     paste: '貼上',
@@ -88,6 +95,13 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     modeZh: '中文地址',
     modeEn: '英文反查中文',
     modeZip: '郵遞區號反查',
+    modeGmaps: 'Google Maps 連結',
+    openGoogleMaps: 'Google Maps',
+    copyGoogleMaps: '複製地圖連結',
+    gmapsExtractedLabel: '已從 Google Maps 連結解析',
+    gmapsShortUrlNotice: '偵測到 Google Maps 短網址（因瀏覽器 CORS 限制無法在純前端自動展開，請先開啟連結後複製完整網址列貼上，或使用 CLI 自動展開）。',
+    gmapsOpenShortUrl: '開啟短網址',
+    gmapsCoordsOnlyNotice: '此 Google Maps 連結僅包含經緯度座標，未附帶文字地址。',
     resSixDigit: '3+3 六碼精確',
     resThreeDigit: '3 碼行政區',
     resPrefix: '前綴推測中',
@@ -139,11 +153,11 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
   },
   en: {
     title: 'Taiwan 3+3 Postal Code & Bilingual Address',
-    subtitle: 'Paste or type any Taiwan address, P.O. Box, or English address to instantly resolve 6-digit ZIP codes and bilingual formats offline.',
+    subtitle: 'Paste or type any Taiwan address, P.O. Box, English address, or Google Maps link to instantly resolve 6-digit ZIP codes and bilingual formats offline.',
     tabSingle: 'Instant Lookup',
     tabBatch: 'Batch Paste',
-    inputLabel: 'Enter a Taiwan Chinese address, English address, or ZIP code',
-    inputPlaceholder: 'e.g. 臺北市信義區市府路1號, 松江路100號, or No. 1, Shifu Rd., Xinyi Dist., Taipei City',
+    inputLabel: 'Enter a Taiwan Chinese address, English address, ZIP code, or Google Maps link',
+    inputPlaceholder: 'Paste an address or Google Maps link, e.g. 臺北市信義區市府路1號 or google.com/maps/place/...',
     batchLabel: 'Paste one address per line (Chinese, English, and P.O. Boxes supported)',
     batchPlaceholder: '臺北市信義區市府路1號\n松江路100號\nNo. 1, Shifu Rd., Xinyi Dist., Taipei City',
     paste: 'Paste',
@@ -162,6 +176,13 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     modeZh: 'Chinese address',
     modeEn: 'English → Chinese',
     modeZip: 'ZIP lookup',
+    modeGmaps: 'Google Maps link',
+    openGoogleMaps: 'Google Maps',
+    copyGoogleMaps: 'Copy Maps link',
+    gmapsExtractedLabel: 'Extracted from Google Maps link',
+    gmapsShortUrlNotice: 'Short Google Maps link detected. Due to browser CORS restrictions, open the link and paste the full URL from your address bar, or use the CLI to expand it automatically.',
+    gmapsOpenShortUrl: 'Open short link',
+    gmapsCoordsOnlyNotice: 'This Google Maps link contains only coordinates without a text address.',
     resSixDigit: '6-digit (3+3) exact',
     resThreeDigit: '3-digit district',
     resPrefix: 'Prefix narrowing',

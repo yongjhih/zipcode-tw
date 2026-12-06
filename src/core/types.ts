@@ -1,6 +1,6 @@
 import type { TranslationParts } from 'tw-address-tools/translate';
 
-export type InputLanguage = 'zh' | 'en' | 'zip';
+export type InputLanguage = 'zh' | 'en' | 'zip' | 'gmaps';
 export type LookupResolution = 'six-digit' | 'three-digit' | 'prefix' | 'none';
 export type LookupSource = 'precise' | 'gradual' | 'mailbox' | 'zip-table' | 'none';
 
@@ -39,6 +39,11 @@ export interface AddressLookupOutput {
   enParts: TranslationParts;
   reverseCandidates?: string[];
   inputZipcodeHint?: string;
+  googleMapsUrl: string;
+  fromGoogleMapsUrl?: boolean;
+  googleMapsShortUrl?: string;
+  googleMapsExtractedQuery?: string;
+  googleMapsCoordinates?: { lat: number; lng: number };
 }
 
 export interface EngineData {

@@ -426,6 +426,28 @@ a:hover {
   background: var(--surface-subtle);
 }
 
+.btn-link {
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  color: var(--ink);
+}
+
+.gmaps-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.gmaps-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .btn-primary {
   border: 1px solid var(--accent);
   background: var(--accent);
