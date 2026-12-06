@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildGoogleMapsUrl,
   expandGoogleMapsShortUrl,
+  expandGoogleMapsShortUrlInBrowser,
   isShortGoogleMapsUrl,
   parseGoogleMapsInput,
 } from './googleMaps.ts';
@@ -129,6 +130,27 @@ describe('ZipcodeEngine — Google Maps integration', () => {
     expect(res.chineseAddress).toBe('臺北市信義區市府路1號');
     expect(res.englishAddress).toContain('Shifu Rd.');
     expect(res.googleMapsEmbedUrl).toContain('output=embed');
+  });
+
+  it('unwraps consent.google.com/ml?continue= URLs returned by unshorten.me', async () => {
+    const mockFetch = (async () =>
+      ({
+        ok: true,
+        json: async () => ({
+          success: true,
+          resolved_url:
+            'https://consent.google.com/ml?continue=https://www.google.com/maps/place/Taipei%2BCity%2BHall/@25.0376,121.5642,17z/data%3D!15sCiYxMTAyMDQg6Ie65YyX5biC5L-h576p5Y2A5biC5bqc6LevMeiZn5IBEWNvbXBvdW5kX2J1aWxkaW5n4AEA&gl=FI',
+        }),
+      }) as unknown as Response) as typeof globalThis.fetch;
+
+    const expanded = await expandGoogleMapsShortUrlInBrowser(
+      'https://maps.app.goo.gl/2ANakCFnaBJVgtu68',
+      { fetch: mockFetch },
+    );
+    expect(expanded).toContain('google.com/maps/place/');
+    const res = engine.resolve(expanded!);
+    expect(res.zipcode6).toBe('110204');
+    expect(res.chineseAddress).toBe('臺北市信義區市府路1號');
   });
 
   it('flags bare short Google Maps link cleanly for UI/CLI handling', () => {

@@ -999,6 +999,17 @@ function isGoogleMapsUrl(u) {
   if (!GOOGLE_MAPS_HOST_RE.test(u.hostname)) return false;
   return u.hostname.toLowerCase().startsWith("maps.") || u.pathname.startsWith("/maps") || u.searchParams.has("q") || u.searchParams.has("query");
 }
+function unwrapConsentUrl(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname.toLowerCase() === "consent.google.com") {
+      const cont = u.searchParams.get("continue");
+      if (cont) return cont;
+    }
+  } catch {
+  }
+  return rawUrl;
+}
 function parseGoogleMapsInput(rawInput) {
   const trimmed = rawInput.trim();
   if (!trimmed) {
@@ -1008,7 +1019,7 @@ function parseGoogleMapsInput(rawInput) {
   if (!urlMatch) {
     return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };
   }
-  const rawUrl = urlMatch[0];
+  const rawUrl = unwrapConsentUrl(urlMatch[0]);
   let parsedUrl;
   try {
     parsedUrl = new URL(rawUrl);

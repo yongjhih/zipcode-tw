@@ -36,6 +36,7 @@ export interface Translations {
   hideMap: string;
   copyMapEmbed: string;
   gmapsExtractedLabel: string;
+  gmapsExpandingNotice: string;
   gmapsShortUrlNotice: string;
   gmapsOpenShortUrl: string;
   gmapsCoordsOnlyNotice: string;
@@ -119,7 +120,8 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     hideMap: '隱藏地圖',
     copyMapEmbed: '複製嵌入碼',
     gmapsExtractedLabel: '已從 Google Maps 連結解析',
-    gmapsShortUrlNotice: '偵測到 Google Maps 短網址（因瀏覽器 CORS 限制無法在純前端自動展開，請先開啟連結後複製完整網址列貼上，或使用 CLI 自動展開）。',
+    gmapsExpandingNotice: '正在自動展開 Google Maps 短網址…',
+    gmapsShortUrlNotice: '無法自動展開此 Google Maps 短網址（可能離線或達到短網址解析限流），請點開連結後複製完整網址列貼上，或使用 CLI 自動展開。',
     gmapsOpenShortUrl: '開啟短網址',
     gmapsCoordsOnlyNotice: '此 Google Maps 連結僅包含經緯度座標，未附帶文字地址。',
     resSevenDigit: '日本 7 碼精確',
@@ -218,7 +220,8 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     hideMap: 'Hide map',
     copyMapEmbed: 'Copy iframe',
     gmapsExtractedLabel: 'Extracted from Google Maps link',
-    gmapsShortUrlNotice: 'Short Google Maps link detected. Due to browser CORS restrictions, open the link and paste the full URL from your address bar, or use the CLI to expand it automatically.',
+    gmapsExpandingNotice: 'Expanding Google Maps short link…',
+    gmapsShortUrlNotice: 'Could not auto-expand this short Google Maps link (offline or rate-limited). Open the link and paste the full URL from your address bar, or use the CLI.',
     gmapsOpenShortUrl: 'Open short link',
     gmapsCoordsOnlyNotice: 'This Google Maps link contains only coordinates without a text address.',
     resSevenDigit: 'Japan 7-digit exact',

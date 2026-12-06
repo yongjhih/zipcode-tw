@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildGoogleMapsEmbedUrl,
+  expandGoogleMapsShortUrlInBrowser,
   loadBrowserEngine,
   parseGoogleMapsInput,
   type AddressLookupOutput,
@@ -56,6 +57,8 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState<number>(0);
+  const [expandedShortUrl, setExpandedShortUrl] = useState<{ shortUrl: string; resolvedUrl: string } | null>(null);
+  const [expandingShortUrl, setExpandingShortUrl] = useState<boolean>(false);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const t = TRANSLATIONS[lang];
@@ -113,10 +116,56 @@ export function App() {
     window.history.replaceState(null, '', url.toString());
   }, [query, lang]);
 
-  const result: AddressLookupOutput | null = useMemo(() => {
+  const rawResult: AddressLookupOutput | null = useMemo(() => {
     if (!engine || !query.trim()) return null;
     return engine.resolve(query, { country: includeCountry ? 'Taiwan (R.O.C.)' : null });
   }, [engine, query, includeCountry]);
+
+  // Auto-expand short Google Maps URLs (maps.app.goo.gl / goo.gl/maps) in the browser
+  useEffect(() => {
+    const shortUrl = rawResult?.googleMapsShortUrl;
+    if (!shortUrl) {
+      setExpandingShortUrl(false);
+      return;
+    }
+    if (expandedShortUrl?.shortUrl === shortUrl) {
+      setExpandingShortUrl(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setExpandingShortUrl(true);
+    expandGoogleMapsShortUrlInBrowser(shortUrl, { signal: controller.signal })
+      .then((resolvedUrl) => {
+        if (!controller.signal.aborted) {
+          if (resolvedUrl) {
+            setExpandedShortUrl({ shortUrl, resolvedUrl });
+          }
+          setExpandingShortUrl(false);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setExpandingShortUrl(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [rawResult?.googleMapsShortUrl, expandedShortUrl?.shortUrl]);
+
+  const result: AddressLookupOutput | null = useMemo(() => {
+    if (!rawResult) return null;
+    if (
+      engine &&
+      rawResult.googleMapsShortUrl &&
+      expandedShortUrl?.shortUrl === rawResult.googleMapsShortUrl
+    ) {
+      return engine.resolve(expandedShortUrl.resolvedUrl, {
+        country: includeCountry ? 'Taiwan (R.O.C.)' : null,
+      });
+    }
+    return rawResult;
+  }, [engine, rawResult, expandedShortUrl, includeCountry]);
 
   const batchResults: AddressLookupOutput[] = useMemo(() => {
     if (!engine || tab !== 'batch') return [];
@@ -528,10 +577,16 @@ export function App() {
 
                   {result.googleMapsShortUrl && (
                     <p className="inline-warning">
-                      {t.gmapsShortUrlNotice}{' '}
-                      <a href={result.googleMapsShortUrl} target="_blank" rel="noreferrer">
-                        {t.gmapsOpenShortUrl}
-                      </a>
+                      {expandingShortUrl ? (
+                        t.gmapsExpandingNotice
+                      ) : (
+                        <>
+                          {t.gmapsShortUrlNotice}{' '}
+                          <a href={result.googleMapsShortUrl} target="_blank" rel="noreferrer">
+                            {t.gmapsOpenShortUrl}
+                          </a>
+                        </>
+                      )}
                     </p>
                   )}
 

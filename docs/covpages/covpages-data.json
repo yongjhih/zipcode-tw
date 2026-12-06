@@ -4,8 +4,16 @@
   "repoUrl": "https://github.com/yongjhih/zipcode-tw",
   "baseUrl": "/zipcode-tw/covpages/",
   "defaultBranch": "main",
-  "generatedAt": "2026-12-06T12:41:40.684Z",
+  "generatedAt": "2026-12-06T12:47:20.668Z",
   "currentCommit": {
+    "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+    "shortSha": "f3ef18f",
+    "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+    "author": "Yongjhih Chen",
+    "date": "2026-12-06T12:42:00.000Z",
+    "branch": "main"
+  },
+  "previousCommit": {
     "sha": "32a78c2a0d4b52b826a6aecf9af51d2028b6ffc4",
     "shortSha": "32a78c2",
     "message": "fix(ci): build covpages from github.com/yongjhih/covpages instead of npm registry",
@@ -13,37 +21,29 @@
     "date": "2026-12-06T12:32:44.000Z",
     "branch": "main"
   },
-  "previousCommit": {
-    "sha": "0d456672d6af0c90519c535cc6b2676622dbeecb",
-    "shortSha": "0d45667",
-    "message": "feat: add bidirectional Google Maps link output and URL input parsing",
-    "author": "Yongjhih Chen",
-    "date": "2026-12-06T12:21:33.000Z",
-    "branch": "main"
-  },
   "delta": {
-    "linesPct": 0.02,
-    "functionsPct": 0.47,
-    "branchesPct": -1.06
+    "linesPct": 0.1,
+    "functionsPct": 0.28,
+    "branchesPct": -0.3
   },
   "summary": {
     "lines": {
-      "total": 1454,
-      "covered": 1229,
-      "skipped": 225,
-      "pct": 84.53
+      "total": 1490,
+      "covered": 1261,
+      "skipped": 229,
+      "pct": 84.63
     },
     "functions": {
-      "total": 37,
-      "covered": 35,
+      "total": 39,
+      "covered": 37,
       "skipped": 2,
-      "pct": 94.59
+      "pct": 94.87
     },
     "branches": {
-      "total": 440,
-      "covered": 283,
-      "skipped": 157,
-      "pct": 64.32
+      "total": 453,
+      "covered": 290,
+      "skipped": 163,
+      "pct": 64.02
     }
   },
   "folders": {
@@ -51,22 +51,22 @@
       "path": "",
       "name": "root",
       "lines": {
-        "total": 1454,
-        "covered": 1229,
-        "skipped": 225,
-        "pct": 84.53
+        "total": 1490,
+        "covered": 1261,
+        "skipped": 229,
+        "pct": 84.63
       },
       "functions": {
-        "total": 37,
-        "covered": 35,
+        "total": 39,
+        "covered": 37,
         "skipped": 2,
-        "pct": 94.59
+        "pct": 94.87
       },
       "branches": {
-        "total": 440,
-        "covered": 283,
-        "skipped": 157,
-        "pct": 64.32
+        "total": 453,
+        "covered": 290,
+        "skipped": 163,
+        "pct": 64.02
       },
       "filesCount": 8,
       "foldersCount": 1
@@ -75,22 +75,22 @@
       "path": "src",
       "name": "src",
       "lines": {
-        "total": 1454,
-        "covered": 1229,
-        "skipped": 225,
-        "pct": 84.53
+        "total": 1490,
+        "covered": 1261,
+        "skipped": 229,
+        "pct": 84.63
       },
       "functions": {
-        "total": 37,
-        "covered": 35,
+        "total": 39,
+        "covered": 37,
         "skipped": 2,
-        "pct": 94.59
+        "pct": 94.87
       },
       "branches": {
-        "total": 440,
-        "covered": 283,
-        "skipped": 157,
-        "pct": 64.32
+        "total": 453,
+        "covered": 290,
+        "skipped": 163,
+        "pct": 64.02
       },
       "filesCount": 8,
       "foldersCount": 1
@@ -99,22 +99,22 @@
       "path": "src/core",
       "name": "core",
       "lines": {
-        "total": 1454,
-        "covered": 1229,
-        "skipped": 225,
-        "pct": 84.53
+        "total": 1490,
+        "covered": 1261,
+        "skipped": 229,
+        "pct": 84.63
       },
       "functions": {
-        "total": 37,
-        "covered": 35,
+        "total": 39,
+        "covered": 37,
         "skipped": 2,
-        "pct": 94.59
+        "pct": 94.87
       },
       "branches": {
-        "total": 440,
-        "covered": 283,
-        "skipped": 157,
-        "pct": 64.32
+        "total": 453,
+        "covered": 290,
+        "skipped": 163,
+        "pct": 64.02
       },
       "filesCount": 8,
       "foldersCount": 0
@@ -371,38 +371,38 @@
           }
         },
         "26": {
-          "hits": 21
+          "hits": 22
         },
         "27": {
-          "hits": 21,
+          "hits": 22,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "28": {
-          "hits": 21,
+          "hits": 22,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "29": {
-          "hits": 21,
+          "hits": 22,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "31": {
-          "hits": 21,
+          "hits": 22,
           "branches": {
             "total": 3,
             "taken": 3
           }
         },
         "32": {
-          "hits": 11,
+          "hits": 12,
           "branches": {
             "total": 1,
             "taken": 0
@@ -521,50 +521,50 @@
           "hits": 3
         },
         "63": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "64": {
-          "hits": 10
+          "hits": 11
         },
         "65": {
-          "hits": 10
+          "hits": 11
         },
         "66": {
-          "hits": 10
+          "hits": 11
         },
         "67": {
-          "hits": 10
+          "hits": 11
         },
         "68": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "69": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "70": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "72": {
-          "hits": 10
+          "hits": 11
         },
         "73": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 0
@@ -580,10 +580,10 @@
           "hits": 0
         },
         "78": {
-          "hits": 10
+          "hits": 11
         },
         "79": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
@@ -599,29 +599,29 @@
           "hits": 1
         },
         "84": {
-          "hits": 10
+          "hits": 11
         },
         "85": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "86": {
-          "hits": 7
+          "hits": 8
         },
         "87": {
-          "hits": 7
+          "hits": 8
         },
         "88": {
-          "hits": 7
+          "hits": 8
         },
         "90": {
-          "hits": 10
+          "hits": 11
         },
         "91": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 0
@@ -637,10 +637,10 @@
           "hits": 0
         },
         "96": {
-          "hits": 10
+          "hits": 11
         },
         "97": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 0
@@ -656,10 +656,10 @@
           "hits": 0
         },
         "102": {
-          "hits": 10
+          "hits": 11
         },
         "103": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 0
@@ -675,10 +675,10 @@
           "hits": 0
         },
         "108": {
-          "hits": 10
+          "hits": 11
         },
         "109": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
@@ -694,26 +694,26 @@
           "hits": 1
         },
         "114": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "115": {
-          "hits": 8
+          "hits": 9
         },
         "116": {
-          "hits": 8
+          "hits": 9
         },
         "117": {
-          "hits": 10
+          "hits": 11
         },
         "118": {
-          "hits": 10
+          "hits": 11
         },
         "119": {
-          "hits": 10
+          "hits": 11
         },
         "121": {
           "hits": 1,
@@ -805,17 +805,17 @@
           }
         },
         "146": {
-          "hits": 31
+          "hits": 33
         },
         "147": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "149": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 1,
             "taken": 1
@@ -889,17 +889,17 @@
           }
         },
         "173": {
-          "hits": 30
+          "hits": 32
         },
         "174": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "175": {
-          "hits": 5,
+          "hits": 6,
           "branches": {
             "total": 1,
             "taken": 1
@@ -1020,34 +1020,34 @@
           }
         },
         "207": {
-          "hits": 4
+          "hits": 5
         },
         "208": {
-          "hits": 4
+          "hits": 5
         },
         "209": {
-          "hits": 4
+          "hits": 5
         },
         "210": {
-          "hits": 4
+          "hits": 5
         },
         "211": {
-          "hits": 4
+          "hits": 5
         },
         "212": {
-          "hits": 4
+          "hits": 5
         },
         "213": {
-          "hits": 4
+          "hits": 5
         },
         "214": {
-          "hits": 4
+          "hits": 5
         },
         "215": {
-          "hits": 4
+          "hits": 5
         },
         "216": {
-          "hits": 4,
+          "hits": 5,
           "branches": {
             "total": 1,
             "taken": 0
@@ -1064,10 +1064,10 @@
           "hits": 0
         },
         "219": {
-          "hits": 5
+          "hits": 6
         },
         "220": {
-          "hits": 5,
+          "hits": 6,
           "branches": {
             "total": 1,
             "taken": 0
@@ -1077,17 +1077,17 @@
           "hits": 0
         },
         "222": {
-          "hits": 5
+          "hits": 6
         },
         "223": {
-          "hits": 5,
+          "hits": 6,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "226": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 1,
             "taken": 1
@@ -1104,10 +1104,10 @@
           }
         },
         "230": {
-          "hits": 17
+          "hits": 18
         },
         "233": {
-          "hits": 22,
+          "hits": 24,
           "branches": {
             "total": 1,
             "taken": 1
@@ -1214,7 +1214,7 @@
           }
         },
         "264": {
-          "hits": 22,
+          "hits": 24,
           "branches": {
             "total": 1,
             "taken": 1
@@ -1468,67 +1468,67 @@
           }
         },
         "326": {
-          "hits": 10
+          "hits": 11
         },
         "327": {
-          "hits": 10
+          "hits": 11
         },
         "328": {
-          "hits": 31
+          "hits": 33
         },
         "329": {
-          "hits": 31
+          "hits": 33
         },
         "331": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "332": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "333": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "335": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 3,
             "taken": 3
           }
         },
         "336": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "337": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "340": {
-          "hits": 31
+          "hits": 33
         },
         "341": {
-          "hits": 31
+          "hits": 33
         },
         "342": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 4,
             "taken": 4
@@ -1583,100 +1583,100 @@
           }
         },
         "356": {
-          "hits": 10
+          "hits": 11
         },
         "357": {
-          "hits": 22,
+          "hits": 24,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "358": {
-          "hits": 31
+          "hits": 33
         },
         "359": {
-          "hits": 31
+          "hits": 33
         },
         "360": {
-          "hits": 31
+          "hits": 33
         },
         "361": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "362": {
-          "hits": 31
+          "hits": 33
         },
         "363": {
-          "hits": 31
+          "hits": 33
         },
         "365": {
-          "hits": 31
+          "hits": 33
         },
         "366": {
-          "hits": 31
+          "hits": 33
         },
         "367": {
-          "hits": 31
+          "hits": 33
         },
         "368": {
-          "hits": 31
+          "hits": 33
         },
         "369": {
-          "hits": 31
+          "hits": 33
         },
         "370": {
-          "hits": 31
+          "hits": 33
         },
         "371": {
-          "hits": 31
+          "hits": 33
         },
         "372": {
-          "hits": 31
+          "hits": 33
         },
         "373": {
-          "hits": 31
+          "hits": 33
         },
         "374": {
-          "hits": 31
+          "hits": 33
         },
         "375": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "376": {
-          "hits": 31
+          "hits": 33
         },
         "377": {
-          "hits": 31
+          "hits": 33
         },
         "378": {
-          "hits": 31
+          "hits": 33
         },
         "379": {
-          "hits": 31
+          "hits": 33
         },
         "380": {
-          "hits": 31
+          "hits": 33
         },
         "381": {
-          "hits": 31
+          "hits": 33
         },
         "382": {
-          "hits": 31
+          "hits": 33
         },
         "383": {
-          "hits": 31
+          "hits": 33
         },
         "384": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 3,
             "taken": 2
@@ -1693,13 +1693,13 @@
           "hits": 0
         },
         "387": {
-          "hits": 31
+          "hits": 33
         },
         "388": {
-          "hits": 31
+          "hits": 33
         },
         "389": {
-          "hits": 31,
+          "hits": 33,
           "branches": {
             "total": 3,
             "taken": 2
@@ -1716,13 +1716,13 @@
           "hits": 0
         },
         "392": {
-          "hits": 31
+          "hits": 33
         },
         "393": {
-          "hits": 31
+          "hits": 33
         },
         "394": {
-          "hits": 31
+          "hits": 33
         },
         "395": {
           "hits": 3
@@ -1732,7 +1732,7 @@
         {
           "name": "detectInputLanguage",
           "line": 25,
-          "hits": 21
+          "hits": 22
         },
         {
           "name": "buildZip3Map",
@@ -1742,7 +1742,7 @@
         {
           "name": "extractChineseParts",
           "line": 63,
-          "hits": 10
+          "hits": 11
         },
         {
           "name": "<instance_members_initializer>",
@@ -1757,12 +1757,12 @@
         {
           "name": "verify",
           "line": 137,
-          "hits": 26
+          "hits": 28
         },
         {
           "name": "resolve",
           "line": 145,
-          "hits": 31
+          "hits": 33
         }
       ],
       "sourceCode": "import { Zipcode, normalize } from 'tw-address-tools/browser';\nimport { Translator } from 'tw-address-tools/translate';\nimport { buildGoogleMapsEmbedUrl, buildGoogleMapsUrl, parseGoogleMapsInput } from './googleMaps.ts';\nimport { JapanPostalEngine, looksLikeJapanInput } from './japan.ts';\nimport { buildReverseIndex, parseAndReverseEnglishAddress, type ReverseIndex } from './reverseIndex.ts';\nimport { decodePackedTsv } from './tsv.ts';\nimport type {\n  AddressLookupOutput,\n  ChineseAddressParts,\n  EngineData,\n  InputLanguage,\n  LookupResolution,\n  LookupSource,\n  ResolveOptions,\n} from './types.ts';\n\nconst CJK_RE = /[\\u4e00-\\u9fff]/u;\nconst LATIN_RE = /[A-Za-z]/;\nconst PURE_ZIP_RE = /^\\s*(\\d{3}(?:\\d{2,3})?)\\s*$/;\nconst LEADING_PREFIX_RE = /^\\s*(?:(\\d{3}(?:\\d{2,3})?)\\s*)?(?:臺灣|台灣|中華民國|Taiwan)?\\s*/u;\n\nconst CHINESE_ADDR_PARSE_RE =\n  /^(?<city>.+?[縣市])?(?<district>[^路街段巷弄號樓室]+?[區鄉鎮市])?(?<rest>.*)$/u;\n\nexport function detectInputLanguage(raw: string): InputLanguage {\n  const trimmed = raw.trim();\n  if (PURE_ZIP_RE.test(trimmed)) return 'zip';\n  const cjkCount = (trimmed.match(/[\\u4e00-\\u9fff]/gu) ?? []).length;\n  const latinCount = (trimmed.match(/[A-Za-z]/g) ?? []).length;\n  // Handle Google Maps mixed English strings like \"No. 1號, Shifu Rd., Taipei City\"\n  if (latinCount >= 6 && cjkCount <= 2) return 'en';\n  if (CJK_RE.test(trimmed)) return 'zh';\n  if (LATIN_RE.test(trimmed)) return 'en';\n  return 'zh';\n}\n\nfunction buildZip3Map(\n  districtTsv: string,\n  zipcode: Zipcode,\n): Map<string, { zhCity: string; zhDistrict: string; enDistrict: string; enCity: string }> {\n  const map = new Map<string, { zhCity: string; zhDistrict: string; enDistrict: string; enCity: string }>();\n  for (const [zhKey, enVal] of decodePackedTsv(districtTsv)) {\n    const m = /^(.+?[縣市])(.+)$/u.exec(zhKey);\n    if (!m) continue;\n    const [, zhCity, zhDistrict] = m;\n    const found = zipcode.find(zhKey);\n    if (found && found.length >= 3) {\n      const zip3 = found.slice(0, 3);\n      if (!map.has(zip3)) {\n        const parts = enVal.split(',').map((s) => s.trim());\n        map.set(zip3, {\n          zhCity,\n          zhDistrict,\n          enDistrict: parts[0] ?? '',\n          enCity: parts.slice(1).join(', '),\n        });\n      }\n    }\n  }\n  return map;\n}\n\nfunction extractChineseParts(addr: string): ChineseAddressParts {\n  const parts: ChineseAddressParts = {};\n  const normalized = normalize(addr);\n  const m = CHINESE_ADDR_PARSE_RE.exec(normalized);\n  if (m?.groups) {\n    if (m.groups.city) parts.city = m.groups.city;\n    if (m.groups.district) parts.district = m.groups.district;\n    let rest = m.groups.rest ?? '';\n\n    const roomM = rest.match(/(\\d+[室房])$/u);\n    if (roomM) {\n      parts.room = roomM[1];\n      rest = rest.slice(0, -roomM[0].length);\n    }\n\n    const floorM = rest.match(/((?:地下)?\\d+樓(?:之\\d+)?)$/u);\n    if (floorM) {\n      parts.floor = floorM[1];\n      rest = rest.slice(0, -floorM[0].length);\n    }\n\n    const numM = rest.match(/(\\d+(?:之\\d+)?號)$/u);\n    if (numM) {\n      parts.number = numM[1];\n      rest = rest.slice(0, -numM[0].length);\n    }\n\n    const subAlleyM = rest.match(/(\\d+衖)$/u);\n    if (subAlleyM) {\n      parts.subAlley = subAlleyM[1];\n      rest = rest.slice(0, -subAlleyM[0].length);\n    }\n\n    const alleyM = rest.match(/(\\d+弄)$/u);\n    if (alleyM) {\n      parts.alley = alleyM[1];\n      rest = rest.slice(0, -alleyM[0].length);\n    }\n\n    const laneM = rest.match(/(\\d+巷)$/u);\n    if (laneM) {\n      parts.lane = laneM[1];\n      rest = rest.slice(0, -laneM[0].length);\n    }\n\n    const secM = rest.match(/(\\d+段)$/u);\n    if (secM) {\n      parts.section = secM[1];\n      rest = rest.slice(0, -secM[0].length);\n    }\n\n    if (rest) {\n      parts.road = rest;\n    }\n  }\n  return parts;\n}\n\nexport class ZipcodeEngine {\n  readonly zipcode: Zipcode;\n  readonly translator: Translator;\n  readonly reverseIndex: ReverseIndex;\n  readonly zip3Map: Map<string, { zhCity: string; zhDistrict: string; enDistrict: string; enCity: string }>;\n  readonly japanEngine: JapanPostalEngine | null;\n\n  constructor(data: EngineData) {\n    this.zipcode = new Zipcode({\n      gradualTsv: data.gradualTsv,\n      preciseTsv: data.preciseTsv,\n      mailboxTsv: data.mailboxTsv,\n    });\n    this.translator = new Translator({\n      roadTsv: data.roadTsv,\n      districtTsv: data.districtTsv,\n      verify: (addr: string) => this.zipcode.directory.knowsRoad(addr),\n      mailbox: this.zipcode.mailbox,\n    });\n    this.reverseIndex = buildReverseIndex(data.districtTsv, data.roadTsv, data.mailboxTsv);\n    this.zip3Map = buildZip3Map(data.districtTsv, this.zipcode);\n    this.japanEngine = data.jpPostalTsv ? new JapanPostalEngine(data.jpPostalTsv) : null;\n  }\n\n  resolve(rawInput: string, options: ResolveOptions = {}): AddressLookupOutput {\n    const input = rawInput.trim();\n    const country = options.country === undefined ? 'Taiwan (R.O.C.)' : options.country;\n\n    if (!input) {\n      return {\n        country: 'TW',\n        input: '',\n        detectedInputLang: 'zh',\n        zipcode: '',\n        zipcode3: '',\n        zipcode6: '',\n        resolution: 'none',\n        source: 'none',\n        chineseAddress: '',\n        chineseAddressWithZip: '',\n        englishAddress: '',\n        englishAddressNoCountry: '',\n        englishComplete: false,\n        untranslated: [],\n        zhParts: {},\n        enParts: {},\n        googleMapsUrl: '',\n        googleMapsEmbedUrl: '',\n      };\n    }\n\n    // 0. Check if input is (or contains) a Google Maps URL\n    const gmaps = parseGoogleMapsInput(input);\n    if (gmaps.isGoogleMapsUrl) {\n      if (!gmaps.extractedQuery) {\n        const fallbackMapsQuery = gmaps.coordinates\n          ? `${gmaps.coordinates.lat},${gmaps.coordinates.lng}`\n          : '';\n        const fallbackMapsUrl = fallbackMapsQuery\n          ? buildGoogleMapsUrl(fallbackMapsQuery)\n          : (gmaps.sourceUrl ?? '');\n        return {\n          country: 'TW',\n          input,\n          detectedInputLang: 'gmaps',\n          zipcode: '',\n          zipcode3: '',\n          zipcode6: '',\n          resolution: 'none',\n          source: 'none',\n          chineseAddress: '',\n          chineseAddressWithZip: '',\n          englishAddress: '',\n          englishAddressNoCountry: '',\n          englishComplete: false,\n          untranslated: [],\n          zhParts: {},\n          enParts: {},\n          googleMapsUrl: fallbackMapsUrl,\n          googleMapsEmbedUrl: fallbackMapsQuery ? buildGoogleMapsEmbedUrl(fallbackMapsQuery) : '',\n          fromGoogleMapsUrl: true,\n          googleMapsShortUrl: gmaps.isShortUrl ? gmaps.sourceUrl : undefined,\n          googleMapsCoordinates: gmaps.coordinates,\n        };\n      }\n\n      const inner = this.resolve(gmaps.extractedQuery, options);\n      return {\n        ...inner,\n        input,\n        detectedInputLang: 'gmaps',\n        fromGoogleMapsUrl: true,\n        googleMapsExtractedQuery: gmaps.extractedQuery,\n        googleMapsCoordinates: gmaps.coordinates,\n        googleMapsUrl:\n          inner.googleMapsUrl ||\n          buildGoogleMapsUrl(gmaps.extractedQuery) ||\n          (gmaps.sourceUrl ?? ''),\n        googleMapsEmbedUrl:\n          inner.googleMapsEmbedUrl ||\n          buildGoogleMapsEmbedUrl(gmaps.extractedQuery),\n      };\n    }\n\n    // 0.5. Route Japan addresses & 7-digit postal codes to JapanPostalEngine\n    if (this.japanEngine && looksLikeJapanInput(input)) {\n      return this.japanEngine.resolve(input, options);\n    }\n\n    const detectedInputLang = detectInputLanguage(input);\n\n    // 1. Pure 3-digit or 6-digit ZIP code lookup\n    if (detectedInputLang === 'zip') {\n      const zip3 = input.slice(0, 3);\n      const hit = this.zip3Map.get(zip3);\n      if (hit) {\n        const zhAddr = `${hit.zhCity}${hit.zhDistrict}`;\n        const enNoCountry = `${hit.enDistrict}, ${hit.enCity} ${input}`;\n        const enFull = country ? `${enNoCountry}, ${country}` : enNoCountry;\n        return {\n          country: 'TW',\n          input,\n          detectedInputLang: 'zip',\n          zipcode: input,\n          zipcode3: zip3,\n          zipcode6: input.length === 6 ? input : '',\n          resolution: input.length === 6 ? 'six-digit' : 'three-digit',\n          source: 'zip-table',\n          chineseAddress: zhAddr,\n          chineseAddressWithZip: `${input} ${zhAddr}`,\n          englishAddress: enFull,\n          englishAddressNoCountry: enNoCountry,\n          englishComplete: true,\n          untranslated: [],\n          zhParts: { city: hit.zhCity, district: hit.zhDistrict },\n          enParts: { city: hit.enCity, district: hit.enDistrict, zipcode: input },\n          googleMapsUrl: buildGoogleMapsUrl(`${input} ${zhAddr}`),\n          googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(`${input} ${zhAddr}`),\n        };\n      }\n    }\n\n    // 2. English Taiwan address -> Reverse lookup to Chinese + Zipcode\n    if (detectedInputLang === 'en') {\n      const reversed = parseAndReverseEnglishAddress(\n        input,\n        this.reverseIndex,\n        (addr) => this.zipcode.directory.knowsRoad(addr),\n      );\n      const zhCandidate = reversed.chineseAddress;\n      const lookupRes = zhCandidate ? this.zipcode.lookup(zhCandidate) : null;\n      const resolvedZip = lookupRes?.zipcode ?? '';\n      const validZip =\n        lookupRes && (lookupRes.resolution === 'six-digit' || lookupRes.resolution === 'three-digit')\n          ? resolvedZip\n          : '';\n      const effectiveZip = validZip || reversed.inputZipcodeHint || '';\n      const effectiveResolution: LookupResolution = lookupRes?.resolution\n        ?? (reversed.inputZipcodeHint?.length === 6\n          ? 'six-digit'\n          : reversed.inputZipcodeHint?.length === 3\n            ? 'three-digit'\n            : 'none');\n      const effectiveSource: LookupSource = lookupRes?.source ?? (reversed.inputZipcodeHint ? 'zip-table' : 'none');\n\n      const translated = zhCandidate\n        ? this.translator.translate(zhCandidate, { zipcode: effectiveZip || undefined, country })\n        : { english: '', parts: {}, untranslated: [], complete: false };\n      const translatedNoCountry = zhCandidate\n        ? this.translator.translate(zhCandidate, { zipcode: effectiveZip || undefined, country: null })\n        : { english: '', parts: {}, untranslated: [], complete: false };\n\n      return {\n        country: 'TW',\n        input,\n        detectedInputLang: 'en',\n        zipcode: resolvedZip || effectiveZip,\n        zipcode3: effectiveZip.length >= 3 ? effectiveZip.slice(0, 3) : '',\n        zipcode6: effectiveZip.length === 6 ? effectiveZip : '',\n        resolution: effectiveResolution,\n        source: effectiveSource,\n        chineseAddress: zhCandidate,\n        chineseAddressWithZip: effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate,\n        englishAddress: translated.english,\n        englishAddressNoCountry: translatedNoCountry.english,\n        englishComplete: translated.complete,\n        untranslated: translated.untranslated,\n        zhParts: reversed.zhParts,\n        enParts: translated.parts,\n        reverseCandidates: reversed.candidates.length > 0 ? reversed.candidates : undefined,\n        inputZipcodeHint: reversed.inputZipcodeHint,\n        googleMapsUrl: buildGoogleMapsUrl(\n          (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) ||\n            translated.english ||\n            input,\n        ),\n        googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(\n          (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) ||\n            translated.english ||\n            input,\n        ),\n      };\n    }\n\n    // 3. Chinese Taiwan address (full, partial, fuzzy, or P.O. box)\n    const prefixMatch = LEADING_PREFIX_RE.exec(input);\n    const inputZipcodeHint = prefixMatch?.[1];\n    const stripped = input.replace(LEADING_PREFIX_RE, '').trim();\n    const lookupRes = this.zipcode.lookup(stripped);\n\n    const rawZip = lookupRes?.zipcode ?? '';\n    const resolution: LookupResolution = lookupRes?.resolution ?? 'none';\n    const source: LookupSource = lookupRes?.source ?? 'none';\n\n    const usableZip = resolution === 'six-digit' || resolution === 'three-digit' ? rawZip : '';\n    const zipcode3 = usableZip.length >= 3 ? usableZip.slice(0, 3) : '';\n    const zipcode6 = resolution === 'six-digit' ? usableZip : '';\n\n    // Normalize Chinese address and enrich missing city/district from zip3Map when available\n    let normalizedZh = normalize(stripped);\n    const parsedZhParts = extractChineseParts(normalizedZh);\n    if (zipcode3 && (!parsedZhParts.city || !parsedZhParts.district)) {\n      const area = this.zip3Map.get(zipcode3);\n      if (area) {\n        if (!parsedZhParts.city && !parsedZhParts.district && source !== 'mailbox') {\n          normalizedZh = `${area.zhCity}${area.zhDistrict}${normalizedZh}`;\n          parsedZhParts.city = area.zhCity;\n          parsedZhParts.district = area.zhDistrict;\n        } else if (!parsedZhParts.city && parsedZhParts.district === area.zhDistrict) {\n          normalizedZh = `${area.zhCity}${normalizedZh}`;\n          parsedZhParts.city = area.zhCity;\n        }\n      }\n    }\n\n    const translated = this.translator.translate(normalizedZh, {\n      zipcode: usableZip || undefined,\n      country,\n    });\n    const translatedNoCountry = this.translator.translate(normalizedZh, {\n      zipcode: usableZip || undefined,\n      country: null,\n    });\n\n    return {\n      country: 'TW',\n      input,\n      detectedInputLang: 'zh',\n      zipcode: rawZip,\n      zipcode3,\n      zipcode6,\n      resolution,\n      source,\n      chineseAddress: normalizedZh,\n      chineseAddressWithZip: usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh,\n      englishAddress: translated.english,\n      englishAddressNoCountry: translatedNoCountry.english,\n      englishComplete: translated.complete,\n      untranslated: translated.untranslated,\n      zhParts: parsedZhParts,\n      enParts: translated.parts,\n      inputZipcodeHint,\n      googleMapsUrl: buildGoogleMapsUrl(\n        (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) ||\n          translated.english ||\n          stripped,\n      ),\n      googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(\n        (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) ||\n          translated.english ||\n          stripped,\n      ),\n    };\n  }\n}\n"
@@ -1770,22 +1770,22 @@
     "src/core/googleMaps.ts": {
       "path": "src/core/googleMaps.ts",
       "lines": {
-        "total": 238,
-        "covered": 213,
-        "skipped": 25,
-        "pct": 89.5
+        "total": 274,
+        "covered": 245,
+        "skipped": 29,
+        "pct": 89.42
       },
       "functions": {
-        "total": 9,
-        "covered": 9,
+        "total": 11,
+        "covered": 11,
         "skipped": 0,
         "pct": 100
       },
       "branches": {
-        "total": 75,
-        "covered": 58,
-        "skipped": 17,
-        "pct": 77.33
+        "total": 87,
+        "covered": 64,
+        "skipped": 23,
+        "pct": 73.56
       },
       "lineDetails": {
         "14": {
@@ -1846,20 +1846,20 @@
           }
         },
         "31": {
-          "hits": 28
+          "hits": 29
         },
         "32": {
-          "hits": 28,
+          "hits": 29,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "33": {
-          "hits": 27
+          "hits": 28
         },
         "34": {
-          "hits": 27
+          "hits": 28
         },
         "36": {
           "hits": 1,
@@ -1869,104 +1869,104 @@
           }
         },
         "37": {
-          "hits": 25
+          "hits": 26
         },
         "38": {
-          "hits": 25,
+          "hits": 26,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "39": {
-          "hits": 25,
+          "hits": 26,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "40": {
-          "hits": 25
+          "hits": 26
         },
         "41": {
-          "hits": 25
+          "hits": 26
         },
         "47": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "48": {
-          "hits": 10
+          "hits": 11
         },
         "49": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
-            "total": 3,
-            "taken": 3
+            "total": 4,
+            "taken": 4
           }
         },
         "50": {
-          "hits": 1
+          "hits": 2
         },
         "51": {
-          "hits": 1
+          "hits": 2
         },
         "52": {
-          "hits": 1
+          "hits": 2
         },
         "53": {
-          "hits": 1
+          "hits": 2
         },
         "54": {
-          "hits": 1
+          "hits": 2
         },
         "55": {
-          "hits": 9,
+          "hits": 10,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "56": {
-          "hits": 63
+          "hits": 126
         },
         "57": {
-          "hits": 63,
+          "hits": 126,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "59": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "60": {
-          "hits": 1
+          "hits": 2
         },
         "61": {
-          "hits": 1
+          "hits": 2
         },
         "62": {
-          "hits": 1
+          "hits": 2
         },
         "63": {
-          "hits": 1
+          "hits": 2
         },
         "64": {
-          "hits": 1
+          "hits": 2
         },
         "65": {
-          "hits": 1
+          "hits": 2
         },
         "66": {
-          "hits": 1,
+          "hits": 2,
           "branches": {
             "total": 1,
             "taken": 0
@@ -1979,34 +1979,34 @@
           "hits": 0
         },
         "69": {
-          "hits": 1
+          "hits": 2
         },
         "70": {
-          "hits": 1
+          "hits": 2
         },
         "71": {
-          "hits": 1
+          "hits": 2
         },
         "72": {
-          "hits": 1
+          "hits": 2
         },
         "73": {
-          "hits": 1
+          "hits": 2
         },
         "74": {
-          "hits": 1
+          "hits": 2
         },
         "75": {
-          "hits": 1
+          "hits": 2
         },
         "76": {
-          "hits": 1
+          "hits": 2
         },
         "77": {
-          "hits": 1
+          "hits": 2
         },
         "78": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 0
@@ -2051,30 +2051,30 @@
           }
         },
         "93": {
-          "hits": 16
+          "hits": 18
         },
         "94": {
-          "hits": 16
+          "hits": 18
         },
         "95": {
-          "hits": 16,
+          "hits": 18,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "96": {
-          "hits": 16,
+          "hits": 18,
           "branches": {
             "total": 3,
             "taken": 3
           }
         },
         "97": {
-          "hits": 11
+          "hits": 12
         },
         "98": {
-          "hits": 16,
+          "hits": 18,
           "branches": {
             "total": 1,
             "taken": 0
@@ -2087,17 +2087,17 @@
           "hits": 0
         },
         "101": {
-          "hits": 16
+          "hits": 18
         },
         "103": {
-          "hits": 13,
+          "hits": 14,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "104": {
-          "hits": 13,
+          "hits": 14,
           "branches": {
             "total": 1,
             "taken": 1
@@ -2118,24 +2118,24 @@
           }
         },
         "107": {
-          "hits": 13,
+          "hits": 14,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "108": {
-          "hits": 10
+          "hits": 11
         },
         "109": {
-          "hits": 10,
+          "hits": 11,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "110": {
-          "hits": 9,
+          "hits": 10,
           "branches": {
             "total": 1,
             "taken": 0
@@ -2152,82 +2152,69 @@
           "hits": 0
         },
         "114": {
-          "hits": 13
+          "hits": 14
         },
         "120": {
-          "hits": 1,
+          "hits": 16,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "121": {
-          "hits": 38
+          "hits": 16
         },
         "122": {
-          "hits": 38,
-          "branches": {
-            "total": 1,
-            "taken": 0
-          }
+          "hits": 16
         },
         "123": {
-          "hits": 0
+          "hits": 16,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "124": {
-          "hits": 0
+          "hits": 1
+        },
+        "125": {
+          "hits": 1
         },
         "126": {
-          "hits": 38
+          "hits": 1
         },
         "127": {
-          "hits": 38,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
-        },
-        "128": {
-          "hits": 25
-        },
-        "129": {
-          "hits": 25,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
-        },
-        "131": {
-          "hits": 13
-        },
-        "132": {
-          "hits": 13
-        },
-        "133": {
-          "hits": 13
-        },
-        "134": {
-          "hits": 13
-        },
-        "135": {
-          "hits": 25,
+          "hits": 16,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
-        "136": {
-          "hits": 0
-        },
-        "137": {
+        "129": {
           "hits": 0,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
+        "130": {
+          "hits": 15
+        },
+        "131": {
+          "hits": 15
+        },
+        "137": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "138": {
+          "hits": 40
+        },
         "139": {
-          "hits": 25,
+          "hits": 40,
           "branches": {
             "total": 1,
             "taken": 0
@@ -2237,127 +2224,118 @@
           "hits": 0
         },
         "141": {
-          "hits": 0,
-          "branches": {
-            "total": 2,
-            "taken": 2
-          }
+          "hits": 0
+        },
+        "143": {
+          "hits": 40
         },
         "144": {
-          "hits": 13
-        },
-        "145": {
-          "hits": 13
-        },
-        "146": {
-          "hits": 17,
+          "hits": 40,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
-        "147": {
-          "hits": 8
+        "145": {
+          "hits": 26
+        },
+        "146": {
+          "hits": 26,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
         },
         "148": {
-          "hits": 8
+          "hits": 14
         },
         "149": {
-          "hits": 8
+          "hits": 14
         },
         "150": {
-          "hits": 8
+          "hits": 14
         },
         "151": {
-          "hits": 8
+          "hits": 14
         },
         "152": {
-          "hits": 8,
+          "hits": 27,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "153": {
+          "hits": 0
+        },
+        "154": {
+          "hits": 0,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "156": {
-          "hits": 13
-        },
-        "157": {
-          "hits": 25,
+          "hits": 27,
           "branches": {
             "total": 1,
-            "taken": 1
+            "taken": 0
           }
         },
+        "157": {
+          "hits": 0
+        },
         "158": {
-          "hits": 1
-        },
-        "159": {
-          "hits": 1
-        },
-        "160": {
-          "hits": 1,
+          "hits": 0,
           "branches": {
-            "total": 1,
-            "taken": 1
+            "total": 2,
+            "taken": 2
           }
         },
         "161": {
-          "hits": 1
+          "hits": 14
         },
         "162": {
-          "hits": 1
+          "hits": 14
         },
         "163": {
-          "hits": 1
+          "hits": 19,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "164": {
-          "hits": 1,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
+          "hits": 9
         },
         "165": {
-          "hits": 2
+          "hits": 9
         },
         "166": {
-          "hits": 2,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
+          "hits": 9
         },
         "167": {
-          "hits": 2,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
+          "hits": 9
         },
         "168": {
-          "hits": 2
+          "hits": 9
         },
         "169": {
-          "hits": 2,
+          "hits": 9,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
-        "170": {
-          "hits": 2
-        },
-        "171": {
-          "hits": 2
-        },
-        "172": {
-          "hits": 2
-        },
         "173": {
-          "hits": 2
+          "hits": 14
         },
         "174": {
-          "hits": 2
+          "hits": 27,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "175": {
           "hits": 1
@@ -2366,7 +2344,11 @@
           "hits": 1
         },
         "177": {
-          "hits": 1
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "178": {
           "hits": 1
@@ -2378,23 +2360,34 @@
           "hits": 1
         },
         "181": {
-          "hits": 1
-        },
-        "182": {
-          "hits": 1
-        },
-        "183": {
-          "hits": 1
-        },
-        "184": {
           "hits": 1,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
+        "182": {
+          "hits": 2
+        },
+        "183": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "184": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "185": {
+          "hits": 2
+        },
         "186": {
-          "hits": 25,
+          "hits": 2,
           "branches": {
             "total": 1,
             "taken": 1
@@ -2416,97 +2409,92 @@
           "hits": 2
         },
         "192": {
-          "hits": 2
+          "hits": 1
         },
         "193": {
-          "hits": 2
+          "hits": 1
         },
         "194": {
-          "hits": 2,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
+          "hits": 1
+        },
+        "195": {
+          "hits": 1
+        },
+        "196": {
+          "hits": 1
+        },
+        "197": {
+          "hits": 1
         },
         "198": {
-          "hits": 10
+          "hits": 1
         },
         "199": {
-          "hits": 25,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
+          "hits": 1
         },
         "200": {
           "hits": 1
         },
         "201": {
-          "hits": 1
-        },
-        "202": {
-          "hits": 1
-        },
-        "203": {
-          "hits": 1
-        },
-        "204": {
-          "hits": 1
-        },
-        "205": {
-          "hits": 1
-        },
-        "206": {
-          "hits": 1
-        },
-        "207": {
           "hits": 1,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
-        "210": {
-          "hits": 25,
+        "203": {
+          "hits": 27,
           "branches": {
             "total": 1,
             "taken": 1
           }
+        },
+        "204": {
+          "hits": 2
+        },
+        "205": {
+          "hits": 2
+        },
+        "206": {
+          "hits": 2
+        },
+        "207": {
+          "hits": 2
+        },
+        "208": {
+          "hits": 2
+        },
+        "209": {
+          "hits": 2
+        },
+        "210": {
+          "hits": 2
         },
         "211": {
-          "hits": 31
-        },
-        "212": {
-          "hits": 31,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
-        },
-        "213": {
-          "hits": 2
-        },
-        "214": {
-          "hits": 2
-        },
-        "215": {
           "hits": 2,
           "branches": {
             "total": 1,
-            "taken": 0
+            "taken": 1
           }
         },
+        "215": {
+          "hits": 11
+        },
         "216": {
-          "hits": 0
+          "hits": 27,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "217": {
-          "hits": 0
+          "hits": 2
         },
         "218": {
-          "hits": 0
+          "hits": 2
         },
         "219": {
-          "hits": 0
+          "hits": 2
         },
         "220": {
           "hits": 2
@@ -2521,164 +2509,169 @@
           "hits": 2
         },
         "224": {
-          "hits": 2
-        },
-        "225": {
-          "hits": 2
-        },
-        "226": {
-          "hits": 2
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "227": {
-          "hits": 2
+          "hits": 27,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "228": {
-          "hits": 2
+          "hits": 31
         },
         "229": {
-          "hits": 2
+          "hits": 31,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "230": {
+          "hits": 2
+        },
+        "231": {
+          "hits": 2
+        },
+        "232": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "233": {
+          "hits": 0
+        },
+        "234": {
+          "hits": 0
+        },
+        "235": {
+          "hits": 0
+        },
+        "236": {
+          "hits": 0
+        },
+        "237": {
+          "hits": 2
+        },
+        "238": {
+          "hits": 2
+        },
+        "239": {
+          "hits": 2
+        },
+        "240": {
+          "hits": 2
+        },
+        "241": {
+          "hits": 2
+        },
+        "242": {
+          "hits": 2
+        },
+        "243": {
+          "hits": 2
+        },
+        "244": {
+          "hits": 2
+        },
+        "245": {
+          "hits": 2
+        },
+        "246": {
+          "hits": 2
+        },
+        "247": {
           "hits": 31,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
-        "233": {
+        "250": {
           "hits": 7
         },
-        "234": {
-          "hits": 38,
+        "251": {
+          "hits": 40,
           "branches": {
             "total": 3,
             "taken": 3
           }
         },
-        "235": {
+        "252": {
           "hits": 5
         },
-        "236": {
+        "253": {
           "hits": 5
         },
-        "237": {
+        "254": {
           "hits": 5,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
-        "238": {
+        "255": {
           "hits": 0
         },
-        "239": {
+        "256": {
           "hits": 0
         },
-        "240": {
+        "257": {
           "hits": 0
         },
-        "241": {
+        "258": {
           "hits": 0
         },
-        "242": {
+        "259": {
           "hits": 5
         },
-        "243": {
+        "260": {
           "hits": 5
         },
-        "244": {
+        "261": {
           "hits": 5
         },
-        "245": {
+        "262": {
           "hits": 5
         },
-        "246": {
+        "263": {
           "hits": 5
         },
-        "247": {
+        "264": {
           "hits": 5
         },
-        "248": {
+        "265": {
           "hits": 5
         },
-        "249": {
+        "266": {
           "hits": 5
         },
-        "250": {
+        "267": {
           "hits": 5
         },
-        "251": {
+        "268": {
           "hits": 5,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
-        "254": {
+        "271": {
           "hits": 2
         },
-        "255": {
-          "hits": 38,
-          "branches": {
-            "total": 2,
-            "taken": 2
-          }
-        },
-        "256": {
-          "hits": 1
-        },
-        "257": {
-          "hits": 1
-        },
-        "258": {
-          "hits": 1,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
-        },
-        "259": {
-          "hits": 1,
-          "branches": {
-            "total": 2,
-            "taken": 2
-          }
-        },
-        "260": {
-          "hits": 1
-        },
-        "261": {
-          "hits": 1
-        },
-        "262": {
-          "hits": 1
-        },
-        "263": {
-          "hits": 1
-        },
-        "264": {
-          "hits": 1
-        },
-        "265": {
-          "hits": 1
-        },
-        "266": {
-          "hits": 1
-        },
-        "267": {
-          "hits": 1
-        },
-        "268": {
-          "hits": 1
-        },
-        "269": {
-          "hits": 1
-        },
-        "270": {
-          "hits": 1
-        },
         "272": {
-          "hits": 1
+          "hits": 40,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
         },
         "273": {
           "hits": 1
@@ -2687,10 +2680,18 @@
           "hits": 1
         },
         "275": {
-          "hits": 1
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
         },
         "276": {
-          "hits": 1
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
         },
         "277": {
           "hits": 1
@@ -2701,12 +2702,23 @@
         "279": {
           "hits": 1
         },
+        "280": {
+          "hits": 1
+        },
+        "281": {
+          "hits": 1
+        },
+        "282": {
+          "hits": 1
+        },
+        "283": {
+          "hits": 1
+        },
+        "284": {
+          "hits": 1
+        },
         "285": {
-          "hits": 1,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
+          "hits": 1
         },
         "286": {
           "hits": 1
@@ -2714,15 +2726,8 @@
         "287": {
           "hits": 1
         },
-        "288": {
-          "hits": 1
-        },
         "289": {
-          "hits": 1,
-          "branches": {
-            "total": 1,
-            "taken": 0
-          }
+          "hits": 1
         },
         "290": {
           "hits": 1
@@ -2737,14 +2742,157 @@
           "hits": 1
         },
         "294": {
+          "hits": 1
+        },
+        "295": {
+          "hits": 1
+        },
+        "296": {
+          "hits": 1
+        },
+        "302": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "303": {
+          "hits": 1
+        },
+        "304": {
+          "hits": 1
+        },
+        "305": {
+          "hits": 1
+        },
+        "306": {
           "hits": 1,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
-        "295": {
+        "307": {
           "hits": 1
+        },
+        "308": {
+          "hits": 1
+        },
+        "309": {
+          "hits": 1
+        },
+        "310": {
+          "hits": 1
+        },
+        "311": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "312": {
+          "hits": 1
+        },
+        "314": {
+          "hits": 1
+        },
+        "320": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "321": {
+          "hits": 1
+        },
+        "322": {
+          "hits": 1
+        },
+        "323": {
+          "hits": 1
+        },
+        "324": {
+          "hits": 1
+        },
+        "325": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "327": {
+          "hits": 1
+        },
+        "328": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "330": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "331": {
+          "hits": 1
+        },
+        "332": {
+          "hits": 1
+        },
+        "333": {
+          "hits": 1
+        },
+        "334": {
+          "hits": 1
+        },
+        "335": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "336": {
+          "hits": 1
+        },
+        "337": {
+          "hits": 1
+        },
+        "338": {
+          "hits": 1
+        },
+        "339": {
+          "hits": 1
+        },
+        "340": {
+          "hits": 1
+        },
+        "341": {
+          "hits": 1
+        },
+        "342": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "344": {
+          "hits": 0
+        },
+        "345": {
+          "hits": 0
+        },
+        "346": {
+          "hits": 0
         }
       },
       "functionDetails": [
@@ -2756,17 +2904,17 @@
         {
           "name": "buildGoogleMapsUrl",
           "line": 30,
-          "hits": 28
+          "hits": 29
         },
         {
           "name": "buildGoogleMapsEmbedUrl",
           "line": 36,
-          "hits": 25
+          "hits": 26
         },
         {
           "name": "extractAddressFromData15s",
           "line": 47,
-          "hits": 10
+          "hits": 11
         },
         {
           "name": "cleanPlaceSegment",
@@ -2776,25 +2924,35 @@
         {
           "name": "isShortGoogleMapsUrl",
           "line": 92,
-          "hits": 16
+          "hits": 18
         },
         {
           "name": "isGoogleMapsUrl",
           "line": 103,
-          "hits": 13
+          "hits": 14
+        },
+        {
+          "name": "unwrapConsentUrl",
+          "line": 120,
+          "hits": 16
         },
         {
           "name": "parseGoogleMapsInput",
-          "line": 120,
-          "hits": 38
+          "line": 137,
+          "hits": 40
         },
         {
           "name": "expandGoogleMapsShortUrl",
-          "line": 285,
+          "line": 302,
+          "hits": 1
+        },
+        {
+          "name": "expandGoogleMapsShortUrlInBrowser",
+          "line": 320,
           "hits": 1
         }
       ],
-      "sourceCode": "export interface ParsedGoogleMapsInput {\n  /** Whether a Google Maps URL was detected in the input. */\n  isGoogleMapsUrl: boolean;\n  /** Whether the URL is a short link (maps.app.goo.gl / goo.gl/maps) that requires redirect expansion. */\n  isShortUrl: boolean;\n  /** Original Google Maps URL found in the input, if any. */\n  sourceUrl?: string;\n  /** Extracted address or query string ready for ZipcodeEngine resolution. */\n  extractedQuery: string;\n  /** Extracted lat/lng coordinates if present in the URL. */\n  coordinates?: { lat: number; lng: number };\n}\n\nconst GOOGLE_MAPS_HOST_RE = /^(?:(?:www|maps)\\.)?google\\.[a-z.]{2,6}$/i;\nconst SHORT_MAPS_HOST_RE = /^(?:maps\\.app\\.goo\\.gl|goo\\.gl)$/i;\nconst COORDS_ONLY_RE = /^\\s*(-?\\d+(?:\\.\\d+)?)\\s*,\\s*(-?\\d+(?:\\.\\d+)?)\\s*$/;\nconst AT_COORDS_RE = /@(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)/;\nconst URL_IN_TEXT_RE = /https?:\\/\\/[^\\s<>]+/i;\nconst TAIWAN_ADDR_HINT_RE = /(?:[縣市區鄉鎮路街道段巷弄號樓]|郵局|信箱|\\b(?:Rd\\.?|St\\.?|Sec\\.?|Dist\\.?|City|County|Taiwan)\\b)/i;\n\nfunction safeDecode(segment: string): string {\n  const replaced = segment.replace(/\\+/g, ' ');\n  try {\n    return decodeURIComponent(replaced).trim();\n  } catch {\n    return replaced.trim();\n  }\n}\n\nexport function buildGoogleMapsUrl(query: string): string {\n  const trimmed = query.trim();\n  if (!trimmed) return '';\n  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;\n}\n\nexport function buildGoogleMapsEmbedUrl(query: string, lang: string = 'zh-TW'): string {\n  const trimmed = query.trim();\n  if (!trimmed) return '';\n  const hl = lang === 'en' ? 'en' : 'zh-TW';\n  return `https://maps.google.com/maps?q=${encodeURIComponent(trimmed)}&output=embed&hl=${hl}`;\n}\n\n/**\n * Extract the original searched/canonical address string from Google Maps'\n * `!15s<base64url>` protobuf parameter when present (e.g. `110204 臺北市信義區市府路1號`).\n */\nfunction extractAddressFromData15s(rawUrl: string): string {\n  const m = /!15s([A-Za-z0-9_-]+)/.exec(rawUrl);\n  if (!m?.[1]) return '';\n  try {\n    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');\n    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);\n    const binary = atob(padded);\n    const bytes = new Uint8Array(binary.length);\n    for (let i = 0; i < binary.length; i++) {\n      bytes[i] = binary.charCodeAt(i);\n    }\n    // Protobuf wire format: field 1, wire type 2 (0x0a), varint length, UTF-8 bytes\n    if (bytes.length > 2 && bytes[0] === 0x0a) {\n      let len = 0;\n      let shift = 0;\n      let pos = 1;\n      while (pos < bytes.length) {\n        const b = bytes[pos++];\n        len |= (b & 0x7f) << shift;\n        if ((b & 0x80) === 0) break;\n        shift += 7;\n      }\n      if (len > 0 && pos + len <= bytes.length) {\n        const text = new TextDecoder('utf-8', { fatal: false })\n          .decode(bytes.subarray(pos, pos + len))\n          .trim();\n        if (text && TAIWAN_ADDR_HINT_RE.test(text)) {\n          return text;\n        }\n      }\n    }\n  } catch {\n    // Ignore malformed base64/protobuf\n  }\n  return '';\n}\n\nfunction cleanPlaceSegment(segment: string): string {\n  return safeDecode(segment)\n    // Google Maps Taiwan English URLs often append '號' to 'No. 1號'\n    .replace(/\\b(No\\.?\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?)號\\b/gi, '$1')\n    .replace(/\\b(No\\.?\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?)號(?=[,\\s]|$)/gi, '$1')\n    .trim();\n}\n\nexport function isShortGoogleMapsUrl(rawUrl: string): boolean {\n  try {\n    const u = new URL(rawUrl.trim());\n    if (u.hostname.toLowerCase() === 'maps.app.goo.gl') return true;\n    if (u.hostname.toLowerCase() === 'goo.gl' && u.pathname.startsWith('/maps')) return true;\n    return false;\n  } catch {\n    return false;\n  }\n}\n\nfunction isGoogleMapsUrl(u: URL): boolean {\n  if (SHORT_MAPS_HOST_RE.test(u.hostname)) {\n    return u.hostname.toLowerCase() === 'maps.app.goo.gl' || u.pathname.startsWith('/maps');\n  }\n  if (!GOOGLE_MAPS_HOST_RE.test(u.hostname)) return false;\n  return (\n    u.hostname.toLowerCase().startsWith('maps.') ||\n    u.pathname.startsWith('/maps') ||\n    u.searchParams.has('q') ||\n    u.searchParams.has('query')\n  );\n}\n\n/**\n * Parse a Google Maps URL (or a multi-line Google Maps mobile share snippet)\n * and extract the Taiwan address string and/or coordinates.\n */\nexport function parseGoogleMapsInput(rawInput: string): ParsedGoogleMapsInput {\n  const trimmed = rawInput.trim();\n  if (!trimmed) {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: '' };\n  }\n\n  const urlMatch = URL_IN_TEXT_RE.exec(trimmed);\n  if (!urlMatch) {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };\n  }\n\n  const rawUrl = urlMatch[0];\n  let parsedUrl: URL;\n  try {\n    parsedUrl = new URL(rawUrl);\n  } catch {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };\n  }\n\n  if (!isGoogleMapsUrl(parsedUrl)) {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };\n  }\n\n  // Extract coordinates from /@lat,lng if present\n  let coordinates: { lat: number; lng: number } | undefined;\n  const atMatch = AT_COORDS_RE.exec(parsedUrl.pathname);\n  if (atMatch) {\n    const lat = Number.parseFloat(atMatch[1]);\n    const lng = Number.parseFloat(atMatch[2]);\n    if (!Number.isNaN(lat) && !Number.isNaN(lng)) {\n      coordinates = { lat, lng };\n    }\n  }\n\n  // If the user pasted a multi-line Google Maps share snippet (name + address + short link),\n  // score lines so real street addresses beat place titles like \"臺北市政府\".\n  const textWithoutUrl = trimmed.replace(rawUrl, '').trim();\n  if (textWithoutUrl) {\n    const lines = textWithoutUrl\n      .split(/\\r?\\n/)\n      .map((l) => l.trim())\n      .filter(Boolean);\n    let bestLine = '';\n    let bestScore = 0;\n    for (const line of lines) {\n      let score = 0;\n      if (/(?:[路街道段巷弄號樓]|郵局|信箱|\\b(?:No\\.?|Rd\\.?|St\\.?|Sec\\.?|Ln\\.?|Aly\\.?)\\b)/i.test(line)) score += 3;\n      if (/(?:[區鄉鎮]|\\b(?:Dist\\.?|Township)\\b)/i.test(line)) score += 2;\n      if (/(?:[縣市]|\\b(?:City|County|Taiwan)\\b)/i.test(line)) score += 1;\n      if (/^\\d{3,6}\\s*/.test(line)) score += 2;\n      if (score > bestScore) {\n        bestScore = score;\n        bestLine = line;\n      }\n    }\n    if (bestLine && TAIWAN_ADDR_HINT_RE.test(bestLine)) {\n      return {\n        isGoogleMapsUrl: true,\n        isShortUrl: false,\n        sourceUrl: rawUrl,\n        extractedQuery: bestLine,\n        coordinates,\n      };\n    }\n  }\n\n  if (isShortGoogleMapsUrl(rawUrl)) {\n    return {\n      isGoogleMapsUrl: true,\n      isShortUrl: true,\n      sourceUrl: rawUrl,\n      extractedQuery: '',\n      coordinates,\n    };\n  }\n\n  // 0. Check embedded protobuf !15s<base64url> in Google Maps data= path\n  //    (carries the exact canonical local address when present!)\n  const data15sAddr = extractAddressFromData15s(rawUrl);\n  if (data15sAddr) {\n    return {\n      isGoogleMapsUrl: true,\n      isShortUrl: false,\n      sourceUrl: rawUrl,\n      extractedQuery: data15sAddr,\n      coordinates,\n    };\n  }\n\n  // 1. Check query parameters: query, q, destination, daddr\n  for (const key of ['query', 'q', 'destination', 'daddr']) {\n    const val = parsedUrl.searchParams.get(key);\n    if (val) {\n      const decoded = safeDecode(val);\n      const coordMatch = COORDS_ONLY_RE.exec(decoded);\n      if (coordMatch) {\n        coordinates = {\n          lat: Number.parseFloat(coordMatch[1]),\n          lng: Number.parseFloat(coordMatch[2]),\n        };\n      } else if (decoded) {\n        return {\n          isGoogleMapsUrl: true,\n          isShortUrl: false,\n          sourceUrl: rawUrl,\n          extractedQuery: decoded,\n          coordinates,\n        };\n      }\n    }\n  }\n\n  // 2. Check /maps/place/<segment> or /maps/search/<segment>\n  const placeMatch = /\\/maps\\/(?:place|search)\\/([^/]+)/i.exec(parsedUrl.pathname);\n  if (placeMatch?.[1]) {\n    const decoded = cleanPlaceSegment(placeMatch[1]);\n    const coordMatch = COORDS_ONLY_RE.exec(decoded);\n    if (coordMatch) {\n      coordinates = {\n        lat: Number.parseFloat(coordMatch[1]),\n        lng: Number.parseFloat(coordMatch[2]),\n      };\n    } else if (decoded && !decoded.startsWith('@') && !decoded.startsWith('data=')) {\n      return {\n        isGoogleMapsUrl: true,\n        isShortUrl: false,\n        sourceUrl: rawUrl,\n        extractedQuery: decoded,\n        coordinates,\n      };\n    }\n  }\n\n  // 3. Check /maps/dir/<origin>/<destination>\n  const dirMatch = /\\/maps\\/dir\\/(.+)$/i.exec(parsedUrl.pathname);\n  if (dirMatch?.[1]) {\n    const segments = dirMatch[1]\n      .split('/')\n      .map((s) => safeDecode(s))\n      .filter((s) => s && !s.startsWith('@') && !s.startsWith('data='));\n    const destination = segments[segments.length - 1];\n    if (destination && !COORDS_ONLY_RE.test(destination)) {\n      return {\n        isGoogleMapsUrl: true,\n        isShortUrl: false,\n        sourceUrl: rawUrl,\n        extractedQuery: destination,\n        coordinates,\n      };\n    }\n  }\n\n  return {\n    isGoogleMapsUrl: true,\n    isShortUrl: false,\n    sourceUrl: rawUrl,\n    extractedQuery: '',\n    coordinates,\n  };\n}\n\n/**\n * Expand a short Google Maps URL (maps.app.goo.gl / goo.gl/maps) by following redirects.\n * Intended for Node.js CLI usage where CORS does not restrict redirect inspection.\n */\nexport async function expandGoogleMapsShortUrl(\n  shortUrl: string,\n  fetchFn: typeof globalThis.fetch = globalThis.fetch,\n): Promise<string> {\n  if (!isShortGoogleMapsUrl(shortUrl)) return shortUrl;\n  const res = await fetchFn(shortUrl, {\n    method: 'HEAD',\n    redirect: 'follow',\n  });\n  return res.url || shortUrl;\n}\n"
+      "sourceCode": "export interface ParsedGoogleMapsInput {\n  /** Whether a Google Maps URL was detected in the input. */\n  isGoogleMapsUrl: boolean;\n  /** Whether the URL is a short link (maps.app.goo.gl / goo.gl/maps) that requires redirect expansion. */\n  isShortUrl: boolean;\n  /** Original Google Maps URL found in the input, if any. */\n  sourceUrl?: string;\n  /** Extracted address or query string ready for ZipcodeEngine resolution. */\n  extractedQuery: string;\n  /** Extracted lat/lng coordinates if present in the URL. */\n  coordinates?: { lat: number; lng: number };\n}\n\nconst GOOGLE_MAPS_HOST_RE = /^(?:(?:www|maps)\\.)?google\\.[a-z.]{2,6}$/i;\nconst SHORT_MAPS_HOST_RE = /^(?:maps\\.app\\.goo\\.gl|goo\\.gl)$/i;\nconst COORDS_ONLY_RE = /^\\s*(-?\\d+(?:\\.\\d+)?)\\s*,\\s*(-?\\d+(?:\\.\\d+)?)\\s*$/;\nconst AT_COORDS_RE = /@(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)/;\nconst URL_IN_TEXT_RE = /https?:\\/\\/[^\\s<>]+/i;\nconst TAIWAN_ADDR_HINT_RE = /(?:[縣市區鄉鎮路街道段巷弄號樓]|郵局|信箱|\\b(?:Rd\\.?|St\\.?|Sec\\.?|Dist\\.?|City|County|Taiwan)\\b)/i;\n\nfunction safeDecode(segment: string): string {\n  const replaced = segment.replace(/\\+/g, ' ');\n  try {\n    return decodeURIComponent(replaced).trim();\n  } catch {\n    return replaced.trim();\n  }\n}\n\nexport function buildGoogleMapsUrl(query: string): string {\n  const trimmed = query.trim();\n  if (!trimmed) return '';\n  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;\n}\n\nexport function buildGoogleMapsEmbedUrl(query: string, lang: string = 'zh-TW'): string {\n  const trimmed = query.trim();\n  if (!trimmed) return '';\n  const hl = lang === 'en' ? 'en' : 'zh-TW';\n  return `https://maps.google.com/maps?q=${encodeURIComponent(trimmed)}&output=embed&hl=${hl}`;\n}\n\n/**\n * Extract the original searched/canonical address string from Google Maps'\n * `!15s<base64url>` protobuf parameter when present (e.g. `110204 臺北市信義區市府路1號`).\n */\nfunction extractAddressFromData15s(rawUrl: string): string {\n  const m = /!15s([A-Za-z0-9_-]+)/.exec(rawUrl);\n  if (!m?.[1]) return '';\n  try {\n    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');\n    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);\n    const binary = atob(padded);\n    const bytes = new Uint8Array(binary.length);\n    for (let i = 0; i < binary.length; i++) {\n      bytes[i] = binary.charCodeAt(i);\n    }\n    // Protobuf wire format: field 1, wire type 2 (0x0a), varint length, UTF-8 bytes\n    if (bytes.length > 2 && bytes[0] === 0x0a) {\n      let len = 0;\n      let shift = 0;\n      let pos = 1;\n      while (pos < bytes.length) {\n        const b = bytes[pos++];\n        len |= (b & 0x7f) << shift;\n        if ((b & 0x80) === 0) break;\n        shift += 7;\n      }\n      if (len > 0 && pos + len <= bytes.length) {\n        const text = new TextDecoder('utf-8', { fatal: false })\n          .decode(bytes.subarray(pos, pos + len))\n          .trim();\n        if (text && TAIWAN_ADDR_HINT_RE.test(text)) {\n          return text;\n        }\n      }\n    }\n  } catch {\n    // Ignore malformed base64/protobuf\n  }\n  return '';\n}\n\nfunction cleanPlaceSegment(segment: string): string {\n  return safeDecode(segment)\n    // Google Maps Taiwan English URLs often append '號' to 'No. 1號'\n    .replace(/\\b(No\\.?\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?)號\\b/gi, '$1')\n    .replace(/\\b(No\\.?\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?)號(?=[,\\s]|$)/gi, '$1')\n    .trim();\n}\n\nexport function isShortGoogleMapsUrl(rawUrl: string): boolean {\n  try {\n    const u = new URL(rawUrl.trim());\n    if (u.hostname.toLowerCase() === 'maps.app.goo.gl') return true;\n    if (u.hostname.toLowerCase() === 'goo.gl' && u.pathname.startsWith('/maps')) return true;\n    return false;\n  } catch {\n    return false;\n  }\n}\n\nfunction isGoogleMapsUrl(u: URL): boolean {\n  if (SHORT_MAPS_HOST_RE.test(u.hostname)) {\n    return u.hostname.toLowerCase() === 'maps.app.goo.gl' || u.pathname.startsWith('/maps');\n  }\n  if (!GOOGLE_MAPS_HOST_RE.test(u.hostname)) return false;\n  return (\n    u.hostname.toLowerCase().startsWith('maps.') ||\n    u.pathname.startsWith('/maps') ||\n    u.searchParams.has('q') ||\n    u.searchParams.has('query')\n  );\n}\n\n/**\n * Unwrap Google EU consent wrapper URLs like:\n * `https://consent.google.com/ml?continue=https://www.google.com/maps/place/...`\n */\nfunction unwrapConsentUrl(rawUrl: string): string {\n  try {\n    const u = new URL(rawUrl);\n    if (u.hostname.toLowerCase() === 'consent.google.com') {\n      const cont = u.searchParams.get('continue');\n      if (cont) return cont;\n    }\n  } catch {\n    // ignore\n  }\n  return rawUrl;\n}\n\n/**\n * Parse a Google Maps URL (or a multi-line Google Maps mobile share snippet)\n * and extract the Taiwan/Japan address string and/or coordinates.\n */\nexport function parseGoogleMapsInput(rawInput: string): ParsedGoogleMapsInput {\n  const trimmed = rawInput.trim();\n  if (!trimmed) {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: '' };\n  }\n\n  const urlMatch = URL_IN_TEXT_RE.exec(trimmed);\n  if (!urlMatch) {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };\n  }\n\n  const rawUrl = unwrapConsentUrl(urlMatch[0]);\n  let parsedUrl: URL;\n  try {\n    parsedUrl = new URL(rawUrl);\n  } catch {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };\n  }\n\n  if (!isGoogleMapsUrl(parsedUrl)) {\n    return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };\n  }\n\n  // Extract coordinates from /@lat,lng if present\n  let coordinates: { lat: number; lng: number } | undefined;\n  const atMatch = AT_COORDS_RE.exec(parsedUrl.pathname);\n  if (atMatch) {\n    const lat = Number.parseFloat(atMatch[1]);\n    const lng = Number.parseFloat(atMatch[2]);\n    if (!Number.isNaN(lat) && !Number.isNaN(lng)) {\n      coordinates = { lat, lng };\n    }\n  }\n\n  // If the user pasted a multi-line Google Maps share snippet (name + address + short link),\n  // score lines so real street addresses beat place titles like \"臺北市政府\".\n  const textWithoutUrl = trimmed.replace(rawUrl, '').trim();\n  if (textWithoutUrl) {\n    const lines = textWithoutUrl\n      .split(/\\r?\\n/)\n      .map((l) => l.trim())\n      .filter(Boolean);\n    let bestLine = '';\n    let bestScore = 0;\n    for (const line of lines) {\n      let score = 0;\n      if (/(?:[路街道段巷弄號樓]|郵局|信箱|\\b(?:No\\.?|Rd\\.?|St\\.?|Sec\\.?|Ln\\.?|Aly\\.?)\\b)/i.test(line)) score += 3;\n      if (/(?:[區鄉鎮]|\\b(?:Dist\\.?|Township)\\b)/i.test(line)) score += 2;\n      if (/(?:[縣市]|\\b(?:City|County|Taiwan)\\b)/i.test(line)) score += 1;\n      if (/^\\d{3,6}\\s*/.test(line)) score += 2;\n      if (score > bestScore) {\n        bestScore = score;\n        bestLine = line;\n      }\n    }\n    if (bestLine && TAIWAN_ADDR_HINT_RE.test(bestLine)) {\n      return {\n        isGoogleMapsUrl: true,\n        isShortUrl: false,\n        sourceUrl: rawUrl,\n        extractedQuery: bestLine,\n        coordinates,\n      };\n    }\n  }\n\n  if (isShortGoogleMapsUrl(rawUrl)) {\n    return {\n      isGoogleMapsUrl: true,\n      isShortUrl: true,\n      sourceUrl: rawUrl,\n      extractedQuery: '',\n      coordinates,\n    };\n  }\n\n  // 0. Check embedded protobuf !15s<base64url> in Google Maps data= path\n  //    (carries the exact canonical local address when present!)\n  const data15sAddr = extractAddressFromData15s(rawUrl);\n  if (data15sAddr) {\n    return {\n      isGoogleMapsUrl: true,\n      isShortUrl: false,\n      sourceUrl: rawUrl,\n      extractedQuery: data15sAddr,\n      coordinates,\n    };\n  }\n\n  // 1. Check query parameters: query, q, destination, daddr\n  for (const key of ['query', 'q', 'destination', 'daddr']) {\n    const val = parsedUrl.searchParams.get(key);\n    if (val) {\n      const decoded = safeDecode(val);\n      const coordMatch = COORDS_ONLY_RE.exec(decoded);\n      if (coordMatch) {\n        coordinates = {\n          lat: Number.parseFloat(coordMatch[1]),\n          lng: Number.parseFloat(coordMatch[2]),\n        };\n      } else if (decoded) {\n        return {\n          isGoogleMapsUrl: true,\n          isShortUrl: false,\n          sourceUrl: rawUrl,\n          extractedQuery: decoded,\n          coordinates,\n        };\n      }\n    }\n  }\n\n  // 2. Check /maps/place/<segment> or /maps/search/<segment>\n  const placeMatch = /\\/maps\\/(?:place|search)\\/([^/]+)/i.exec(parsedUrl.pathname);\n  if (placeMatch?.[1]) {\n    const decoded = cleanPlaceSegment(placeMatch[1]);\n    const coordMatch = COORDS_ONLY_RE.exec(decoded);\n    if (coordMatch) {\n      coordinates = {\n        lat: Number.parseFloat(coordMatch[1]),\n        lng: Number.parseFloat(coordMatch[2]),\n      };\n    } else if (decoded && !decoded.startsWith('@') && !decoded.startsWith('data=')) {\n      return {\n        isGoogleMapsUrl: true,\n        isShortUrl: false,\n        sourceUrl: rawUrl,\n        extractedQuery: decoded,\n        coordinates,\n      };\n    }\n  }\n\n  // 3. Check /maps/dir/<origin>/<destination>\n  const dirMatch = /\\/maps\\/dir\\/(.+)$/i.exec(parsedUrl.pathname);\n  if (dirMatch?.[1]) {\n    const segments = dirMatch[1]\n      .split('/')\n      .map((s) => safeDecode(s))\n      .filter((s) => s && !s.startsWith('@') && !s.startsWith('data='));\n    const destination = segments[segments.length - 1];\n    if (destination && !COORDS_ONLY_RE.test(destination)) {\n      return {\n        isGoogleMapsUrl: true,\n        isShortUrl: false,\n        sourceUrl: rawUrl,\n        extractedQuery: destination,\n        coordinates,\n      };\n    }\n  }\n\n  return {\n    isGoogleMapsUrl: true,\n    isShortUrl: false,\n    sourceUrl: rawUrl,\n    extractedQuery: '',\n    coordinates,\n  };\n}\n\n/**\n * Expand a short Google Maps URL (maps.app.goo.gl / goo.gl/maps) by following redirects.\n * Intended for Node.js CLI usage where CORS does not restrict redirect inspection.\n */\nexport async function expandGoogleMapsShortUrl(\n  shortUrl: string,\n  fetchFn: typeof globalThis.fetch = globalThis.fetch,\n): Promise<string> {\n  if (!isShortGoogleMapsUrl(shortUrl)) return shortUrl;\n  const res = await fetchFn(shortUrl, {\n    method: 'HEAD',\n    redirect: 'follow',\n  });\n  return unwrapConsentUrl(res.url || shortUrl);\n}\n\nconst browserExpandCache = new Map<string, string>();\n\n/**\n * Expand a short Google Maps URL in a static browser environment (e.g. GitHub Pages)\n * using a CORS-enabled public unshortener (`unshorten.me`), with in-memory caching.\n */\nexport async function expandGoogleMapsShortUrlInBrowser(\n  shortUrl: string,\n  options: { signal?: AbortSignal; fetch?: typeof globalThis.fetch } = {},\n): Promise<string | null> {\n  const clean = shortUrl.trim();\n  if (!isShortGoogleMapsUrl(clean)) return clean;\n\n  const cached = browserExpandCache.get(clean);\n  if (cached) return cached;\n\n  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);\n  try {\n    const res = await fetchFn(`https://unshorten.me/json/${clean}`, {\n      signal: options.signal,\n    });\n    if (!res.ok) return null;\n    const data = (await res.json()) as { success?: boolean; resolved_url?: string };\n    if (data?.success && data.resolved_url) {\n      const unwrapped = unwrapConsentUrl(data.resolved_url);\n      browserExpandCache.set(clean, unwrapped);\n      return unwrapped;\n    }\n  } catch {\n    // Offline, aborted, or rate-limited\n  }\n  return null;\n}\n"
     },
     "src/core/index.ts": {
       "path": "src/core/index.ts",
@@ -2836,7 +2994,7 @@
         "5": {
           "hits": 0
         },
-        "12": {
+        "13": {
           "hits": 0
         }
       },
@@ -2847,7 +3005,7 @@
           "hits": 0
         }
       ],
-      "sourceCode": "export { ZipcodeEngine, detectInputLanguage } from './engine.ts';\nexport { loadBrowserEngine } from './browser.ts';\nexport { decodePackedTsv } from './tsv.ts';\nexport { buildReverseIndex, parseAndReverseEnglishAddress, normalizeEnKey } from './reverseIndex.ts';\nexport {\n  buildGoogleMapsUrl,\n  buildGoogleMapsEmbedUrl,\n  parseGoogleMapsInput,\n  isShortGoogleMapsUrl,\n  expandGoogleMapsShortUrl,\n} from './googleMaps.ts';\nexport { JapanPostalEngine, looksLikeJapanInput, formatJpZip, normalizeJpText } from './japan.ts';\nexport type { ParsedGoogleMapsInput } from './googleMaps.ts';\nexport type {\n  AddressLookupOutput,\n  ChineseAddressParts,\n  CountryCode,\n  EngineData,\n  InputLanguage,\n  LookupResolution,\n  LookupSource,\n  ResolveOptions,\n} from './types.ts';\n"
+      "sourceCode": "export { ZipcodeEngine, detectInputLanguage } from './engine.ts';\nexport { loadBrowserEngine } from './browser.ts';\nexport { decodePackedTsv } from './tsv.ts';\nexport { buildReverseIndex, parseAndReverseEnglishAddress, normalizeEnKey } from './reverseIndex.ts';\nexport {\n  buildGoogleMapsUrl,\n  buildGoogleMapsEmbedUrl,\n  parseGoogleMapsInput,\n  isShortGoogleMapsUrl,\n  expandGoogleMapsShortUrl,\n  expandGoogleMapsShortUrlInBrowser,\n} from './googleMaps.ts';\nexport { JapanPostalEngine, looksLikeJapanInput, formatJpZip, normalizeJpText } from './japan.ts';\nexport type { ParsedGoogleMapsInput } from './googleMaps.ts';\nexport type {\n  AddressLookupOutput,\n  ChineseAddressParts,\n  CountryCode,\n  EngineData,\n  InputLanguage,\n  LookupResolution,\n  LookupSource,\n  ResolveOptions,\n} from './types.ts';\n"
     },
     "src/core/japan.ts": {
       "path": "src/core/japan.ts",
@@ -2986,42 +3144,42 @@
           }
         },
         "63": {
-          "hits": 27
+          "hits": 28
         },
         "64": {
-          "hits": 27
+          "hits": 28
         },
         "65": {
-          "hits": 27,
+          "hits": 28,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "66": {
-          "hits": 509,
+          "hits": 527,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "67": {
-          "hits": 509
+          "hits": 527
         },
         "68": {
-          "hits": 27
+          "hits": 28
         },
         "69": {
-          "hits": 27
+          "hits": 28
         },
         "70": {
-          "hits": 27
+          "hits": 28
         },
         "71": {
-          "hits": 27
+          "hits": 28
         },
         "72": {
-          "hits": 27
+          "hits": 28
         },
         "74": {
           "hits": 6249,
@@ -3056,69 +3214,69 @@
           }
         },
         "83": {
-          "hits": 35
+          "hits": 36
         },
         "84": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "85": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "86": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "87": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "88": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "89": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "90": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "91": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 3,
             "taken": 3
           }
         },
         "93": {
-          "hits": 22
+          "hits": 23
         },
         "94": {
-          "hits": 35,
+          "hits": 36,
           "branches": {
             "total": 1,
             "taken": 1
@@ -3135,10 +3293,10 @@
           }
         },
         "97": {
-          "hits": 21
+          "hits": 22
         },
         "98": {
-          "hits": 21
+          "hits": 22
         },
         "100": {
           "hits": 1,
@@ -4623,7 +4781,7 @@
         {
           "name": "normalizeJpText",
           "line": 62,
-          "hits": 27
+          "hits": 28
         },
         {
           "name": "normalizeEnToken",
@@ -4633,7 +4791,7 @@
         {
           "name": "looksLikeJapanInput",
           "line": 82,
-          "hits": 35
+          "hits": 36
         },
         {
           "name": "formatJpZip",
@@ -4927,10 +5085,10 @@
         "pct": 100
       },
       "branches": {
-        "total": 84,
-        "covered": 51,
+        "total": 85,
+        "covered": 52,
         "skipped": 33,
-        "pct": 60.71
+        "pct": 61.18
       },
       "lineDetails": {
         "1": {
@@ -5852,8 +6010,8 @@
         "318": {
           "hits": 11,
           "branches": {
-            "total": 1,
-            "taken": 1
+            "total": 2,
+            "taken": 2
           }
         },
         "319": {
@@ -7240,11 +7398,265 @@
           }
         }
       }
+    },
+    {
+      "commit": {
+        "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+        "shortSha": "f3ef18f",
+        "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+        "author": "Yongjhih Chen",
+        "date": "2026-12-06T12:42:00.000Z",
+        "branch": "main"
+      },
+      "summary": {
+        "lines": {
+          "total": 1490,
+          "covered": 1261,
+          "skipped": 229,
+          "pct": 84.63
+        },
+        "functions": {
+          "total": 39,
+          "covered": 37,
+          "skipped": 2,
+          "pct": 94.87
+        },
+        "branches": {
+          "total": 453,
+          "covered": 290,
+          "skipped": 163,
+          "pct": 64.02
+        }
+      },
+      "folderSummaries": {
+        "": {
+          "lines": {
+            "total": 1490,
+            "covered": 1261,
+            "skipped": 229,
+            "pct": 84.63
+          },
+          "functions": {
+            "total": 39,
+            "covered": 37,
+            "skipped": 2,
+            "pct": 94.87
+          },
+          "branches": {
+            "total": 453,
+            "covered": 290,
+            "skipped": 163,
+            "pct": 64.02
+          }
+        },
+        "src": {
+          "lines": {
+            "total": 1490,
+            "covered": 1261,
+            "skipped": 229,
+            "pct": 84.63
+          },
+          "functions": {
+            "total": 39,
+            "covered": 37,
+            "skipped": 2,
+            "pct": 94.87
+          },
+          "branches": {
+            "total": 453,
+            "covered": 290,
+            "skipped": 163,
+            "pct": 64.02
+          }
+        },
+        "src/core": {
+          "lines": {
+            "total": 1490,
+            "covered": 1261,
+            "skipped": 229,
+            "pct": 84.63
+          },
+          "functions": {
+            "total": 39,
+            "covered": 37,
+            "skipped": 2,
+            "pct": 94.87
+          },
+          "branches": {
+            "total": 453,
+            "covered": 290,
+            "skipped": 163,
+            "pct": 64.02
+          }
+        }
+      },
+      "fileSummaries": {
+        "src/core/browser.ts": {
+          "lines": {
+            "total": 50,
+            "covered": 0,
+            "skipped": 50,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          },
+          "branches": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          }
+        },
+        "src/core/engine.ts": {
+          "lines": {
+            "total": 348,
+            "covered": 309,
+            "skipped": 39,
+            "pct": 88.79
+          },
+          "functions": {
+            "total": 7,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 118,
+            "covered": 71,
+            "skipped": 47,
+            "pct": 60.17
+          }
+        },
+        "src/core/googleMaps.ts": {
+          "lines": {
+            "total": 274,
+            "covered": 245,
+            "skipped": 29,
+            "pct": 89.42
+          },
+          "functions": {
+            "total": 11,
+            "covered": 11,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 87,
+            "covered": 64,
+            "skipped": 23,
+            "pct": 73.56
+          }
+        },
+        "src/core/index.ts": {
+          "lines": {
+            "total": 6,
+            "covered": 0,
+            "skipped": 6,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          },
+          "branches": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          }
+        },
+        "src/core/japan.ts": {
+          "lines": {
+            "total": 436,
+            "covered": 394,
+            "skipped": 42,
+            "pct": 90.37
+          },
+          "functions": {
+            "total": 10,
+            "covered": 10,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 142,
+            "covered": 90,
+            "skipped": 52,
+            "pct": 63.38
+          }
+        },
+        "src/core/node.ts": {
+          "lines": {
+            "total": 54,
+            "covered": 48,
+            "skipped": 6,
+            "pct": 88.89
+          },
+          "functions": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 9,
+            "covered": 5,
+            "skipped": 4,
+            "pct": 55.56
+          }
+        },
+        "src/core/reverseIndex.ts": {
+          "lines": {
+            "total": 302,
+            "covered": 245,
+            "skipped": 57,
+            "pct": 81.13
+          },
+          "functions": {
+            "total": 5,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 85,
+            "covered": 52,
+            "skipped": 33,
+            "pct": 61.18
+          }
+        },
+        "src/core/tsv.ts": {
+          "lines": {
+            "total": 20,
+            "covered": 20,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 10,
+            "covered": 8,
+            "skipped": 2,
+            "pct": 80
+          }
+        }
+      }
     }
   ],
   "refs": {
     "branches": {
-      "main": "32a78c2a0d4b52b826a6aecf9af51d2028b6ffc4"
+      "main": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf"
     },
     "tags": {}
   },
@@ -7301,6 +7713,19 @@
         "branchesPct": 64.32,
         "linesCovered": 1229,
         "linesTotal": 1454
+      },
+      {
+        "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+        "shortSha": "f3ef18f",
+        "date": "2026-12-06T12:42:00.000Z",
+        "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+        "author": "Yongjhih Chen",
+        "branch": "main",
+        "linesPct": 84.63,
+        "functionsPct": 94.87,
+        "branchesPct": 64.02,
+        "linesCovered": 1261,
+        "linesTotal": 1490
       }
     ],
     "folders": {
@@ -7356,6 +7781,19 @@
           "branchesPct": 64.32,
           "linesCovered": 1229,
           "linesTotal": 1454
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 84.63,
+          "functionsPct": 94.87,
+          "branchesPct": 64.02,
+          "linesCovered": 1261,
+          "linesTotal": 1490
         }
       ],
       "src": [
@@ -7410,6 +7848,19 @@
           "branchesPct": 64.32,
           "linesCovered": 1229,
           "linesTotal": 1454
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 84.63,
+          "functionsPct": 94.87,
+          "branchesPct": 64.02,
+          "linesCovered": 1261,
+          "linesTotal": 1490
         }
       ],
       "src/core": [
@@ -7464,6 +7915,19 @@
           "branchesPct": 64.32,
           "linesCovered": 1229,
           "linesTotal": 1454
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 84.63,
+          "functionsPct": 94.87,
+          "branchesPct": 64.02,
+          "linesCovered": 1261,
+          "linesTotal": 1490
         }
       ]
     },
@@ -7513,6 +7977,19 @@
           "shortSha": "32a78c2",
           "date": "2026-12-06T12:32:44.000Z",
           "message": "fix(ci): build covpages from github.com/yongjhih/covpages instead of npm registry",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 0,
+          "functionsPct": 0,
+          "branchesPct": 0,
+          "linesCovered": 0,
+          "linesTotal": 50
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
           "author": "Yongjhih Chen",
           "branch": "main",
           "linesPct": 0,
@@ -7574,6 +8051,19 @@
           "branchesPct": 60.17,
           "linesCovered": 309,
           "linesTotal": 348
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 88.79,
+          "functionsPct": 100,
+          "branchesPct": 60.17,
+          "linesCovered": 309,
+          "linesTotal": 348
         }
       ],
       "src/core/index.ts": [
@@ -7621,6 +8111,19 @@
           "shortSha": "32a78c2",
           "date": "2026-12-06T12:32:44.000Z",
           "message": "fix(ci): build covpages from github.com/yongjhih/covpages instead of npm registry",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 0,
+          "functionsPct": 0,
+          "branchesPct": 0,
+          "linesCovered": 0,
+          "linesTotal": 6
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
           "author": "Yongjhih Chen",
           "branch": "main",
           "linesPct": 0,
@@ -7682,6 +8185,19 @@
           "branchesPct": 55.56,
           "linesCovered": 48,
           "linesTotal": 54
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 88.89,
+          "functionsPct": 100,
+          "branchesPct": 55.56,
+          "linesCovered": 48,
+          "linesTotal": 54
         }
       ],
       "src/core/reverseIndex.ts": [
@@ -7734,6 +8250,19 @@
           "linesPct": 81.13,
           "functionsPct": 100,
           "branchesPct": 60.71,
+          "linesCovered": 245,
+          "linesTotal": 302
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 81.13,
+          "functionsPct": 100,
+          "branchesPct": 61.18,
           "linesCovered": 245,
           "linesTotal": 302
         }
@@ -7790,6 +8319,19 @@
           "branchesPct": 80,
           "linesCovered": 20,
           "linesTotal": 20
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 80,
+          "linesCovered": 20,
+          "linesTotal": 20
         }
       ],
       "src/core/googleMaps.ts": [
@@ -7831,6 +8373,19 @@
           "branchesPct": 77.33,
           "linesCovered": 213,
           "linesTotal": 238
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 89.42,
+          "functionsPct": 100,
+          "branchesPct": 73.56,
+          "linesCovered": 245,
+          "linesTotal": 274
         }
       ],
       "src/core/japan.ts": [
@@ -7852,6 +8407,19 @@
           "shortSha": "32a78c2",
           "date": "2026-12-06T12:32:44.000Z",
           "message": "fix(ci): build covpages from github.com/yongjhih/covpages instead of npm registry",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 90.37,
+          "functionsPct": 100,
+          "branchesPct": 63.38,
+          "linesCovered": 394,
+          "linesTotal": 436
+        },
+        {
+          "sha": "f3ef18f6e87ecded06ed512b8a3285ccdb66c9cf",
+          "shortSha": "f3ef18f",
+          "date": "2026-12-06T12:42:00.000Z",
+          "message": "feat: decode Google Maps !15s address data and add embedded map preview with iframe copy",
           "author": "Yongjhih Chen",
           "branch": "main",
           "linesPct": 90.37,

@@ -114,8 +114,25 @@ function isGoogleMapsUrl(u: URL): boolean {
 }
 
 /**
+ * Unwrap Google EU consent wrapper URLs like:
+ * `https://consent.google.com/ml?continue=https://www.google.com/maps/place/...`
+ */
+function unwrapConsentUrl(rawUrl: string): string {
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname.toLowerCase() === 'consent.google.com') {
+      const cont = u.searchParams.get('continue');
+      if (cont) return cont;
+    }
+  } catch {
+    // ignore
+  }
+  return rawUrl;
+}
+
+/**
  * Parse a Google Maps URL (or a multi-line Google Maps mobile share snippet)
- * and extract the Taiwan address string and/or coordinates.
+ * and extract the Taiwan/Japan address string and/or coordinates.
  */
 export function parseGoogleMapsInput(rawInput: string): ParsedGoogleMapsInput {
   const trimmed = rawInput.trim();
@@ -128,7 +145,7 @@ export function parseGoogleMapsInput(rawInput: string): ParsedGoogleMapsInput {
     return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };
   }
 
-  const rawUrl = urlMatch[0];
+  const rawUrl = unwrapConsentUrl(urlMatch[0]);
   let parsedUrl: URL;
   try {
     parsedUrl = new URL(rawUrl);
@@ -291,5 +308,39 @@ export async function expandGoogleMapsShortUrl(
     method: 'HEAD',
     redirect: 'follow',
   });
-  return res.url || shortUrl;
+  return unwrapConsentUrl(res.url || shortUrl);
+}
+
+const browserExpandCache = new Map<string, string>();
+
+/**
+ * Expand a short Google Maps URL in a static browser environment (e.g. GitHub Pages)
+ * using a CORS-enabled public unshortener (`unshorten.me`), with in-memory caching.
+ */
+export async function expandGoogleMapsShortUrlInBrowser(
+  shortUrl: string,
+  options: { signal?: AbortSignal; fetch?: typeof globalThis.fetch } = {},
+): Promise<string | null> {
+  const clean = shortUrl.trim();
+  if (!isShortGoogleMapsUrl(clean)) return clean;
+
+  const cached = browserExpandCache.get(clean);
+  if (cached) return cached;
+
+  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);
+  try {
+    const res = await fetchFn(`https://unshorten.me/json/${clean}`, {
+      signal: options.signal,
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { success?: boolean; resolved_url?: string };
+    if (data?.success && data.resolved_url) {
+      const unwrapped = unwrapConsentUrl(data.resolved_url);
+      browserExpandCache.set(clean, unwrapped);
+      return unwrapped;
+    }
+  } catch {
+    // Offline, aborted, or rate-limited
+  }
+  return null;
 }
