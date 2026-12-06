@@ -15,6 +15,7 @@ export {
   OFFLINE_LANDMARKS,
   lookupOfflineLandmark,
   searchOnlineLandmark,
+  reverseGeocodeOnline,
 } from './landmarks.ts';
 export type { LandmarkEntry, OnlineLandmarkMatch } from './landmarks.ts';
 export type { ParsedGoogleMapsInput } from './googleMaps.ts';

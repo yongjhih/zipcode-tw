@@ -925,6 +925,7 @@ function formatEnglish(parts, country = DEFAULT_COUNTRY) {
 var GOOGLE_MAPS_HOST_RE = /^(?:(?:www|maps)\.)?google\.[a-z.]{2,6}$/i;
 var SHORT_MAPS_HOST_RE = /^(?:maps\.app\.goo\.gl|goo\.gl)$/i;
 var COORDS_ONLY_RE = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/;
+var PIN_COORDS_RE = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/;
 var AT_COORDS_RE = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/;
 var URL_IN_TEXT_RE = /https?:\/\/[^\s<>]+/i;
 var TAIWAN_ADDR_HINT_RE = /(?:[縣市區鄉鎮路街道段巷弄號樓]|郵局|信箱|\b(?:Rd\.?|St\.?|Sec\.?|Dist\.?|City|County|Taiwan)\b)/i;
@@ -1030,10 +1031,12 @@ function parseGoogleMapsInput(rawInput) {
     return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };
   }
   let coordinates;
+  const pinMatch = PIN_COORDS_RE.exec(rawUrl);
   const atMatch = AT_COORDS_RE.exec(parsedUrl.pathname);
-  if (atMatch) {
-    const lat = Number.parseFloat(atMatch[1]);
-    const lng = Number.parseFloat(atMatch[2]);
+  const coordSource = pinMatch ?? atMatch;
+  if (coordSource) {
+    const lat = Number.parseFloat(coordSource[1]);
+    const lng = Number.parseFloat(coordSource[2]);
     if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
       coordinates = { lat, lng };
     }

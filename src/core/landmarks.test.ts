@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getNodeEngine } from './node.ts';
-import { lookupOfflineLandmark, searchOnlineLandmark } from './landmarks.ts';
+import { lookupOfflineLandmark, reverseGeocodeOnline, searchOnlineLandmark } from './landmarks.ts';
 
 const engine = getNodeEngine();
 
@@ -109,5 +109,37 @@ describe('Online Nominatim landmark fallback', () => {
 
     const resolved = engine.resolve(match!.address);
     expect(resolved.zipcode6.startsWith('110')).toBe(true);
+  });
+
+  it('reverse-geocodes Google Maps POI coordinates (e.g. 國立臺灣大學醫學院附設醫院健康大樓)', async () => {
+    const mockFetch = (async () =>
+      ({
+        ok: true,
+        json: async () => ({
+          name: '',
+          lat: '25.0408582',
+          lon: '121.5190439',
+          address: {
+            country_code: 'tw',
+            city: '臺北市',
+            suburb: '中正區',
+            road: '中山南路',
+            house_number: '7',
+            postcode: '100225',
+          },
+        }),
+      }) as unknown as Response) as typeof globalThis.fetch;
+
+    const match = await reverseGeocodeOnline(25.0408, 121.5193, {
+      fallbackName: '國立臺灣大學醫學院附設醫院健康大樓',
+      fetch: mockFetch,
+    });
+    expect(match).not.toBeNull();
+    expect(match!.name).toBe('國立臺灣大學醫學院附設醫院健康大樓');
+    expect(match!.address).toBe('臺北市中正區中山南路7號');
+
+    const resolved = engine.resolve(match!.address);
+    expect(resolved.zipcode6).toBe('100225');
+    expect(resolved.englishAddress).toContain('Zhongshan S. Rd.');
   });
 });

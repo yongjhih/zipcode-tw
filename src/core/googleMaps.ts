@@ -14,6 +14,7 @@ export interface ParsedGoogleMapsInput {
 const GOOGLE_MAPS_HOST_RE = /^(?:(?:www|maps)\.)?google\.[a-z.]{2,6}$/i;
 const SHORT_MAPS_HOST_RE = /^(?:maps\.app\.goo\.gl|goo\.gl)$/i;
 const COORDS_ONLY_RE = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/;
+const PIN_COORDS_RE = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/;
 const AT_COORDS_RE = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/;
 const URL_IN_TEXT_RE = /https?:\/\/[^\s<>]+/i;
 const TAIWAN_ADDR_HINT_RE = /(?:[縣市區鄉鎮路街道段巷弄號樓]|郵局|信箱|\b(?:Rd\.?|St\.?|Sec\.?|Dist\.?|City|County|Taiwan)\b)/i;
@@ -157,12 +158,14 @@ export function parseGoogleMapsInput(rawInput: string): ParsedGoogleMapsInput {
     return { isGoogleMapsUrl: false, isShortUrl: false, extractedQuery: trimmed };
   }
 
-  // Extract coordinates from /@lat,lng if present
+  // Extract exact pin coordinates (!3d<lat>!4d<lng>) first, falling back to camera center (/@lat,lng)
   let coordinates: { lat: number; lng: number } | undefined;
+  const pinMatch = PIN_COORDS_RE.exec(rawUrl);
   const atMatch = AT_COORDS_RE.exec(parsedUrl.pathname);
-  if (atMatch) {
-    const lat = Number.parseFloat(atMatch[1]);
-    const lng = Number.parseFloat(atMatch[2]);
+  const coordSource = pinMatch ?? atMatch;
+  if (coordSource) {
+    const lat = Number.parseFloat(coordSource[1]);
+    const lng = Number.parseFloat(coordSource[2]);
     if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
       coordinates = { lat, lng };
     }

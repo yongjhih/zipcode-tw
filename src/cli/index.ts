@@ -1,6 +1,6 @@
 import readline from 'node:readline';
 import { expandGoogleMapsShortUrl, isShortGoogleMapsUrl } from '../core/googleMaps.ts';
-import { searchOnlineLandmark } from '../core/landmarks.ts';
+import { reverseGeocodeOnline, searchOnlineLandmark } from '../core/landmarks.ts';
 import { getNodeEngine } from '../core/node.ts';
 import type { AddressLookupOutput } from '../core/types.ts';
 
@@ -160,8 +160,17 @@ async function resolveWithShortUrlExpansion(
   const initial = engine.resolve(effectiveQuery, {
     country: opts.noCountry ? null : 'Taiwan (R.O.C.)',
   });
-  if (initial.resolution === 'none' && !initial.fromGoogleMapsUrl && rawQuery.trim().length >= 2) {
-    const online = await searchOnlineLandmark(rawQuery);
+  if (initial.resolution === 'none' && !initial.googleMapsShortUrl && rawQuery.trim().length >= 2) {
+    let online = initial.googleMapsCoordinates
+      ? await reverseGeocodeOnline(
+          initial.googleMapsCoordinates.lat,
+          initial.googleMapsCoordinates.lng,
+          { fallbackName: initial.googleMapsExtractedQuery },
+        )
+      : null;
+    if (!online) {
+      online = await searchOnlineLandmark(initial.googleMapsExtractedQuery || rawQuery);
+    }
     if (online) {
       const resolved = engine.resolve(online.address, {
         country: opts.noCountry ? null : 'Taiwan (R.O.C.)',
@@ -169,7 +178,10 @@ async function resolveWithShortUrlExpansion(
       return {
         ...resolved,
         input: rawQuery,
-        detectedInputLang: 'landmark',
+        detectedInputLang: initial.fromGoogleMapsUrl ? 'gmaps' : 'landmark',
+        fromGoogleMapsUrl: initial.fromGoogleMapsUrl,
+        googleMapsExtractedQuery: initial.googleMapsExtractedQuery,
+        googleMapsCoordinates: initial.googleMapsCoordinates,
         landmarkName: online.name,
       };
     }

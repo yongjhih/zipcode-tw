@@ -364,6 +364,50 @@ interface NominatimItem {
   };
 }
 
+function nominatimItemToMatch(
+  top: NominatimItem | undefined,
+  fallbackName: string,
+): OnlineLandmarkMatch | null {
+  if (!top?.address) return null;
+
+  const cc = (top.address.country_code ?? '').toLowerCase();
+  if (cc && cc !== 'tw' && cc !== 'jp') return null;
+  const country: CountryCode = cc === 'jp' ? 'JP' : 'TW';
+  const a = top.address;
+
+  let address = '';
+  if (country === 'JP') {
+    const pref = a.province || a.state || '';
+    const city = a.city || a.county || a.town || '';
+    const ward = a.city_district || a.borough || a.suburb || '';
+    const town = a.quarter || a.neighbourhood || a.administrative || '';
+    const num = a.house_number || '';
+    const combined = [pref, city, ward !== city ? ward : '', town, num]
+      .filter(Boolean)
+      .join('');
+    address = combined || (a.postcode ? `〒${a.postcode}` : '');
+  } else {
+    const city = a.city || a.county || a.state || '';
+    const dist = a.suburb || a.city_district || a.town || '';
+    const road = a.road || '';
+    const num = a.house_number ? (a.house_number.endsWith('號') ? a.house_number : `${a.house_number}號`) : '';
+    const combined = [city, dist !== city ? dist : '', road, num]
+      .filter(Boolean)
+      .join('');
+    address = combined || (a.postcode ?? '');
+  }
+
+  if (!address) return null;
+
+  return {
+    name: top.name || fallbackName,
+    country,
+    address,
+    lat: top.lat ? Number.parseFloat(top.lat) : undefined,
+    lng: top.lon ? Number.parseFloat(top.lon) : undefined,
+  };
+}
+
 /**
  * Fallback online landmark search via OpenStreetMap Nominatim (CORS-enabled, zero API key)
  * scoped to Taiwan (`tw`) and Japan (`jp`).
@@ -384,59 +428,63 @@ export async function searchOnlineLandmark(
   try {
     const url =
       `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=tw,jp&limit=1&q=${encodeURIComponent(q)}`;
+    const headers: Record<string, string> = {
+      'Accept-Language': 'zh-TW,ja,en',
+    };
+    if (typeof window === 'undefined') {
+      headers['User-Agent'] = 'zipcode-tw/1.0 (+https://github.com/yongjhih/zipcode-tw)';
+    }
     const res = await fetchFn(url, {
       signal: options.signal,
-      headers: {
-        'Accept-Language': 'zh-TW,ja,en',
-      },
+      headers,
     });
     if (!res.ok) return null;
     const items = (await res.json()) as NominatimItem[];
-    const top = items?.[0];
-    if (!top?.address) {
-      onlineLandmarkCache.set(cacheKey, null);
-      return null;
-    }
-
-    const cc = (top.address.country_code ?? '').toLowerCase();
-    const country: CountryCode = cc === 'jp' ? 'JP' : 'TW';
-    const a = top.address;
-
-    let address = '';
-    if (country === 'JP') {
-      const pref = a.province || a.state || '';
-      const city = a.city || a.county || a.town || '';
-      const ward = a.city_district || a.borough || a.suburb || '';
-      const town = a.quarter || a.neighbourhood || a.administrative || '';
-      const num = a.house_number || '';
-      const combined = [pref, city, ward !== city ? ward : '', town, num]
-        .filter(Boolean)
-        .join('');
-      address = combined || (a.postcode ? `〒${a.postcode}` : '');
-    } else {
-      const city = a.city || a.county || a.state || '';
-      const dist = a.suburb || a.city_district || a.town || '';
-      const road = a.road || '';
-      const num = a.house_number ? (a.house_number.endsWith('號') ? a.house_number : `${a.house_number}號`) : '';
-      const combined = [city, dist !== city ? dist : '', road, num]
-        .filter(Boolean)
-        .join('');
-      address = combined || (a.postcode ?? '');
-    }
-
-    if (!address) {
-      onlineLandmarkCache.set(cacheKey, null);
-      return null;
-    }
-
-    const match: OnlineLandmarkMatch = {
-      name: top.name || q,
-      country,
-      address,
-      lat: top.lat ? Number.parseFloat(top.lat) : undefined,
-      lng: top.lon ? Number.parseFloat(top.lon) : undefined,
-    };
+    const match = nominatimItemToMatch(items?.[0], q);
     onlineLandmarkCache.set(cacheKey, match);
+    return match;
+  } catch {
+    return null;
+  }
+}
+
+const reverseGeocodeCache = new Map<string, OnlineLandmarkMatch | null>();
+
+/**
+ * Reverse geocode coordinates (e.g. from a Google Maps POI URL) via OpenStreetMap Nominatim
+ * to recover the Taiwan or Japan street address and resolve its exact postal code.
+ */
+export async function reverseGeocodeOnline(
+  lat: number,
+  lng: number,
+  options: { fallbackName?: string; signal?: AbortSignal; fetch?: typeof globalThis.fetch } = {},
+): Promise<OnlineLandmarkMatch | null> {
+  const key = `${lat.toFixed(5)},${lng.toFixed(5)}`;
+  if (reverseGeocodeCache.has(key)) {
+    return reverseGeocodeCache.get(key) ?? null;
+  }
+
+  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);
+  try {
+    const url =
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat=${encodeURIComponent(String(lat))}&lon=${encodeURIComponent(String(lng))}`;
+    const headers: Record<string, string> = {
+      'Accept-Language': 'zh-TW,ja,en',
+    };
+    if (typeof window === 'undefined') {
+      headers['User-Agent'] = 'zipcode-tw/1.0 (+https://github.com/yongjhih/zipcode-tw)';
+    }
+    const res = await fetchFn(url, {
+      signal: options.signal,
+      headers,
+    });
+    if (!res.ok) return null;
+    const item = (await res.json()) as NominatimItem;
+    const match = nominatimItemToMatch(item, options.fallbackName || key);
+    if (match && options.fallbackName) {
+      match.name = options.fallbackName;
+    }
+    reverseGeocodeCache.set(key, match);
     return match;
   } catch {
     return null;

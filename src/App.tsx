@@ -4,6 +4,7 @@ import {
   expandGoogleMapsShortUrlInBrowser,
   loadBrowserEngine,
   parseGoogleMapsInput,
+  reverseGeocodeOnline,
   searchOnlineLandmark,
   type AddressLookupOutput,
   type OnlineLandmarkMatch,
@@ -157,49 +158,7 @@ export function App() {
     return () => controller.abort();
   }, [rawResult?.googleMapsShortUrl, expandedShortUrl?.shortUrl]);
 
-  // Fallback online landmark lookup (OpenStreetMap Nominatim) when local lookup finds nothing
-  useEffect(() => {
-    const trimmed = query.trim();
-    if (
-      !rawResult ||
-      rawResult.resolution !== 'none' ||
-      rawResult.fromGoogleMapsUrl ||
-      trimmed.length < 2
-    ) {
-      setSearchingLandmark(false);
-      return;
-    }
-    if (onlineLandmark?.query === trimmed) {
-      setSearchingLandmark(false);
-      return;
-    }
-
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      setSearchingLandmark(true);
-      searchOnlineLandmark(trimmed, { signal: controller.signal })
-        .then((match) => {
-          if (!controller.signal.aborted) {
-            if (match) {
-              setOnlineLandmark({ query: trimmed, match });
-            }
-            setSearchingLandmark(false);
-          }
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setSearchingLandmark(false);
-          }
-        });
-    }, 450);
-
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [query, rawResult, onlineLandmark?.query]);
-
-  const result: AddressLookupOutput | null = useMemo(() => {
+  const expandedResult: AddressLookupOutput | null = useMemo(() => {
     if (!rawResult) return null;
     if (
       engine &&
@@ -210,24 +169,98 @@ export function App() {
         country: includeCountry ? 'Taiwan (R.O.C.)' : null,
       });
     }
+    return rawResult;
+  }, [engine, rawResult, expandedShortUrl, includeCountry]);
+
+  // Fallback online landmark / coordinate reverse-geocode (OpenStreetMap Nominatim)
+  // when local lookup finds nothing — works for both typed landmarks AND Google Maps POI URLs!
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (
+      !expandedResult ||
+      expandedResult.resolution !== 'none' ||
+      expandedResult.googleMapsShortUrl ||
+      trimmed.length < 2
+    ) {
+      setSearchingLandmark(false);
+      return;
+    }
+
+    const cacheKey = expandedResult.googleMapsCoordinates
+      ? `${trimmed}|${expandedResult.googleMapsCoordinates.lat},${expandedResult.googleMapsCoordinates.lng}`
+      : trimmed;
+
+    if (onlineLandmark?.query === cacheKey) {
+      setSearchingLandmark(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const delay = expandedResult.fromGoogleMapsUrl ? 50 : 450;
+    const timer = window.setTimeout(async () => {
+      setSearchingLandmark(true);
+      try {
+        let match: OnlineLandmarkMatch | null = null;
+        if (expandedResult.googleMapsCoordinates) {
+          match = await reverseGeocodeOnline(
+            expandedResult.googleMapsCoordinates.lat,
+            expandedResult.googleMapsCoordinates.lng,
+            {
+              fallbackName: expandedResult.googleMapsExtractedQuery,
+              signal: controller.signal,
+            },
+          );
+        }
+        if (!match) {
+          const searchTerm = expandedResult.googleMapsExtractedQuery || trimmed;
+          match = await searchOnlineLandmark(searchTerm, { signal: controller.signal });
+        }
+        if (!controller.signal.aborted) {
+          if (match) {
+            setOnlineLandmark({ query: cacheKey, match });
+          }
+          setSearchingLandmark(false);
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setSearchingLandmark(false);
+        }
+      }
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, expandedResult, onlineLandmark?.query]);
+
+  const result: AddressLookupOutput | null = useMemo(() => {
+    if (!expandedResult) return null;
+    const trimmed = query.trim();
+    const cacheKey = expandedResult.googleMapsCoordinates
+      ? `${trimmed}|${expandedResult.googleMapsCoordinates.lat},${expandedResult.googleMapsCoordinates.lng}`
+      : trimmed;
+
     if (
       engine &&
-      rawResult.resolution === 'none' &&
-      !rawResult.fromGoogleMapsUrl &&
-      onlineLandmark?.query === query.trim()
+      expandedResult.resolution === 'none' &&
+      onlineLandmark?.query === cacheKey
     ) {
       const resolved = engine.resolve(onlineLandmark.match.address, {
         country: includeCountry ? 'Taiwan (R.O.C.)' : null,
       });
       return {
         ...resolved,
-        input: query.trim(),
-        detectedInputLang: 'landmark',
+        input: trimmed,
+        detectedInputLang: expandedResult.fromGoogleMapsUrl ? 'gmaps' : 'landmark',
+        fromGoogleMapsUrl: expandedResult.fromGoogleMapsUrl,
+        googleMapsExtractedQuery: expandedResult.googleMapsExtractedQuery,
+        googleMapsCoordinates: expandedResult.googleMapsCoordinates,
         landmarkName: onlineLandmark.match.name,
       };
     }
-    return rawResult;
-  }, [engine, rawResult, expandedShortUrl, onlineLandmark, query, includeCountry]);
+    return expandedResult;
+  }, [engine, expandedResult, onlineLandmark, query, includeCountry]);
 
   const batchResults: AddressLookupOutput[] = useMemo(() => {
     if (!engine || tab !== 'batch') return [];

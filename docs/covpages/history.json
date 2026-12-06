@@ -1482,5 +1482,279 @@
         }
       }
     }
+  },
+  {
+    "commit": {
+      "sha": "053edb7c8a59dc458889dfdbd26cda4b62c304ab",
+      "shortSha": "053edb7",
+      "message": "feat: add offline Taiwan/Japan landmarks and online Nominatim landmark fallback",
+      "author": "Yongjhih Chen",
+      "date": "2026-12-06T12:50:49.000Z",
+      "branch": "main"
+    },
+    "summary": {
+      "lines": {
+        "total": 1921,
+        "covered": 1683,
+        "skipped": 238,
+        "pct": 87.61
+      },
+      "functions": {
+        "total": 44,
+        "covered": 42,
+        "skipped": 2,
+        "pct": 95.45
+      },
+      "branches": {
+        "total": 510,
+        "covered": 311,
+        "skipped": 199,
+        "pct": 60.98
+      }
+    },
+    "folderSummaries": {
+      "": {
+        "lines": {
+          "total": 1921,
+          "covered": 1683,
+          "skipped": 238,
+          "pct": 87.61
+        },
+        "functions": {
+          "total": 44,
+          "covered": 42,
+          "skipped": 2,
+          "pct": 95.45
+        },
+        "branches": {
+          "total": 510,
+          "covered": 311,
+          "skipped": 199,
+          "pct": 60.98
+        }
+      },
+      "src": {
+        "lines": {
+          "total": 1921,
+          "covered": 1683,
+          "skipped": 238,
+          "pct": 87.61
+        },
+        "functions": {
+          "total": 44,
+          "covered": 42,
+          "skipped": 2,
+          "pct": 95.45
+        },
+        "branches": {
+          "total": 510,
+          "covered": 311,
+          "skipped": 199,
+          "pct": 60.98
+        }
+      },
+      "src/core": {
+        "lines": {
+          "total": 1921,
+          "covered": 1683,
+          "skipped": 238,
+          "pct": 87.61
+        },
+        "functions": {
+          "total": 44,
+          "covered": 42,
+          "skipped": 2,
+          "pct": 95.45
+        },
+        "branches": {
+          "total": 510,
+          "covered": 311,
+          "skipped": 199,
+          "pct": 60.98
+        }
+      }
+    },
+    "fileSummaries": {
+      "src/core/browser.ts": {
+        "lines": {
+          "total": 50,
+          "covered": 0,
+          "skipped": 50,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        },
+        "branches": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        }
+      },
+      "src/core/engine.ts": {
+        "lines": {
+          "total": 359,
+          "covered": 320,
+          "skipped": 39,
+          "pct": 89.14
+        },
+        "functions": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 121,
+          "covered": 74,
+          "skipped": 47,
+          "pct": 61.16
+        }
+      },
+      "src/core/googleMaps.ts": {
+        "lines": {
+          "total": 277,
+          "covered": 248,
+          "skipped": 29,
+          "pct": 89.53
+        },
+        "functions": {
+          "total": 11,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 91,
+          "covered": 68,
+          "skipped": 23,
+          "pct": 74.73
+        }
+      },
+      "src/core/index.ts": {
+        "lines": {
+          "total": 7,
+          "covered": 0,
+          "skipped": 7,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        },
+        "branches": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        }
+      },
+      "src/core/japan.ts": {
+        "lines": {
+          "total": 436,
+          "covered": 394,
+          "skipped": 42,
+          "pct": 90.37
+        },
+        "functions": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 142,
+          "covered": 90,
+          "skipped": 52,
+          "pct": 63.38
+        }
+      },
+      "src/core/landmarks.ts": {
+        "lines": {
+          "total": 416,
+          "covered": 408,
+          "skipped": 8,
+          "pct": 98.08
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 50,
+          "covered": 14,
+          "skipped": 36,
+          "pct": 28
+        }
+      },
+      "src/core/node.ts": {
+        "lines": {
+          "total": 54,
+          "covered": 48,
+          "skipped": 6,
+          "pct": 88.89
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 9,
+          "covered": 5,
+          "skipped": 4,
+          "pct": 55.56
+        }
+      },
+      "src/core/reverseIndex.ts": {
+        "lines": {
+          "total": 302,
+          "covered": 245,
+          "skipped": 57,
+          "pct": 81.13
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 85,
+          "covered": 52,
+          "skipped": 33,
+          "pct": 61.18
+        }
+      },
+      "src/core/tsv.ts": {
+        "lines": {
+          "total": 20,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 10,
+          "covered": 8,
+          "skipped": 2,
+          "pct": 80
+        }
+      }
+    }
   }
 ]
