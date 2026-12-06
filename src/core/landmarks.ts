@@ -482,7 +482,14 @@ export async function reverseGeocodeOnline(
     const item = (await res.json()) as NominatimItem;
     const match = nominatimItemToMatch(item, options.fallbackName || key);
     if (match && options.fallbackName) {
-      match.name = options.fallbackName;
+      const hasCjk = (s: string) => /[\u4e00-\u9fff\u3040-\u30ff]/.test(s);
+      const itemName = (item.name || '').trim();
+      // Prefer localized CJK name from Nominatim over an English URL fallback name
+      if (itemName && hasCjk(itemName)) {
+        match.name = itemName;
+      } else if (!itemName || hasCjk(options.fallbackName)) {
+        match.name = options.fallbackName;
+      }
     }
     reverseGeocodeCache.set(key, match);
     return match;

@@ -675,12 +675,14 @@ export function App() {
                     <p className="gmaps-meta">{t.searchingLandmark}</p>
                   )}
 
-                  {result.fromGoogleMapsUrl && result.googleMapsExtractedQuery && (
-                    <p className="gmaps-meta">
-                      <MapPinIcon size={13} />
-                      <span>{t.gmapsExtractedLabel}: <strong>{result.googleMapsExtractedQuery}</strong></span>
-                    </p>
-                  )}
+                  {result.fromGoogleMapsUrl &&
+                    result.googleMapsExtractedQuery &&
+                    result.googleMapsExtractedQuery !== result.landmarkName && (
+                      <p className="gmaps-meta">
+                        <MapPinIcon size={13} />
+                        <span>{t.gmapsExtractedLabel}: <strong>{result.googleMapsExtractedQuery}</strong></span>
+                      </p>
+                    )}
 
                   {result.googleMapsShortUrl && (
                     <p className="inline-warning">

@@ -1,0 +1,274 @@
+{
+  "commit": {
+    "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+    "shortSha": "a10990a",
+    "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+    "author": "Yongjhih Chen",
+    "date": "2026-12-06T13:06:08.000Z",
+    "branch": "main"
+  },
+  "summary": {
+    "lines": {
+      "total": 1935,
+      "covered": 1697,
+      "skipped": 238,
+      "pct": 87.7
+    },
+    "functions": {
+      "total": 45,
+      "covered": 43,
+      "skipped": 2,
+      "pct": 95.56
+    },
+    "branches": {
+      "total": 513,
+      "covered": 313,
+      "skipped": 200,
+      "pct": 61.01
+    }
+  },
+  "folderSummaries": {
+    "": {
+      "lines": {
+        "total": 1935,
+        "covered": 1697,
+        "skipped": 238,
+        "pct": 87.7
+      },
+      "functions": {
+        "total": 45,
+        "covered": 43,
+        "skipped": 2,
+        "pct": 95.56
+      },
+      "branches": {
+        "total": 513,
+        "covered": 313,
+        "skipped": 200,
+        "pct": 61.01
+      }
+    },
+    "src": {
+      "lines": {
+        "total": 1935,
+        "covered": 1697,
+        "skipped": 238,
+        "pct": 87.7
+      },
+      "functions": {
+        "total": 45,
+        "covered": 43,
+        "skipped": 2,
+        "pct": 95.56
+      },
+      "branches": {
+        "total": 513,
+        "covered": 313,
+        "skipped": 200,
+        "pct": 61.01
+      }
+    },
+    "src/core": {
+      "lines": {
+        "total": 1935,
+        "covered": 1697,
+        "skipped": 238,
+        "pct": 87.7
+      },
+      "functions": {
+        "total": 45,
+        "covered": 43,
+        "skipped": 2,
+        "pct": 95.56
+      },
+      "branches": {
+        "total": 513,
+        "covered": 313,
+        "skipped": 200,
+        "pct": 61.01
+      }
+    }
+  },
+  "fileSummaries": {
+    "src/core/browser.ts": {
+      "lines": {
+        "total": 50,
+        "covered": 0,
+        "skipped": 50,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      }
+    },
+    "src/core/engine.ts": {
+      "lines": {
+        "total": 359,
+        "covered": 320,
+        "skipped": 39,
+        "pct": 89.14
+      },
+      "functions": {
+        "total": 7,
+        "covered": 7,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 120,
+        "covered": 73,
+        "skipped": 47,
+        "pct": 60.83
+      }
+    },
+    "src/core/googleMaps.ts": {
+      "lines": {
+        "total": 277,
+        "covered": 248,
+        "skipped": 29,
+        "pct": 89.53
+      },
+      "functions": {
+        "total": 11,
+        "covered": 11,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 90,
+        "covered": 67,
+        "skipped": 23,
+        "pct": 74.44
+      }
+    },
+    "src/core/index.ts": {
+      "lines": {
+        "total": 7,
+        "covered": 0,
+        "skipped": 7,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      }
+    },
+    "src/core/japan.ts": {
+      "lines": {
+        "total": 436,
+        "covered": 394,
+        "skipped": 42,
+        "pct": 90.37
+      },
+      "functions": {
+        "total": 10,
+        "covered": 10,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 142,
+        "covered": 90,
+        "skipped": 52,
+        "pct": 63.38
+      }
+    },
+    "src/core/landmarks.ts": {
+      "lines": {
+        "total": 430,
+        "covered": 422,
+        "skipped": 8,
+        "pct": 98.14
+      },
+      "functions": {
+        "total": 6,
+        "covered": 6,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 55,
+        "covered": 18,
+        "skipped": 37,
+        "pct": 32.73
+      }
+    },
+    "src/core/node.ts": {
+      "lines": {
+        "total": 54,
+        "covered": 48,
+        "skipped": 6,
+        "pct": 88.89
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 9,
+        "covered": 5,
+        "skipped": 4,
+        "pct": 55.56
+      }
+    },
+    "src/core/reverseIndex.ts": {
+      "lines": {
+        "total": 302,
+        "covered": 245,
+        "skipped": 57,
+        "pct": 81.13
+      },
+      "functions": {
+        "total": 5,
+        "covered": 5,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 85,
+        "covered": 52,
+        "skipped": 33,
+        "pct": 61.18
+      }
+    },
+    "src/core/tsv.ts": {
+      "lines": {
+        "total": 20,
+        "covered": 20,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 10,
+        "covered": 8,
+        "skipped": 2,
+        "pct": 80
+      }
+    }
+  }
+}

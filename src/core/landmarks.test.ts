@@ -142,4 +142,30 @@ describe('Online Nominatim landmark fallback', () => {
     expect(resolved.zipcode6).toBe('100225');
     expect(resolved.englishAddress).toContain('Zhongshan S. Rd.');
   });
+
+  it('prefers localized Chinese/Japanese Nominatim name over English Google Maps URL fallback', async () => {
+    const mockFetch = (async () =>
+      ({
+        ok: true,
+        json: async () => ({
+          name: '國立臺灣博物館鐵道部園區',
+          lat: '25.0478',
+          lon: '121.5112',
+          address: {
+            country_code: 'tw',
+            city: '臺北市',
+            suburb: '大同區',
+            road: '延平北路一段',
+            house_number: '2',
+          },
+        }),
+      }) as unknown as Response) as typeof globalThis.fetch;
+
+    const match = await reverseGeocodeOnline(25.0478, 121.5112, {
+      fallbackName: 'National Taiwan Museum Railway Department Park',
+      fetch: mockFetch,
+    });
+    expect(match).not.toBeNull();
+    expect(match!.name).toBe('國立臺灣博物館鐵道部園區');
+  });
 });

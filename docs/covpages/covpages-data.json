@@ -4,8 +4,16 @@
   "repoUrl": "https://github.com/yongjhih/zipcode-tw",
   "baseUrl": "/zipcode-tw/covpages/",
   "defaultBranch": "main",
-  "generatedAt": "2026-12-06T13:05:40.438Z",
+  "generatedAt": "2026-12-06T13:08:53.922Z",
   "currentCommit": {
+    "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+    "shortSha": "a10990a",
+    "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+    "author": "Yongjhih Chen",
+    "date": "2026-12-06T13:06:08.000Z",
+    "branch": "main"
+  },
+  "previousCommit": {
     "sha": "053edb7c8a59dc458889dfdbd26cda4b62c304ab",
     "shortSha": "053edb7",
     "message": "feat: add offline Taiwan/Japan landmarks and online Nominatim landmark fallback",
@@ -13,37 +21,29 @@
     "date": "2026-12-06T12:50:49.000Z",
     "branch": "main"
   },
-  "previousCommit": {
-    "sha": "c5dc96969f1b6cd6d7c7fa93bf42c82b3b0360ef",
-    "shortSha": "c5dc969",
-    "message": "feat: auto-expand maps.app.goo.gl short URLs in static GitHub Pages browser",
-    "author": "Yongjhih Chen",
-    "date": "2026-12-06T12:47:48.000Z",
-    "branch": "main"
-  },
   "delta": {
-    "linesPct": 0.34,
-    "functionsPct": 0.21,
-    "branchesPct": 0.17
+    "linesPct": 0.09,
+    "functionsPct": 0.11,
+    "branchesPct": 0.03
   },
   "summary": {
     "lines": {
-      "total": 1921,
-      "covered": 1683,
+      "total": 1935,
+      "covered": 1697,
       "skipped": 238,
-      "pct": 87.61
+      "pct": 87.7
     },
     "functions": {
-      "total": 44,
-      "covered": 42,
+      "total": 45,
+      "covered": 43,
       "skipped": 2,
-      "pct": 95.45
+      "pct": 95.56
     },
     "branches": {
-      "total": 510,
-      "covered": 311,
-      "skipped": 199,
-      "pct": 60.98
+      "total": 513,
+      "covered": 313,
+      "skipped": 200,
+      "pct": 61.01
     }
   },
   "folders": {
@@ -51,22 +51,22 @@
       "path": "",
       "name": "root",
       "lines": {
-        "total": 1921,
-        "covered": 1683,
+        "total": 1935,
+        "covered": 1697,
         "skipped": 238,
-        "pct": 87.61
+        "pct": 87.7
       },
       "functions": {
-        "total": 44,
-        "covered": 42,
+        "total": 45,
+        "covered": 43,
         "skipped": 2,
-        "pct": 95.45
+        "pct": 95.56
       },
       "branches": {
-        "total": 510,
-        "covered": 311,
-        "skipped": 199,
-        "pct": 60.98
+        "total": 513,
+        "covered": 313,
+        "skipped": 200,
+        "pct": 61.01
       },
       "filesCount": 9,
       "foldersCount": 1
@@ -75,22 +75,22 @@
       "path": "src",
       "name": "src",
       "lines": {
-        "total": 1921,
-        "covered": 1683,
+        "total": 1935,
+        "covered": 1697,
         "skipped": 238,
-        "pct": 87.61
+        "pct": 87.7
       },
       "functions": {
-        "total": 44,
-        "covered": 42,
+        "total": 45,
+        "covered": 43,
         "skipped": 2,
-        "pct": 95.45
+        "pct": 95.56
       },
       "branches": {
-        "total": 510,
-        "covered": 311,
-        "skipped": 199,
-        "pct": 60.98
+        "total": 513,
+        "covered": 313,
+        "skipped": 200,
+        "pct": 61.01
       },
       "filesCount": 9,
       "foldersCount": 1
@@ -99,22 +99,22 @@
       "path": "src/core",
       "name": "core",
       "lines": {
-        "total": 1921,
-        "covered": 1683,
+        "total": 1935,
+        "covered": 1697,
         "skipped": 238,
-        "pct": 87.61
+        "pct": 87.7
       },
       "functions": {
-        "total": 44,
-        "covered": 42,
+        "total": 45,
+        "covered": 43,
         "skipped": 2,
-        "pct": 95.45
+        "pct": 95.56
       },
       "branches": {
-        "total": 510,
-        "covered": 311,
-        "skipped": 199,
-        "pct": 60.98
+        "total": 513,
+        "covered": 313,
+        "skipped": 200,
+        "pct": 61.01
       },
       "filesCount": 9,
       "foldersCount": 0
@@ -321,10 +321,10 @@
         "pct": 100
       },
       "branches": {
-        "total": 121,
-        "covered": 74,
+        "total": 120,
+        "covered": 73,
         "skipped": 47,
-        "pct": 61.16
+        "pct": 60.83
       },
       "lineDetails": {
         "1": {
@@ -897,8 +897,8 @@
         "175": {
           "hits": 52,
           "branches": {
-            "total": 2,
-            "taken": 2
+            "total": 1,
+            "taken": 1
           }
         },
         "176": {
@@ -1823,10 +1823,10 @@
         "pct": 100
       },
       "branches": {
-        "total": 91,
-        "covered": 68,
+        "total": 90,
+        "covered": 67,
         "skipped": 23,
-        "pct": 74.73
+        "pct": 74.44
       },
       "lineDetails": {
         "14": {
@@ -2276,8 +2276,8 @@
         "145": {
           "hits": 59,
           "branches": {
-            "total": 2,
-            "taken": 2
+            "total": 1,
+            "taken": 1
           }
         },
         "146": {
@@ -4891,22 +4891,22 @@
     "src/core/landmarks.ts": {
       "path": "src/core/landmarks.ts",
       "lines": {
-        "total": 416,
-        "covered": 408,
+        "total": 430,
+        "covered": 422,
         "skipped": 8,
-        "pct": 98.08
+        "pct": 98.14
       },
       "functions": {
-        "total": 5,
-        "covered": 5,
+        "total": 6,
+        "covered": 6,
         "skipped": 0,
         "pct": 100
       },
       "branches": {
-        "total": 50,
-        "covered": 14,
-        "skipped": 36,
-        "pct": 28
+        "total": 55,
+        "covered": 18,
+        "skipped": 37,
+        "pct": 32.73
       },
       "lineDetails": {
         "18": {
@@ -5882,57 +5882,57 @@
           "hits": 1
         },
         "367": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "368": {
-          "hits": 3
+          "hits": 4
         },
         "369": {
-          "hits": 3
+          "hits": 4
         },
         "370": {
-          "hits": 3
+          "hits": 4
         },
         "371": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "373": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "374": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 2,
             "taken": 1
           }
         },
         "375": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 2,
             "taken": 2
           }
         },
         "376": {
-          "hits": 3
+          "hits": 4
         },
         "378": {
-          "hits": 3
+          "hits": 4
         },
         "379": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 1
@@ -5990,105 +5990,105 @@
           }
         },
         "389": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "390": {
-          "hits": 2,
+          "hits": 3,
           "branches": {
             "total": 3,
             "taken": 0
           }
         },
         "391": {
-          "hits": 2,
+          "hits": 3,
           "branches": {
             "total": 3,
             "taken": 0
           }
         },
         "392": {
-          "hits": 2,
+          "hits": 3,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "393": {
-          "hits": 2,
+          "hits": 3,
           "branches": {
             "total": 2,
             "taken": 0
           }
         },
         "394": {
-          "hits": 2,
+          "hits": 3,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "395": {
-          "hits": 2
+          "hits": 3
         },
         "396": {
-          "hits": 2
+          "hits": 3
         },
         "397": {
-          "hits": 2,
+          "hits": 3,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "398": {
-          "hits": 2
+          "hits": 3
         },
         "400": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "402": {
-          "hits": 3
+          "hits": 4
         },
         "403": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 1
           }
         },
         "404": {
-          "hits": 3
+          "hits": 4
         },
         "405": {
-          "hits": 3
+          "hits": 4
         },
         "406": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "407": {
-          "hits": 3,
+          "hits": 4,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "408": {
-          "hits": 3
+          "hits": 4
         },
         "409": {
-          "hits": 3
+          "hits": 4
         },
         "415": {
           "hits": 2,
@@ -6167,11 +6167,7 @@
           "hits": 2
         },
         "437": {
-          "hits": 2,
-          "branches": {
-            "total": 1,
-            "taken": 0
-          }
+          "hits": 2
         },
         "438": {
           "hits": 2
@@ -6183,143 +6179,205 @@
           "hits": 2
         },
         "441": {
-          "hits": 2
-        },
-        "442": {
           "hits": 2,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
+        "442": {
+          "hits": 2
+        },
         "443": {
-          "hits": 0
+          "hits": 2
         },
         "444": {
-          "hits": 0
+          "hits": 2
         },
         "445": {
           "hits": 2
         },
-        "447": {
-          "hits": 1
-        },
-        "453": {
-          "hits": 1,
-          "branches": {
-            "total": 1,
-            "taken": 1
-          }
-        },
-        "454": {
-          "hits": 1
-        },
-        "455": {
-          "hits": 1
-        },
-        "456": {
-          "hits": 1
-        },
-        "457": {
-          "hits": 1
-        },
-        "458": {
-          "hits": 1
-        },
-        "459": {
-          "hits": 1,
+        "446": {
+          "hits": 2,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
-        "460": {
+        "447": {
           "hits": 0
+        },
+        "448": {
+          "hits": 0
+        },
+        "449": {
+          "hits": 2
+        },
+        "451": {
+          "hits": 1
+        },
+        "457": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "458": {
+          "hits": 2
+        },
+        "459": {
+          "hits": 2
+        },
+        "460": {
+          "hits": 2
         },
         "461": {
-          "hits": 0
+          "hits": 2
+        },
+        "462": {
+          "hits": 2
         },
         "463": {
-          "hits": 1,
+          "hits": 2,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "464": {
-          "hits": 1
+          "hits": 0
         },
         "465": {
-          "hits": 1
-        },
-        "466": {
-          "hits": 1
+          "hits": 0
         },
         "467": {
-          "hits": 1
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
         },
         "468": {
-          "hits": 1
+          "hits": 2
         },
         "469": {
-          "hits": 1
+          "hits": 2
         },
         "470": {
-          "hits": 1
+          "hits": 2
         },
         "471": {
-          "hits": 1
+          "hits": 2
         },
         "472": {
-          "hits": 1
+          "hits": 2
         },
         "473": {
-          "hits": 1,
-          "branches": {
-            "total": 1,
-            "taken": 0
-          }
+          "hits": 2
         },
         "474": {
-          "hits": 1
+          "hits": 2
         },
         "475": {
-          "hits": 1,
-          "branches": {
-            "total": 1,
-            "taken": 0
-          }
+          "hits": 2
         },
         "476": {
-          "hits": 1
+          "hits": 2
         },
         "477": {
-          "hits": 1
+          "hits": 2
         },
         "478": {
-          "hits": 1
+          "hits": 2
         },
         "479": {
-          "hits": 1
+          "hits": 2
         },
         "480": {
-          "hits": 1
+          "hits": 2
         },
         "481": {
-          "hits": 1,
+          "hits": 2,
           "branches": {
             "total": 1,
             "taken": 0
           }
         },
         "482": {
-          "hits": 0
+          "hits": 2
         },
         "483": {
-          "hits": 0
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
         },
         "484": {
+          "hits": 2
+        },
+        "485": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "486": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "488": {
+          "hits": 2,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "489": {
           "hits": 1
+        },
+        "490": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "491": {
+          "hits": 1
+        },
+        "492": {
+          "hits": 1
+        },
+        "493": {
+          "hits": 2
+        },
+        "494": {
+          "hits": 2
+        },
+        "495": {
+          "hits": 2
+        },
+        "496": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "497": {
+          "hits": 0
+        },
+        "498": {
+          "hits": 0
+        },
+        "499": {
+          "hits": 2
         }
       },
       "functionDetails": [
@@ -6336,7 +6394,7 @@
         {
           "name": "nominatimItemToMatch",
           "line": 367,
-          "hits": 3
+          "hits": 4
         },
         {
           "name": "searchOnlineLandmark",
@@ -6345,11 +6403,16 @@
         },
         {
           "name": "reverseGeocodeOnline",
-          "line": 453,
+          "line": 457,
+          "hits": 2
+        },
+        {
+          "name": "hasCjk",
+          "line": 485,
           "hits": 1
         }
       ],
-      "sourceCode": "import type { CountryCode } from './types.ts';\n\nexport interface LandmarkEntry {\n  name: string;\n  country: CountryCode;\n  address: string;\n  aliases: string[];\n}\n\nexport interface OnlineLandmarkMatch {\n  name: string;\n  country: CountryCode;\n  address: string;\n  lat?: number;\n  lng?: number;\n}\n\nexport const OFFLINE_LANDMARKS: LandmarkEntry[] = [\n  // Taiwan landmarks\n  {\n    name: '台北101',\n    country: 'TW',\n    address: '臺北市信義區信義路五段7號',\n    aliases: ['101', '台北101', '臺北101', '台北101大樓', '臺北101大樓', 'taipei 101', 'taipei101'],\n  },\n  {\n    name: '台北車站',\n    country: 'TW',\n    address: '臺北市中正區北平西路3號',\n    aliases: ['台北車站', '臺北車站', '台北火車站', '臺北火車站', '北車', 'taipei station', 'taipei main station'],\n  },\n  {\n    name: '台北市政府',\n    country: 'TW',\n    address: '臺北市信義區市府路1號',\n    aliases: ['台北市政府', '臺北市政府', 'taipei city hall'],\n  },\n  {\n    name: '總統府',\n    country: 'TW',\n    address: '臺北市中正區重慶南路一段122號',\n    aliases: ['總統府', '中華民國總統府', 'presidential office', 'presidential office building'],\n  },\n  {\n    name: '桃園國際機場',\n    country: 'TW',\n    address: '桃園市大園區航站南路9號',\n    aliases: ['桃園機場', '桃園國際機場', '桃機', 'tpe', 'taoyuan airport', 'taoyuan international airport'],\n  },\n  {\n    name: '台北松山機場',\n    country: 'TW',\n    address: '臺北市松山區敦化北路340之9號',\n    aliases: ['松山機場', '台北松山機場', '臺北松山機場', 'tsa', 'songshan airport'],\n  },\n  {\n    name: '國立故宮博物院',\n    country: 'TW',\n    address: '臺北市士林區至善路二段221號',\n    aliases: ['故宮', '故宮博物院', '國立故宮博物院', '台北故宮', 'national palace museum'],\n  },\n  {\n    name: '中正紀念堂',\n    country: 'TW',\n    address: '臺北市中正區中山南路21號',\n    aliases: ['中正紀念堂', '自由廣場', 'chiang kai-shek memorial hall', 'cksmh'],\n  },\n  {\n    name: '西門町',\n    country: 'TW',\n    address: '臺北市萬華區成都路10號',\n    aliases: ['西門町', '西門站', '西門紅樓', 'ximending', 'ximen'],\n  },\n  {\n    name: '國立臺灣大學',\n    country: 'TW',\n    address: '臺北市大安區羅斯福路四段1號',\n    aliases: ['台大', '臺大', '台灣大學', '臺灣大學', '國立台灣大學', '國立臺灣大學', 'ntu', 'national taiwan university'],\n  },\n  {\n    name: '板橋車站',\n    country: 'TW',\n    address: '新北市板橋區縣民大道二段7號',\n    aliases: ['板橋車站', '板橋火車站', 'banqiao station'],\n  },\n  {\n    name: '新竹車站',\n    country: 'TW',\n    address: '新竹市東區中華路二段445號',\n    aliases: ['新竹車站', '新竹火車站', 'hsinchu station'],\n  },\n  {\n    name: '高鐵新竹站',\n    country: 'TW',\n    address: '新竹縣竹北市高鐵七路6號',\n    aliases: ['高鐵新竹站', '新竹高鐵站', '新竹高鐵', 'thsr hsinchu'],\n  },\n  {\n    name: '台中車站',\n    country: 'TW',\n    address: '臺中市中區台灣大道一段1號',\n    aliases: ['台中車站', '臺中車站', '台中火車站', '臺中火車站', 'taichung station'],\n  },\n  {\n    name: '高鐵台中站',\n    country: 'TW',\n    address: '臺中市烏日區站區二路8號',\n    aliases: ['高鐵台中站', '高鐵臺中站', '台中高鐵站', '烏日高鐵站', 'thsr taichung'],\n  },\n  {\n    name: '逢甲夜市',\n    country: 'TW',\n    address: '臺中市西屯區文華路',\n    aliases: ['逢甲夜市', '逢甲', 'fengjia night market'],\n  },\n  {\n    name: '台南車站',\n    country: 'TW',\n    address: '臺南市東區北門路二段4號',\n    aliases: ['台南車站', '臺南車站', '台南火車站', '臺南火車站', 'tainan station'],\n  },\n  {\n    name: '高雄車站',\n    country: 'TW',\n    address: '高雄市三民區建國二路318號',\n    aliases: ['高雄車站', '高雄火車站', 'kaohsiung station'],\n  },\n  {\n    name: '高鐵左營站',\n    country: 'TW',\n    address: '高雄市左營區高鐵路105號',\n    aliases: ['高鐵左營站', '左營高鐵站', '左營站', 'thsr zuoying'],\n  },\n  {\n    name: '高雄國際機場',\n    country: 'TW',\n    address: '高雄市小港區中山四路2號',\n    aliases: ['小港機場', '高雄機場', '高雄國際機場', 'khh', 'kaohsiung airport'],\n  },\n  {\n    name: '士林夜市',\n    country: 'TW',\n    address: '臺北市士林區基河路101號',\n    aliases: ['士林夜市', 'shilin night market'],\n  },\n  {\n    name: '九份老街',\n    country: 'TW',\n    address: '新北市瑞芳區基山街',\n    aliases: ['九份', '九份老街', 'jiufen', 'jiufen old street'],\n  },\n  {\n    name: '淡水老街',\n    country: 'TW',\n    address: '新北市淡水區中正路1號',\n    aliases: ['淡水老街', '淡水車站', '淡水站', 'tamsui', 'tamsui old street'],\n  },\n\n  // Japan landmarks\n  {\n    name: '東京駅（東京車站）',\n    country: 'JP',\n    address: '東京都千代田区丸の内1-9-1',\n    aliases: ['東京車站', '東京駅', '東京站', 'tokyo station'],\n  },\n  {\n    name: '東京タワー（東京鐵塔）',\n    country: 'JP',\n    address: '東京都港区芝公園4-2-8',\n    aliases: ['東京鐵塔', '東京鉄塔', '東京タワー', 'tokyo tower'],\n  },\n  {\n    name: '東京スカイツリー（東京晴空塔）',\n    country: 'JP',\n    address: '東京都墨田区押上1-1-2',\n    aliases: ['晴空塔', '東京晴空塔', '東京スカイツリー', 'スカイツリー', 'tokyo skytree', 'skytree'],\n  },\n  {\n    name: '浅草寺（淺草寺）',\n    country: 'JP',\n    address: '東京都台東区浅草2-3-1',\n    aliases: ['淺草寺', '浅草寺', '雷門', 'sensoji', 'senso-ji', 'kaminarimon'],\n  },\n  {\n    name: '新宿駅（新宿車站）',\n    country: 'JP',\n    address: '東京都新宿区新宿3-38-1',\n    aliases: ['新宿車站', '新宿駅', '新宿站', 'shinjuku station'],\n  },\n  {\n    name: '渋谷駅（澀谷車站）',\n    country: 'JP',\n    address: '東京都渋谷区道玄坂2-1-1',\n    aliases: ['澀谷車站', '渋谷駅', '澀谷站', '渋谷車站', 'shibuya station'],\n  },\n  {\n    name: '上野駅（上野車站）',\n    country: 'JP',\n    address: '東京都台東区上野7-1-1',\n    aliases: ['上野車站', '上野駅', '上野站', 'ueno station'],\n  },\n  {\n    name: '秋葉原駅（秋葉原）',\n    country: 'JP',\n    address: '東京都千代田区外神田1-17-6',\n    aliases: ['秋葉原', '秋葉原車站', '秋葉原駅', '秋葉原站', 'akihabara', 'akihabara station'],\n  },\n  {\n    name: '東京ディズニーランド（東京迪士尼樂園）',\n    country: 'JP',\n    address: '千葉県浦安市舞浜1-1',\n    aliases: ['東京迪士尼', '東京迪士尼樂園', '東京ディズニーランド', 'tokyo disneyland', 'disneyland tokyo'],\n  },\n  {\n    name: '成田国際空港（成田機場）',\n    country: 'JP',\n    address: '千葉県成田市古込1-1',\n    aliases: ['成田機場', '成田空港', '成田國際機場', '成田国際空港', 'nrt', 'narita airport'],\n  },\n  {\n    name: '羽田空港（羽田機場）',\n    country: 'JP',\n    address: '東京都大田区羽田空港3-3-2',\n    aliases: ['羽田機場', '羽田空港', '羽田國際機場', 'hnd', 'haneda airport'],\n  },\n  {\n    name: '大阪駅（大阪車站）',\n    country: 'JP',\n    address: '大阪府大阪市北区梅田3-1-1',\n    aliases: ['大阪車站', '大阪駅', '大阪站', 'osaka station'],\n  },\n  {\n    name: '難波駅（難波車站）',\n    country: 'JP',\n    address: '大阪府大阪市中央区難波5-1-60',\n    aliases: ['難波車站', '難波駅', 'なんば駅', '難波站', 'namba station'],\n  },\n  {\n    name: '道頓堀',\n    country: 'JP',\n    address: '大阪府大阪市中央区道頓堀1-9',\n    aliases: ['道頓堀', '道頓堀固力果', 'dotonbori'],\n  },\n  {\n    name: '大阪城',\n    country: 'JP',\n    address: '大阪府大阪市中央区大阪城1-1',\n    aliases: ['大阪城', 'osaka castle'],\n  },\n  {\n    name: 'ユニバーサル・スタジオ・ジャパン（日本環球影城）',\n    country: 'JP',\n    address: '大阪府大阪市此花区桜島2-1-33',\n    aliases: ['環球影城', '日本環球影城', '大阪環球影城', 'usj', 'universal studios japan', 'ユニバーサル・スタジオ・ジャパン'],\n  },\n  {\n    name: '関西国際空港（關西機場）',\n    country: 'JP',\n    address: '大阪府泉佐野市泉州空港北1',\n    aliases: ['關西機場', '関西空港', '關西國際機場', '関西国際空港', 'kix', 'kansai airport'],\n  },\n  {\n    name: '京都駅（京都車站）',\n    country: 'JP',\n    address: '京都府京都市下京区東塩小路町',\n    aliases: ['京都車站', '京都駅', '京都站', 'kyoto station'],\n  },\n  {\n    name: '清水寺',\n    country: 'JP',\n    address: '京都府京都市東山区清水1-294',\n    aliases: ['清水寺', 'kiyomizu-dera', 'kiyomizudera', 'kiyomizu temple'],\n  },\n  {\n    name: '伏見稲荷大社（伏見稻荷大社）',\n    country: 'JP',\n    address: '京都府京都市伏見区深草薮之内町68',\n    aliases: ['伏見稻荷', '伏見稻荷大社', '伏見稲荷大社', 'fushimi inari', 'fushimi inari taisha'],\n  },\n  {\n    name: '札幌駅（札幌車站）',\n    country: 'JP',\n    address: '北海道札幌市北区北六条西4',\n    aliases: ['札幌車站', '札幌駅', '札幌站', 'sapporo station'],\n  },\n  {\n    name: '新千歳空港（新千歲機場）',\n    country: 'JP',\n    address: '北海道千歳市美々',\n    aliases: ['新千歲機場', '新千歳空港', 'cts', 'new chitose airport'],\n  },\n  {\n    name: '博多駅（博多車站）',\n    country: 'JP',\n    address: '福岡県福岡市博多区博多駅中央街1-1',\n    aliases: ['博多車站', '博多駅', '博多站', 'hakata station'],\n  },\n  {\n    name: '名古屋駅（名古屋車站）',\n    country: 'JP',\n    address: '愛知県名古屋市中村区名駅1-1-4',\n    aliases: ['名古屋車站', '名古屋駅', '名古屋站', 'nagoya station'],\n  },\n  {\n    name: '那覇空港（那霸機場）',\n    country: 'JP',\n    address: '沖縄県那覇市鏡水150',\n    aliases: ['那霸機場', '那覇空港', 'oka', 'naha airport'],\n  },\n  {\n    name: '国際通り（國際通）',\n    country: 'JP',\n    address: '沖縄県那覇市牧志1-2',\n    aliases: ['國際通', '国際通り', 'kokusai dori', 'kokusai street'],\n  },\n];\n\nfunction normalizeLandmarkKey(raw: string): string {\n  return raw\n    .normalize('NFKC')\n    .trim()\n    .toLowerCase()\n    .replace(/臺/g, '台')\n    .replace(/\\s+/g, ' ');\n}\n\nconst LANDMARK_INDEX = new Map<string, LandmarkEntry>();\nfor (const entry of OFFLINE_LANDMARKS) {\n  for (const alias of entry.aliases) {\n    LANDMARK_INDEX.set(normalizeLandmarkKey(alias), entry);\n  }\n}\n\nexport function lookupOfflineLandmark(rawInput: string): LandmarkEntry | null {\n  const key = normalizeLandmarkKey(rawInput);\n  if (!key) return null;\n  return LANDMARK_INDEX.get(key) ?? null;\n}\n\nconst onlineLandmarkCache = new Map<string, OnlineLandmarkMatch | null>();\n\ninterface NominatimItem {\n  name?: string;\n  display_name?: string;\n  lat?: string;\n  lon?: string;\n  address?: {\n    country_code?: string;\n    postcode?: string;\n    state?: string;\n    province?: string;\n    city?: string;\n    county?: string;\n    suburb?: string;\n    city_district?: string;\n    borough?: string;\n    town?: string;\n    village?: string;\n    neighbourhood?: string;\n    quarter?: string;\n    road?: string;\n    house_number?: string;\n    administrative?: string;\n  };\n}\n\nfunction nominatimItemToMatch(\n  top: NominatimItem | undefined,\n  fallbackName: string,\n): OnlineLandmarkMatch | null {\n  if (!top?.address) return null;\n\n  const cc = (top.address.country_code ?? '').toLowerCase();\n  if (cc && cc !== 'tw' && cc !== 'jp') return null;\n  const country: CountryCode = cc === 'jp' ? 'JP' : 'TW';\n  const a = top.address;\n\n  let address = '';\n  if (country === 'JP') {\n    const pref = a.province || a.state || '';\n    const city = a.city || a.county || a.town || '';\n    const ward = a.city_district || a.borough || a.suburb || '';\n    const town = a.quarter || a.neighbourhood || a.administrative || '';\n    const num = a.house_number || '';\n    const combined = [pref, city, ward !== city ? ward : '', town, num]\n      .filter(Boolean)\n      .join('');\n    address = combined || (a.postcode ? `〒${a.postcode}` : '');\n  } else {\n    const city = a.city || a.county || a.state || '';\n    const dist = a.suburb || a.city_district || a.town || '';\n    const road = a.road || '';\n    const num = a.house_number ? (a.house_number.endsWith('號') ? a.house_number : `${a.house_number}號`) : '';\n    const combined = [city, dist !== city ? dist : '', road, num]\n      .filter(Boolean)\n      .join('');\n    address = combined || (a.postcode ?? '');\n  }\n\n  if (!address) return null;\n\n  return {\n    name: top.name || fallbackName,\n    country,\n    address,\n    lat: top.lat ? Number.parseFloat(top.lat) : undefined,\n    lng: top.lon ? Number.parseFloat(top.lon) : undefined,\n  };\n}\n\n/**\n * Fallback online landmark search via OpenStreetMap Nominatim (CORS-enabled, zero API key)\n * scoped to Taiwan (`tw`) and Japan (`jp`).\n */\nexport async function searchOnlineLandmark(\n  rawQuery: string,\n  options: { signal?: AbortSignal; fetch?: typeof globalThis.fetch } = {},\n): Promise<OnlineLandmarkMatch | null> {\n  const q = rawQuery.trim();\n  if (q.length < 2) return null;\n\n  const cacheKey = normalizeLandmarkKey(q);\n  if (onlineLandmarkCache.has(cacheKey)) {\n    return onlineLandmarkCache.get(cacheKey) ?? null;\n  }\n\n  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);\n  try {\n    const url =\n      `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=tw,jp&limit=1&q=${encodeURIComponent(q)}`;\n    const res = await fetchFn(url, {\n      signal: options.signal,\n      headers: {\n        'Accept-Language': 'zh-TW,ja,en',\n      },\n    });\n    if (!res.ok) return null;\n    const items = (await res.json()) as NominatimItem[];\n    const match = nominatimItemToMatch(items?.[0], q);\n    onlineLandmarkCache.set(cacheKey, match);\n    return match;\n  } catch {\n    return null;\n  }\n}\n\nconst reverseGeocodeCache = new Map<string, OnlineLandmarkMatch | null>();\n\n/**\n * Reverse geocode coordinates (e.g. from a Google Maps POI URL) via OpenStreetMap Nominatim\n * to recover the Taiwan or Japan street address and resolve its exact postal code.\n */\nexport async function reverseGeocodeOnline(\n  lat: number,\n  lng: number,\n  options: { fallbackName?: string; signal?: AbortSignal; fetch?: typeof globalThis.fetch } = {},\n): Promise<OnlineLandmarkMatch | null> {\n  const key = `${lat.toFixed(5)},${lng.toFixed(5)}`;\n  if (reverseGeocodeCache.has(key)) {\n    return reverseGeocodeCache.get(key) ?? null;\n  }\n\n  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);\n  try {\n    const url =\n      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat=${encodeURIComponent(String(lat))}&lon=${encodeURIComponent(String(lng))}`;\n    const res = await fetchFn(url, {\n      signal: options.signal,\n      headers: {\n        'Accept-Language': 'zh-TW,ja,en',\n      },\n    });\n    if (!res.ok) return null;\n    const item = (await res.json()) as NominatimItem;\n    const match = nominatimItemToMatch(item, options.fallbackName || key);\n    if (match && options.fallbackName) {\n      match.name = options.fallbackName;\n    }\n    reverseGeocodeCache.set(key, match);\n    return match;\n  } catch {\n    return null;\n  }\n}\n"
+      "sourceCode": "import type { CountryCode } from './types.ts';\n\nexport interface LandmarkEntry {\n  name: string;\n  country: CountryCode;\n  address: string;\n  aliases: string[];\n}\n\nexport interface OnlineLandmarkMatch {\n  name: string;\n  country: CountryCode;\n  address: string;\n  lat?: number;\n  lng?: number;\n}\n\nexport const OFFLINE_LANDMARKS: LandmarkEntry[] = [\n  // Taiwan landmarks\n  {\n    name: '台北101',\n    country: 'TW',\n    address: '臺北市信義區信義路五段7號',\n    aliases: ['101', '台北101', '臺北101', '台北101大樓', '臺北101大樓', 'taipei 101', 'taipei101'],\n  },\n  {\n    name: '台北車站',\n    country: 'TW',\n    address: '臺北市中正區北平西路3號',\n    aliases: ['台北車站', '臺北車站', '台北火車站', '臺北火車站', '北車', 'taipei station', 'taipei main station'],\n  },\n  {\n    name: '台北市政府',\n    country: 'TW',\n    address: '臺北市信義區市府路1號',\n    aliases: ['台北市政府', '臺北市政府', 'taipei city hall'],\n  },\n  {\n    name: '總統府',\n    country: 'TW',\n    address: '臺北市中正區重慶南路一段122號',\n    aliases: ['總統府', '中華民國總統府', 'presidential office', 'presidential office building'],\n  },\n  {\n    name: '桃園國際機場',\n    country: 'TW',\n    address: '桃園市大園區航站南路9號',\n    aliases: ['桃園機場', '桃園國際機場', '桃機', 'tpe', 'taoyuan airport', 'taoyuan international airport'],\n  },\n  {\n    name: '台北松山機場',\n    country: 'TW',\n    address: '臺北市松山區敦化北路340之9號',\n    aliases: ['松山機場', '台北松山機場', '臺北松山機場', 'tsa', 'songshan airport'],\n  },\n  {\n    name: '國立故宮博物院',\n    country: 'TW',\n    address: '臺北市士林區至善路二段221號',\n    aliases: ['故宮', '故宮博物院', '國立故宮博物院', '台北故宮', 'national palace museum'],\n  },\n  {\n    name: '中正紀念堂',\n    country: 'TW',\n    address: '臺北市中正區中山南路21號',\n    aliases: ['中正紀念堂', '自由廣場', 'chiang kai-shek memorial hall', 'cksmh'],\n  },\n  {\n    name: '西門町',\n    country: 'TW',\n    address: '臺北市萬華區成都路10號',\n    aliases: ['西門町', '西門站', '西門紅樓', 'ximending', 'ximen'],\n  },\n  {\n    name: '國立臺灣大學',\n    country: 'TW',\n    address: '臺北市大安區羅斯福路四段1號',\n    aliases: ['台大', '臺大', '台灣大學', '臺灣大學', '國立台灣大學', '國立臺灣大學', 'ntu', 'national taiwan university'],\n  },\n  {\n    name: '板橋車站',\n    country: 'TW',\n    address: '新北市板橋區縣民大道二段7號',\n    aliases: ['板橋車站', '板橋火車站', 'banqiao station'],\n  },\n  {\n    name: '新竹車站',\n    country: 'TW',\n    address: '新竹市東區中華路二段445號',\n    aliases: ['新竹車站', '新竹火車站', 'hsinchu station'],\n  },\n  {\n    name: '高鐵新竹站',\n    country: 'TW',\n    address: '新竹縣竹北市高鐵七路6號',\n    aliases: ['高鐵新竹站', '新竹高鐵站', '新竹高鐵', 'thsr hsinchu'],\n  },\n  {\n    name: '台中車站',\n    country: 'TW',\n    address: '臺中市中區台灣大道一段1號',\n    aliases: ['台中車站', '臺中車站', '台中火車站', '臺中火車站', 'taichung station'],\n  },\n  {\n    name: '高鐵台中站',\n    country: 'TW',\n    address: '臺中市烏日區站區二路8號',\n    aliases: ['高鐵台中站', '高鐵臺中站', '台中高鐵站', '烏日高鐵站', 'thsr taichung'],\n  },\n  {\n    name: '逢甲夜市',\n    country: 'TW',\n    address: '臺中市西屯區文華路',\n    aliases: ['逢甲夜市', '逢甲', 'fengjia night market'],\n  },\n  {\n    name: '台南車站',\n    country: 'TW',\n    address: '臺南市東區北門路二段4號',\n    aliases: ['台南車站', '臺南車站', '台南火車站', '臺南火車站', 'tainan station'],\n  },\n  {\n    name: '高雄車站',\n    country: 'TW',\n    address: '高雄市三民區建國二路318號',\n    aliases: ['高雄車站', '高雄火車站', 'kaohsiung station'],\n  },\n  {\n    name: '高鐵左營站',\n    country: 'TW',\n    address: '高雄市左營區高鐵路105號',\n    aliases: ['高鐵左營站', '左營高鐵站', '左營站', 'thsr zuoying'],\n  },\n  {\n    name: '高雄國際機場',\n    country: 'TW',\n    address: '高雄市小港區中山四路2號',\n    aliases: ['小港機場', '高雄機場', '高雄國際機場', 'khh', 'kaohsiung airport'],\n  },\n  {\n    name: '士林夜市',\n    country: 'TW',\n    address: '臺北市士林區基河路101號',\n    aliases: ['士林夜市', 'shilin night market'],\n  },\n  {\n    name: '九份老街',\n    country: 'TW',\n    address: '新北市瑞芳區基山街',\n    aliases: ['九份', '九份老街', 'jiufen', 'jiufen old street'],\n  },\n  {\n    name: '淡水老街',\n    country: 'TW',\n    address: '新北市淡水區中正路1號',\n    aliases: ['淡水老街', '淡水車站', '淡水站', 'tamsui', 'tamsui old street'],\n  },\n\n  // Japan landmarks\n  {\n    name: '東京駅（東京車站）',\n    country: 'JP',\n    address: '東京都千代田区丸の内1-9-1',\n    aliases: ['東京車站', '東京駅', '東京站', 'tokyo station'],\n  },\n  {\n    name: '東京タワー（東京鐵塔）',\n    country: 'JP',\n    address: '東京都港区芝公園4-2-8',\n    aliases: ['東京鐵塔', '東京鉄塔', '東京タワー', 'tokyo tower'],\n  },\n  {\n    name: '東京スカイツリー（東京晴空塔）',\n    country: 'JP',\n    address: '東京都墨田区押上1-1-2',\n    aliases: ['晴空塔', '東京晴空塔', '東京スカイツリー', 'スカイツリー', 'tokyo skytree', 'skytree'],\n  },\n  {\n    name: '浅草寺（淺草寺）',\n    country: 'JP',\n    address: '東京都台東区浅草2-3-1',\n    aliases: ['淺草寺', '浅草寺', '雷門', 'sensoji', 'senso-ji', 'kaminarimon'],\n  },\n  {\n    name: '新宿駅（新宿車站）',\n    country: 'JP',\n    address: '東京都新宿区新宿3-38-1',\n    aliases: ['新宿車站', '新宿駅', '新宿站', 'shinjuku station'],\n  },\n  {\n    name: '渋谷駅（澀谷車站）',\n    country: 'JP',\n    address: '東京都渋谷区道玄坂2-1-1',\n    aliases: ['澀谷車站', '渋谷駅', '澀谷站', '渋谷車站', 'shibuya station'],\n  },\n  {\n    name: '上野駅（上野車站）',\n    country: 'JP',\n    address: '東京都台東区上野7-1-1',\n    aliases: ['上野車站', '上野駅', '上野站', 'ueno station'],\n  },\n  {\n    name: '秋葉原駅（秋葉原）',\n    country: 'JP',\n    address: '東京都千代田区外神田1-17-6',\n    aliases: ['秋葉原', '秋葉原車站', '秋葉原駅', '秋葉原站', 'akihabara', 'akihabara station'],\n  },\n  {\n    name: '東京ディズニーランド（東京迪士尼樂園）',\n    country: 'JP',\n    address: '千葉県浦安市舞浜1-1',\n    aliases: ['東京迪士尼', '東京迪士尼樂園', '東京ディズニーランド', 'tokyo disneyland', 'disneyland tokyo'],\n  },\n  {\n    name: '成田国際空港（成田機場）',\n    country: 'JP',\n    address: '千葉県成田市古込1-1',\n    aliases: ['成田機場', '成田空港', '成田國際機場', '成田国際空港', 'nrt', 'narita airport'],\n  },\n  {\n    name: '羽田空港（羽田機場）',\n    country: 'JP',\n    address: '東京都大田区羽田空港3-3-2',\n    aliases: ['羽田機場', '羽田空港', '羽田國際機場', 'hnd', 'haneda airport'],\n  },\n  {\n    name: '大阪駅（大阪車站）',\n    country: 'JP',\n    address: '大阪府大阪市北区梅田3-1-1',\n    aliases: ['大阪車站', '大阪駅', '大阪站', 'osaka station'],\n  },\n  {\n    name: '難波駅（難波車站）',\n    country: 'JP',\n    address: '大阪府大阪市中央区難波5-1-60',\n    aliases: ['難波車站', '難波駅', 'なんば駅', '難波站', 'namba station'],\n  },\n  {\n    name: '道頓堀',\n    country: 'JP',\n    address: '大阪府大阪市中央区道頓堀1-9',\n    aliases: ['道頓堀', '道頓堀固力果', 'dotonbori'],\n  },\n  {\n    name: '大阪城',\n    country: 'JP',\n    address: '大阪府大阪市中央区大阪城1-1',\n    aliases: ['大阪城', 'osaka castle'],\n  },\n  {\n    name: 'ユニバーサル・スタジオ・ジャパン（日本環球影城）',\n    country: 'JP',\n    address: '大阪府大阪市此花区桜島2-1-33',\n    aliases: ['環球影城', '日本環球影城', '大阪環球影城', 'usj', 'universal studios japan', 'ユニバーサル・スタジオ・ジャパン'],\n  },\n  {\n    name: '関西国際空港（關西機場）',\n    country: 'JP',\n    address: '大阪府泉佐野市泉州空港北1',\n    aliases: ['關西機場', '関西空港', '關西國際機場', '関西国際空港', 'kix', 'kansai airport'],\n  },\n  {\n    name: '京都駅（京都車站）',\n    country: 'JP',\n    address: '京都府京都市下京区東塩小路町',\n    aliases: ['京都車站', '京都駅', '京都站', 'kyoto station'],\n  },\n  {\n    name: '清水寺',\n    country: 'JP',\n    address: '京都府京都市東山区清水1-294',\n    aliases: ['清水寺', 'kiyomizu-dera', 'kiyomizudera', 'kiyomizu temple'],\n  },\n  {\n    name: '伏見稲荷大社（伏見稻荷大社）',\n    country: 'JP',\n    address: '京都府京都市伏見区深草薮之内町68',\n    aliases: ['伏見稻荷', '伏見稻荷大社', '伏見稲荷大社', 'fushimi inari', 'fushimi inari taisha'],\n  },\n  {\n    name: '札幌駅（札幌車站）',\n    country: 'JP',\n    address: '北海道札幌市北区北六条西4',\n    aliases: ['札幌車站', '札幌駅', '札幌站', 'sapporo station'],\n  },\n  {\n    name: '新千歳空港（新千歲機場）',\n    country: 'JP',\n    address: '北海道千歳市美々',\n    aliases: ['新千歲機場', '新千歳空港', 'cts', 'new chitose airport'],\n  },\n  {\n    name: '博多駅（博多車站）',\n    country: 'JP',\n    address: '福岡県福岡市博多区博多駅中央街1-1',\n    aliases: ['博多車站', '博多駅', '博多站', 'hakata station'],\n  },\n  {\n    name: '名古屋駅（名古屋車站）',\n    country: 'JP',\n    address: '愛知県名古屋市中村区名駅1-1-4',\n    aliases: ['名古屋車站', '名古屋駅', '名古屋站', 'nagoya station'],\n  },\n  {\n    name: '那覇空港（那霸機場）',\n    country: 'JP',\n    address: '沖縄県那覇市鏡水150',\n    aliases: ['那霸機場', '那覇空港', 'oka', 'naha airport'],\n  },\n  {\n    name: '国際通り（國際通）',\n    country: 'JP',\n    address: '沖縄県那覇市牧志1-2',\n    aliases: ['國際通', '国際通り', 'kokusai dori', 'kokusai street'],\n  },\n];\n\nfunction normalizeLandmarkKey(raw: string): string {\n  return raw\n    .normalize('NFKC')\n    .trim()\n    .toLowerCase()\n    .replace(/臺/g, '台')\n    .replace(/\\s+/g, ' ');\n}\n\nconst LANDMARK_INDEX = new Map<string, LandmarkEntry>();\nfor (const entry of OFFLINE_LANDMARKS) {\n  for (const alias of entry.aliases) {\n    LANDMARK_INDEX.set(normalizeLandmarkKey(alias), entry);\n  }\n}\n\nexport function lookupOfflineLandmark(rawInput: string): LandmarkEntry | null {\n  const key = normalizeLandmarkKey(rawInput);\n  if (!key) return null;\n  return LANDMARK_INDEX.get(key) ?? null;\n}\n\nconst onlineLandmarkCache = new Map<string, OnlineLandmarkMatch | null>();\n\ninterface NominatimItem {\n  name?: string;\n  display_name?: string;\n  lat?: string;\n  lon?: string;\n  address?: {\n    country_code?: string;\n    postcode?: string;\n    state?: string;\n    province?: string;\n    city?: string;\n    county?: string;\n    suburb?: string;\n    city_district?: string;\n    borough?: string;\n    town?: string;\n    village?: string;\n    neighbourhood?: string;\n    quarter?: string;\n    road?: string;\n    house_number?: string;\n    administrative?: string;\n  };\n}\n\nfunction nominatimItemToMatch(\n  top: NominatimItem | undefined,\n  fallbackName: string,\n): OnlineLandmarkMatch | null {\n  if (!top?.address) return null;\n\n  const cc = (top.address.country_code ?? '').toLowerCase();\n  if (cc && cc !== 'tw' && cc !== 'jp') return null;\n  const country: CountryCode = cc === 'jp' ? 'JP' : 'TW';\n  const a = top.address;\n\n  let address = '';\n  if (country === 'JP') {\n    const pref = a.province || a.state || '';\n    const city = a.city || a.county || a.town || '';\n    const ward = a.city_district || a.borough || a.suburb || '';\n    const town = a.quarter || a.neighbourhood || a.administrative || '';\n    const num = a.house_number || '';\n    const combined = [pref, city, ward !== city ? ward : '', town, num]\n      .filter(Boolean)\n      .join('');\n    address = combined || (a.postcode ? `〒${a.postcode}` : '');\n  } else {\n    const city = a.city || a.county || a.state || '';\n    const dist = a.suburb || a.city_district || a.town || '';\n    const road = a.road || '';\n    const num = a.house_number ? (a.house_number.endsWith('號') ? a.house_number : `${a.house_number}號`) : '';\n    const combined = [city, dist !== city ? dist : '', road, num]\n      .filter(Boolean)\n      .join('');\n    address = combined || (a.postcode ?? '');\n  }\n\n  if (!address) return null;\n\n  return {\n    name: top.name || fallbackName,\n    country,\n    address,\n    lat: top.lat ? Number.parseFloat(top.lat) : undefined,\n    lng: top.lon ? Number.parseFloat(top.lon) : undefined,\n  };\n}\n\n/**\n * Fallback online landmark search via OpenStreetMap Nominatim (CORS-enabled, zero API key)\n * scoped to Taiwan (`tw`) and Japan (`jp`).\n */\nexport async function searchOnlineLandmark(\n  rawQuery: string,\n  options: { signal?: AbortSignal; fetch?: typeof globalThis.fetch } = {},\n): Promise<OnlineLandmarkMatch | null> {\n  const q = rawQuery.trim();\n  if (q.length < 2) return null;\n\n  const cacheKey = normalizeLandmarkKey(q);\n  if (onlineLandmarkCache.has(cacheKey)) {\n    return onlineLandmarkCache.get(cacheKey) ?? null;\n  }\n\n  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);\n  try {\n    const url =\n      `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=tw,jp&limit=1&q=${encodeURIComponent(q)}`;\n    const headers: Record<string, string> = {\n      'Accept-Language': 'zh-TW,ja,en',\n    };\n    if (typeof window === 'undefined') {\n      headers['User-Agent'] = 'zipcode-tw/1.0 (+https://github.com/yongjhih/zipcode-tw)';\n    }\n    const res = await fetchFn(url, {\n      signal: options.signal,\n      headers,\n    });\n    if (!res.ok) return null;\n    const items = (await res.json()) as NominatimItem[];\n    const match = nominatimItemToMatch(items?.[0], q);\n    onlineLandmarkCache.set(cacheKey, match);\n    return match;\n  } catch {\n    return null;\n  }\n}\n\nconst reverseGeocodeCache = new Map<string, OnlineLandmarkMatch | null>();\n\n/**\n * Reverse geocode coordinates (e.g. from a Google Maps POI URL) via OpenStreetMap Nominatim\n * to recover the Taiwan or Japan street address and resolve its exact postal code.\n */\nexport async function reverseGeocodeOnline(\n  lat: number,\n  lng: number,\n  options: { fallbackName?: string; signal?: AbortSignal; fetch?: typeof globalThis.fetch } = {},\n): Promise<OnlineLandmarkMatch | null> {\n  const key = `${lat.toFixed(5)},${lng.toFixed(5)}`;\n  if (reverseGeocodeCache.has(key)) {\n    return reverseGeocodeCache.get(key) ?? null;\n  }\n\n  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);\n  try {\n    const url =\n      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat=${encodeURIComponent(String(lat))}&lon=${encodeURIComponent(String(lng))}`;\n    const headers: Record<string, string> = {\n      'Accept-Language': 'zh-TW,ja,en',\n    };\n    if (typeof window === 'undefined') {\n      headers['User-Agent'] = 'zipcode-tw/1.0 (+https://github.com/yongjhih/zipcode-tw)';\n    }\n    const res = await fetchFn(url, {\n      signal: options.signal,\n      headers,\n    });\n    if (!res.ok) return null;\n    const item = (await res.json()) as NominatimItem;\n    const match = nominatimItemToMatch(item, options.fallbackName || key);\n    if (match && options.fallbackName) {\n      const hasCjk = (s: string) => /[\\u4e00-\\u9fff\\u3040-\\u30ff]/.test(s);\n      const itemName = (item.name || '').trim();\n      // Prefer localized CJK name from Nominatim over an English URL fallback name\n      if (itemName && hasCjk(itemName)) {\n        match.name = itemName;\n      } else if (!itemName || hasCjk(options.fallbackName)) {\n        match.name = options.fallbackName;\n      }\n    }\n    reverseGeocodeCache.set(key, match);\n    return match;\n  } catch {\n    return null;\n  }\n}\n"
     },
     "src/core/node.ts": {
       "path": "src/core/node.ts",
@@ -9721,11 +9784,285 @@
           }
         }
       }
+    },
+    {
+      "commit": {
+        "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+        "shortSha": "a10990a",
+        "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+        "author": "Yongjhih Chen",
+        "date": "2026-12-06T13:06:08.000Z",
+        "branch": "main"
+      },
+      "summary": {
+        "lines": {
+          "total": 1935,
+          "covered": 1697,
+          "skipped": 238,
+          "pct": 87.7
+        },
+        "functions": {
+          "total": 45,
+          "covered": 43,
+          "skipped": 2,
+          "pct": 95.56
+        },
+        "branches": {
+          "total": 513,
+          "covered": 313,
+          "skipped": 200,
+          "pct": 61.01
+        }
+      },
+      "folderSummaries": {
+        "": {
+          "lines": {
+            "total": 1935,
+            "covered": 1697,
+            "skipped": 238,
+            "pct": 87.7
+          },
+          "functions": {
+            "total": 45,
+            "covered": 43,
+            "skipped": 2,
+            "pct": 95.56
+          },
+          "branches": {
+            "total": 513,
+            "covered": 313,
+            "skipped": 200,
+            "pct": 61.01
+          }
+        },
+        "src": {
+          "lines": {
+            "total": 1935,
+            "covered": 1697,
+            "skipped": 238,
+            "pct": 87.7
+          },
+          "functions": {
+            "total": 45,
+            "covered": 43,
+            "skipped": 2,
+            "pct": 95.56
+          },
+          "branches": {
+            "total": 513,
+            "covered": 313,
+            "skipped": 200,
+            "pct": 61.01
+          }
+        },
+        "src/core": {
+          "lines": {
+            "total": 1935,
+            "covered": 1697,
+            "skipped": 238,
+            "pct": 87.7
+          },
+          "functions": {
+            "total": 45,
+            "covered": 43,
+            "skipped": 2,
+            "pct": 95.56
+          },
+          "branches": {
+            "total": 513,
+            "covered": 313,
+            "skipped": 200,
+            "pct": 61.01
+          }
+        }
+      },
+      "fileSummaries": {
+        "src/core/browser.ts": {
+          "lines": {
+            "total": 50,
+            "covered": 0,
+            "skipped": 50,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          },
+          "branches": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          }
+        },
+        "src/core/engine.ts": {
+          "lines": {
+            "total": 359,
+            "covered": 320,
+            "skipped": 39,
+            "pct": 89.14
+          },
+          "functions": {
+            "total": 7,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 120,
+            "covered": 73,
+            "skipped": 47,
+            "pct": 60.83
+          }
+        },
+        "src/core/googleMaps.ts": {
+          "lines": {
+            "total": 277,
+            "covered": 248,
+            "skipped": 29,
+            "pct": 89.53
+          },
+          "functions": {
+            "total": 11,
+            "covered": 11,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 90,
+            "covered": 67,
+            "skipped": 23,
+            "pct": 74.44
+          }
+        },
+        "src/core/index.ts": {
+          "lines": {
+            "total": 7,
+            "covered": 0,
+            "skipped": 7,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          },
+          "branches": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          }
+        },
+        "src/core/japan.ts": {
+          "lines": {
+            "total": 436,
+            "covered": 394,
+            "skipped": 42,
+            "pct": 90.37
+          },
+          "functions": {
+            "total": 10,
+            "covered": 10,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 142,
+            "covered": 90,
+            "skipped": 52,
+            "pct": 63.38
+          }
+        },
+        "src/core/landmarks.ts": {
+          "lines": {
+            "total": 430,
+            "covered": 422,
+            "skipped": 8,
+            "pct": 98.14
+          },
+          "functions": {
+            "total": 6,
+            "covered": 6,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 55,
+            "covered": 18,
+            "skipped": 37,
+            "pct": 32.73
+          }
+        },
+        "src/core/node.ts": {
+          "lines": {
+            "total": 54,
+            "covered": 48,
+            "skipped": 6,
+            "pct": 88.89
+          },
+          "functions": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 9,
+            "covered": 5,
+            "skipped": 4,
+            "pct": 55.56
+          }
+        },
+        "src/core/reverseIndex.ts": {
+          "lines": {
+            "total": 302,
+            "covered": 245,
+            "skipped": 57,
+            "pct": 81.13
+          },
+          "functions": {
+            "total": 5,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 85,
+            "covered": 52,
+            "skipped": 33,
+            "pct": 61.18
+          }
+        },
+        "src/core/tsv.ts": {
+          "lines": {
+            "total": 20,
+            "covered": 20,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 10,
+            "covered": 8,
+            "skipped": 2,
+            "pct": 80
+          }
+        }
+      }
     }
   ],
   "refs": {
     "branches": {
-      "main": "053edb7c8a59dc458889dfdbd26cda4b62c304ab"
+      "main": "a10990afc1435b6bf1c2faacad8844ab77fdfb17"
     },
     "tags": {}
   },
@@ -9821,6 +10158,19 @@
         "branchesPct": 60.98,
         "linesCovered": 1683,
         "linesTotal": 1921
+      },
+      {
+        "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+        "shortSha": "a10990a",
+        "date": "2026-12-06T13:06:08.000Z",
+        "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+        "author": "Yongjhih Chen",
+        "branch": "main",
+        "linesPct": 87.7,
+        "functionsPct": 95.56,
+        "branchesPct": 61.01,
+        "linesCovered": 1697,
+        "linesTotal": 1935
       }
     ],
     "folders": {
@@ -9915,6 +10265,19 @@
           "branchesPct": 60.98,
           "linesCovered": 1683,
           "linesTotal": 1921
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 87.7,
+          "functionsPct": 95.56,
+          "branchesPct": 61.01,
+          "linesCovered": 1697,
+          "linesTotal": 1935
         }
       ],
       "src": [
@@ -10008,6 +10371,19 @@
           "branchesPct": 60.98,
           "linesCovered": 1683,
           "linesTotal": 1921
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 87.7,
+          "functionsPct": 95.56,
+          "branchesPct": 61.01,
+          "linesCovered": 1697,
+          "linesTotal": 1935
         }
       ],
       "src/core": [
@@ -10101,6 +10477,19 @@
           "branchesPct": 60.98,
           "linesCovered": 1683,
           "linesTotal": 1921
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 87.7,
+          "functionsPct": 95.56,
+          "branchesPct": 61.01,
+          "linesCovered": 1697,
+          "linesTotal": 1935
         }
       ]
     },
@@ -10189,6 +10578,19 @@
           "shortSha": "053edb7",
           "date": "2026-12-06T12:50:49.000Z",
           "message": "feat: add offline Taiwan/Japan landmarks and online Nominatim landmark fallback",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 0,
+          "functionsPct": 0,
+          "branchesPct": 0,
+          "linesCovered": 0,
+          "linesTotal": 50
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
           "author": "Yongjhih Chen",
           "branch": "main",
           "linesPct": 0,
@@ -10289,6 +10691,19 @@
           "branchesPct": 61.16,
           "linesCovered": 320,
           "linesTotal": 359
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 89.14,
+          "functionsPct": 100,
+          "branchesPct": 60.83,
+          "linesCovered": 320,
+          "linesTotal": 359
         }
       ],
       "src/core/index.ts": [
@@ -10375,6 +10790,19 @@
           "shortSha": "053edb7",
           "date": "2026-12-06T12:50:49.000Z",
           "message": "feat: add offline Taiwan/Japan landmarks and online Nominatim landmark fallback",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 0,
+          "functionsPct": 0,
+          "branchesPct": 0,
+          "linesCovered": 0,
+          "linesTotal": 7
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
           "author": "Yongjhih Chen",
           "branch": "main",
           "linesPct": 0,
@@ -10475,6 +10903,19 @@
           "branchesPct": 55.56,
           "linesCovered": 48,
           "linesTotal": 54
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 88.89,
+          "functionsPct": 100,
+          "branchesPct": 55.56,
+          "linesCovered": 48,
+          "linesTotal": 54
         }
       ],
       "src/core/reverseIndex.ts": [
@@ -10561,6 +11002,19 @@
           "shortSha": "053edb7",
           "date": "2026-12-06T12:50:49.000Z",
           "message": "feat: add offline Taiwan/Japan landmarks and online Nominatim landmark fallback",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 81.13,
+          "functionsPct": 100,
+          "branchesPct": 61.18,
+          "linesCovered": 245,
+          "linesTotal": 302
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
           "author": "Yongjhih Chen",
           "branch": "main",
           "linesPct": 81.13,
@@ -10661,6 +11115,19 @@
           "branchesPct": 80,
           "linesCovered": 20,
           "linesTotal": 20
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 80,
+          "linesCovered": 20,
+          "linesTotal": 20
         }
       ],
       "src/core/googleMaps.ts": [
@@ -10741,6 +11208,19 @@
           "branchesPct": 74.73,
           "linesCovered": 248,
           "linesTotal": 277
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 89.53,
+          "functionsPct": 100,
+          "branchesPct": 74.44,
+          "linesCovered": 248,
+          "linesTotal": 277
         }
       ],
       "src/core/japan.ts": [
@@ -10808,6 +11288,19 @@
           "branchesPct": 63.38,
           "linesCovered": 394,
           "linesTotal": 436
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 90.37,
+          "functionsPct": 100,
+          "branchesPct": 63.38,
+          "linesCovered": 394,
+          "linesTotal": 436
         }
       ],
       "src/core/landmarks.ts": [
@@ -10836,6 +11329,19 @@
           "branchesPct": 28,
           "linesCovered": 408,
           "linesTotal": 416
+        },
+        {
+          "sha": "a10990afc1435b6bf1c2faacad8844ab77fdfb17",
+          "shortSha": "a10990a",
+          "date": "2026-12-06T13:06:08.000Z",
+          "message": "fix: reverse-geocode Google Maps POI coordinates when URL carries building name instead of street address",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 98.14,
+          "functionsPct": 100,
+          "branchesPct": 32.73,
+          "linesCovered": 422,
+          "linesTotal": 430
         }
       ]
     }
