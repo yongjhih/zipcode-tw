@@ -42,7 +42,9 @@ jobs:
 
       - name: Generate Covpages coverage report (/docs/covpages)
         run: |
-          npx --yes covpages generate \
+          git clone --depth 1 https://github.com/yongjhih/covpages.git /tmp/covpages
+          (cd /tmp/covpages && npm ci && npm run build)
+          node /tmp/covpages/bin/covpages.js generate \
             --input coverage/lcov.info \
             --output docs/covpages \
             --base-url "/zipcode-tw/covpages/" \
