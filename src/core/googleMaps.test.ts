@@ -120,6 +120,17 @@ describe('ZipcodeEngine — Google Maps integration', () => {
     expect(res.chineseAddress).toBe('臺北市信義區市府路1號');
   });
 
+  it('extracts canonical Chinese address from Google Maps !15s protobuf data (e.g. expanded maps.app.goo.gl)', () => {
+    const expanded =
+      'https://www.google.com/maps/place/Taipei+City+Hall,+No.+1%E8%99%9F,+City+Hall+Rd,+Xicun+Village,+Xinyi+District,+Taipei+City,+110204/@25.0376461,121.5642139,17z/data=!4m7!3m6!1s0x3442abb75c721995:0xd44afb95ba7fa42b!8m2!3d25.0367629!4d121.5636308!15sCiYxMTAyMDQg6Ie65YyX5biC5L-h576p5Y2A5biC5bqc6LevMeiZn5IBEWNvbXBvdW5kX2J1aWxkaW5n4AEA!16s%2Fg%2F1yg585nws';
+    const res = engine.resolve(expanded);
+    expect(res.detectedInputLang).toBe('gmaps');
+    expect(res.zipcode6).toBe('110204');
+    expect(res.chineseAddress).toBe('臺北市信義區市府路1號');
+    expect(res.englishAddress).toContain('Shifu Rd.');
+    expect(res.googleMapsEmbedUrl).toContain('output=embed');
+  });
+
   it('flags bare short Google Maps link cleanly for UI/CLI handling', () => {
     const res = engine.resolve('https://maps.app.goo.gl/abc123XYZ');
     expect(res.detectedInputLang).toBe('gmaps');

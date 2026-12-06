@@ -33,6 +33,62 @@ export function buildGoogleMapsUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;
 }
 
+export function buildGoogleMapsEmbedUrl(query: string, lang: string = 'zh-TW'): string {
+  const trimmed = query.trim();
+  if (!trimmed) return '';
+  const hl = lang === 'en' ? 'en' : 'zh-TW';
+  return `https://maps.google.com/maps?q=${encodeURIComponent(trimmed)}&output=embed&hl=${hl}`;
+}
+
+/**
+ * Extract the original searched/canonical address string from Google Maps'
+ * `!15s<base64url>` protobuf parameter when present (e.g. `110204 臺北市信義區市府路1號`).
+ */
+function extractAddressFromData15s(rawUrl: string): string {
+  const m = /!15s([A-Za-z0-9_-]+)/.exec(rawUrl);
+  if (!m?.[1]) return '';
+  try {
+    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const binary = atob(padded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    // Protobuf wire format: field 1, wire type 2 (0x0a), varint length, UTF-8 bytes
+    if (bytes.length > 2 && bytes[0] === 0x0a) {
+      let len = 0;
+      let shift = 0;
+      let pos = 1;
+      while (pos < bytes.length) {
+        const b = bytes[pos++];
+        len |= (b & 0x7f) << shift;
+        if ((b & 0x80) === 0) break;
+        shift += 7;
+      }
+      if (len > 0 && pos + len <= bytes.length) {
+        const text = new TextDecoder('utf-8', { fatal: false })
+          .decode(bytes.subarray(pos, pos + len))
+          .trim();
+        if (text && TAIWAN_ADDR_HINT_RE.test(text)) {
+          return text;
+        }
+      }
+    }
+  } catch {
+    // Ignore malformed base64/protobuf
+  }
+  return '';
+}
+
+function cleanPlaceSegment(segment: string): string {
+  return safeDecode(segment)
+    // Google Maps Taiwan English URLs often append '號' to 'No. 1號'
+    .replace(/\b(No\.?\s*\d+(?:\s*[-–—]\s*\d+)?)號\b/gi, '$1')
+    .replace(/\b(No\.?\s*\d+(?:\s*[-–—]\s*\d+)?)號(?=[,\s]|$)/gi, '$1')
+    .trim();
+}
+
 export function isShortGoogleMapsUrl(rawUrl: string): boolean {
   try {
     const u = new URL(rawUrl.trim());
@@ -137,6 +193,19 @@ export function parseGoogleMapsInput(rawInput: string): ParsedGoogleMapsInput {
     };
   }
 
+  // 0. Check embedded protobuf !15s<base64url> in Google Maps data= path
+  //    (carries the exact canonical local address when present!)
+  const data15sAddr = extractAddressFromData15s(rawUrl);
+  if (data15sAddr) {
+    return {
+      isGoogleMapsUrl: true,
+      isShortUrl: false,
+      sourceUrl: rawUrl,
+      extractedQuery: data15sAddr,
+      coordinates,
+    };
+  }
+
   // 1. Check query parameters: query, q, destination, daddr
   for (const key of ['query', 'q', 'destination', 'daddr']) {
     const val = parsedUrl.searchParams.get(key);
@@ -163,7 +232,7 @@ export function parseGoogleMapsInput(rawInput: string): ParsedGoogleMapsInput {
   // 2. Check /maps/place/<segment> or /maps/search/<segment>
   const placeMatch = /\/maps\/(?:place|search)\/([^/]+)/i.exec(parsedUrl.pathname);
   if (placeMatch?.[1]) {
-    const decoded = safeDecode(placeMatch[1]);
+    const decoded = cleanPlaceSegment(placeMatch[1]);
     const coordMatch = COORDS_ONLY_RE.exec(decoded);
     if (coordMatch) {
       coordinates = {

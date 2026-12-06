@@ -43,6 +43,7 @@ export interface AddressLookupOutput {
   reverseCandidates?: string[];
   inputZipcodeHint?: string;
   googleMapsUrl: string;
+  googleMapsEmbedUrl: string;
   fromGoogleMapsUrl?: boolean;
   googleMapsShortUrl?: string;
   googleMapsExtractedQuery?: string;

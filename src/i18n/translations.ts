@@ -31,6 +31,10 @@ export interface Translations {
   modeGmaps: string;
   openGoogleMaps: string;
   copyGoogleMaps: string;
+  mapSectionTitle: string;
+  showMap: string;
+  hideMap: string;
+  copyMapEmbed: string;
   gmapsExtractedLabel: string;
   gmapsShortUrlNotice: string;
   gmapsOpenShortUrl: string;
@@ -110,6 +114,10 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     modeGmaps: 'Google Maps 連結',
     openGoogleMaps: 'Google Maps',
     copyGoogleMaps: '複製地圖連結',
+    mapSectionTitle: '地圖預覽',
+    showMap: '顯示地圖',
+    hideMap: '隱藏地圖',
+    copyMapEmbed: '複製嵌入碼',
     gmapsExtractedLabel: '已從 Google Maps 連結解析',
     gmapsShortUrlNotice: '偵測到 Google Maps 短網址（因瀏覽器 CORS 限制無法在純前端自動展開，請先開啟連結後複製完整網址列貼上，或使用 CLI 自動展開）。',
     gmapsOpenShortUrl: '開啟短網址',
@@ -205,6 +213,10 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
     modeGmaps: 'Google Maps link',
     openGoogleMaps: 'Google Maps',
     copyGoogleMaps: 'Copy Maps link',
+    mapSectionTitle: 'Map Preview',
+    showMap: 'Show map',
+    hideMap: 'Hide map',
+    copyMapEmbed: 'Copy iframe',
     gmapsExtractedLabel: 'Extracted from Google Maps link',
     gmapsShortUrlNotice: 'Short Google Maps link detected. Due to browser CORS restrictions, open the link and paste the full URL from your address bar, or use the CLI to expand it automatically.',
     gmapsOpenShortUrl: 'Open short link',

@@ -941,6 +941,47 @@ function buildGoogleMapsUrl(query) {
   if (!trimmed) return "";
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;
 }
+function buildGoogleMapsEmbedUrl(query, lang = "zh-TW") {
+  const trimmed = query.trim();
+  if (!trimmed) return "";
+  const hl = lang === "en" ? "en" : "zh-TW";
+  return `https://maps.google.com/maps?q=${encodeURIComponent(trimmed)}&output=embed&hl=${hl}`;
+}
+function extractAddressFromData15s(rawUrl) {
+  const m = /!15s([A-Za-z0-9_-]+)/.exec(rawUrl);
+  if (!m?.[1]) return "";
+  try {
+    const b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - b64.length % 4) % 4);
+    const binary = atob(padded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    if (bytes.length > 2 && bytes[0] === 10) {
+      let len = 0;
+      let shift = 0;
+      let pos = 1;
+      while (pos < bytes.length) {
+        const b = bytes[pos++];
+        len |= (b & 127) << shift;
+        if ((b & 128) === 0) break;
+        shift += 7;
+      }
+      if (len > 0 && pos + len <= bytes.length) {
+        const text = new TextDecoder("utf-8", { fatal: false }).decode(bytes.subarray(pos, pos + len)).trim();
+        if (text && TAIWAN_ADDR_HINT_RE.test(text)) {
+          return text;
+        }
+      }
+    }
+  } catch {
+  }
+  return "";
+}
+function cleanPlaceSegment(segment) {
+  return safeDecode(segment).replace(/\b(No\.?\s*\d+(?:\s*[-–—]\s*\d+)?)號\b/gi, "$1").replace(/\b(No\.?\s*\d+(?:\s*[-–—]\s*\d+)?)號(?=[,\s]|$)/gi, "$1").trim();
+}
 function isShortGoogleMapsUrl(rawUrl) {
   try {
     const u = new URL(rawUrl.trim());
@@ -1021,6 +1062,16 @@ function parseGoogleMapsInput(rawInput) {
       coordinates
     };
   }
+  const data15sAddr = extractAddressFromData15s(rawUrl);
+  if (data15sAddr) {
+    return {
+      isGoogleMapsUrl: true,
+      isShortUrl: false,
+      sourceUrl: rawUrl,
+      extractedQuery: data15sAddr,
+      coordinates
+    };
+  }
   for (const key of ["query", "q", "destination", "daddr"]) {
     const val = parsedUrl.searchParams.get(key);
     if (val) {
@@ -1044,7 +1095,7 @@ function parseGoogleMapsInput(rawInput) {
   }
   const placeMatch = /\/maps\/(?:place|search)\/([^/]+)/i.exec(parsedUrl.pathname);
   if (placeMatch?.[1]) {
-    const decoded = safeDecode(placeMatch[1]);
+    const decoded = cleanPlaceSegment(placeMatch[1]);
     const coordMatch = COORDS_ONLY_RE.exec(decoded);
     if (coordMatch) {
       coordinates = {
@@ -1287,7 +1338,8 @@ var JapanPostalEngine = class {
         number: blockEn || void 0,
         zipcode: formattedZip || void 0
       },
-      googleMapsUrl: buildGoogleMapsUrl(jaWithZip || enFull || input)
+      googleMapsUrl: buildGoogleMapsUrl(jaWithZip || enFull || input),
+      googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(jaWithZip || enFull || input)
     };
   }
   resolve(rawInput, options = {}) {
@@ -1774,6 +1826,9 @@ var CHINESE_ADDR_PARSE_RE = /^(?<city>.+?[縣市])?(?<district>[^路街段巷弄
 function detectInputLanguage(raw) {
   const trimmed = raw.trim();
   if (PURE_ZIP_RE.test(trimmed)) return "zip";
+  const cjkCount = (trimmed.match(/[\u4e00-\u9fff]/gu) ?? []).length;
+  const latinCount = (trimmed.match(/[A-Za-z]/g) ?? []).length;
+  if (latinCount >= 6 && cjkCount <= 2) return "en";
   if (CJK_RE.test(trimmed)) return "zh";
   if (LATIN_RE.test(trimmed)) return "en";
   return "zh";
@@ -1892,13 +1947,15 @@ var ZipcodeEngine = class {
         untranslated: [],
         zhParts: {},
         enParts: {},
-        googleMapsUrl: ""
+        googleMapsUrl: "",
+        googleMapsEmbedUrl: ""
       };
     }
     const gmaps = parseGoogleMapsInput(input);
     if (gmaps.isGoogleMapsUrl) {
       if (!gmaps.extractedQuery) {
-        const fallbackMapsUrl = gmaps.coordinates ? buildGoogleMapsUrl(`${gmaps.coordinates.lat},${gmaps.coordinates.lng}`) : gmaps.sourceUrl ?? "";
+        const fallbackMapsQuery = gmaps.coordinates ? `${gmaps.coordinates.lat},${gmaps.coordinates.lng}` : "";
+        const fallbackMapsUrl = fallbackMapsQuery ? buildGoogleMapsUrl(fallbackMapsQuery) : gmaps.sourceUrl ?? "";
         return {
           country: "TW",
           input,
@@ -1917,6 +1974,7 @@ var ZipcodeEngine = class {
           zhParts: {},
           enParts: {},
           googleMapsUrl: fallbackMapsUrl,
+          googleMapsEmbedUrl: fallbackMapsQuery ? buildGoogleMapsEmbedUrl(fallbackMapsQuery) : "",
           fromGoogleMapsUrl: true,
           googleMapsShortUrl: gmaps.isShortUrl ? gmaps.sourceUrl : void 0,
           googleMapsCoordinates: gmaps.coordinates
@@ -1930,7 +1988,8 @@ var ZipcodeEngine = class {
         fromGoogleMapsUrl: true,
         googleMapsExtractedQuery: gmaps.extractedQuery,
         googleMapsCoordinates: gmaps.coordinates,
-        googleMapsUrl: inner.googleMapsUrl || buildGoogleMapsUrl(gmaps.extractedQuery) || (gmaps.sourceUrl ?? "")
+        googleMapsUrl: inner.googleMapsUrl || buildGoogleMapsUrl(gmaps.extractedQuery) || (gmaps.sourceUrl ?? ""),
+        googleMapsEmbedUrl: inner.googleMapsEmbedUrl || buildGoogleMapsEmbedUrl(gmaps.extractedQuery)
       };
     }
     if (this.japanEngine && looksLikeJapanInput(input)) {
@@ -1961,7 +2020,8 @@ var ZipcodeEngine = class {
           untranslated: [],
           zhParts: { city: hit.zhCity, district: hit.zhDistrict },
           enParts: { city: hit.enCity, district: hit.enDistrict, zipcode: input },
-          googleMapsUrl: buildGoogleMapsUrl(`${input} ${zhAddr}`)
+          googleMapsUrl: buildGoogleMapsUrl(`${input} ${zhAddr}`),
+          googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(`${input} ${zhAddr}`)
         };
       }
     }
@@ -2000,6 +2060,9 @@ var ZipcodeEngine = class {
         reverseCandidates: reversed.candidates.length > 0 ? reversed.candidates : void 0,
         inputZipcodeHint: reversed.inputZipcodeHint,
         googleMapsUrl: buildGoogleMapsUrl(
+          (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) || translated2.english || input
+        ),
+        googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(
           (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) || translated2.english || input
         )
       };
@@ -2056,6 +2119,9 @@ var ZipcodeEngine = class {
       enParts: translated.parts,
       inputZipcodeHint,
       googleMapsUrl: buildGoogleMapsUrl(
+        (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) || translated.english || stripped
+      ),
+      googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(
         (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) || translated.english || stripped
       )
     };

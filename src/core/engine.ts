@@ -1,6 +1,6 @@
 import { Zipcode, normalize } from 'tw-address-tools/browser';
 import { Translator } from 'tw-address-tools/translate';
-import { buildGoogleMapsUrl, parseGoogleMapsInput } from './googleMaps.ts';
+import { buildGoogleMapsEmbedUrl, buildGoogleMapsUrl, parseGoogleMapsInput } from './googleMaps.ts';
 import { JapanPostalEngine, looksLikeJapanInput } from './japan.ts';
 import { buildReverseIndex, parseAndReverseEnglishAddress, type ReverseIndex } from './reverseIndex.ts';
 import { decodePackedTsv } from './tsv.ts';
@@ -25,6 +25,10 @@ const CHINESE_ADDR_PARSE_RE =
 export function detectInputLanguage(raw: string): InputLanguage {
   const trimmed = raw.trim();
   if (PURE_ZIP_RE.test(trimmed)) return 'zip';
+  const cjkCount = (trimmed.match(/[\u4e00-\u9fff]/gu) ?? []).length;
+  const latinCount = (trimmed.match(/[A-Za-z]/g) ?? []).length;
+  // Handle Google Maps mixed English strings like "No. 1號, Shifu Rd., Taipei City"
+  if (latinCount >= 6 && cjkCount <= 2) return 'en';
   if (CJK_RE.test(trimmed)) return 'zh';
   if (LATIN_RE.test(trimmed)) return 'en';
   return 'zh';
@@ -161,6 +165,7 @@ export class ZipcodeEngine {
         zhParts: {},
         enParts: {},
         googleMapsUrl: '',
+        googleMapsEmbedUrl: '',
       };
     }
 
@@ -168,8 +173,11 @@ export class ZipcodeEngine {
     const gmaps = parseGoogleMapsInput(input);
     if (gmaps.isGoogleMapsUrl) {
       if (!gmaps.extractedQuery) {
-        const fallbackMapsUrl = gmaps.coordinates
-          ? buildGoogleMapsUrl(`${gmaps.coordinates.lat},${gmaps.coordinates.lng}`)
+        const fallbackMapsQuery = gmaps.coordinates
+          ? `${gmaps.coordinates.lat},${gmaps.coordinates.lng}`
+          : '';
+        const fallbackMapsUrl = fallbackMapsQuery
+          ? buildGoogleMapsUrl(fallbackMapsQuery)
           : (gmaps.sourceUrl ?? '');
         return {
           country: 'TW',
@@ -189,6 +197,7 @@ export class ZipcodeEngine {
           zhParts: {},
           enParts: {},
           googleMapsUrl: fallbackMapsUrl,
+          googleMapsEmbedUrl: fallbackMapsQuery ? buildGoogleMapsEmbedUrl(fallbackMapsQuery) : '',
           fromGoogleMapsUrl: true,
           googleMapsShortUrl: gmaps.isShortUrl ? gmaps.sourceUrl : undefined,
           googleMapsCoordinates: gmaps.coordinates,
@@ -207,6 +216,9 @@ export class ZipcodeEngine {
           inner.googleMapsUrl ||
           buildGoogleMapsUrl(gmaps.extractedQuery) ||
           (gmaps.sourceUrl ?? ''),
+        googleMapsEmbedUrl:
+          inner.googleMapsEmbedUrl ||
+          buildGoogleMapsEmbedUrl(gmaps.extractedQuery),
       };
     }
 
@@ -243,6 +255,7 @@ export class ZipcodeEngine {
           zhParts: { city: hit.zhCity, district: hit.zhDistrict },
           enParts: { city: hit.enCity, district: hit.enDistrict, zipcode: input },
           googleMapsUrl: buildGoogleMapsUrl(`${input} ${zhAddr}`),
+          googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(`${input} ${zhAddr}`),
         };
       }
     }
@@ -297,6 +310,11 @@ export class ZipcodeEngine {
         reverseCandidates: reversed.candidates.length > 0 ? reversed.candidates : undefined,
         inputZipcodeHint: reversed.inputZipcodeHint,
         googleMapsUrl: buildGoogleMapsUrl(
+          (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) ||
+            translated.english ||
+            input,
+        ),
+        googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(
           (effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate) ||
             translated.english ||
             input,
@@ -363,6 +381,11 @@ export class ZipcodeEngine {
       enParts: translated.parts,
       inputZipcodeHint,
       googleMapsUrl: buildGoogleMapsUrl(
+        (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) ||
+          translated.english ||
+          stripped,
+      ),
+      googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(
         (usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh) ||
           translated.english ||
           stripped,

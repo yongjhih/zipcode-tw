@@ -1,0 +1,254 @@
+{
+  "commit": {
+    "sha": "32a78c2a0d4b52b826a6aecf9af51d2028b6ffc4",
+    "shortSha": "32a78c2",
+    "message": "fix(ci): build covpages from github.com/yongjhih/covpages instead of npm registry",
+    "author": "Yongjhih Chen",
+    "date": "2026-12-06T12:32:44.000Z",
+    "branch": "main"
+  },
+  "summary": {
+    "lines": {
+      "total": 1454,
+      "covered": 1229,
+      "skipped": 225,
+      "pct": 84.53
+    },
+    "functions": {
+      "total": 37,
+      "covered": 35,
+      "skipped": 2,
+      "pct": 94.59
+    },
+    "branches": {
+      "total": 440,
+      "covered": 283,
+      "skipped": 157,
+      "pct": 64.32
+    }
+  },
+  "folderSummaries": {
+    "": {
+      "lines": {
+        "total": 1454,
+        "covered": 1229,
+        "skipped": 225,
+        "pct": 84.53
+      },
+      "functions": {
+        "total": 37,
+        "covered": 35,
+        "skipped": 2,
+        "pct": 94.59
+      },
+      "branches": {
+        "total": 440,
+        "covered": 283,
+        "skipped": 157,
+        "pct": 64.32
+      }
+    },
+    "src": {
+      "lines": {
+        "total": 1454,
+        "covered": 1229,
+        "skipped": 225,
+        "pct": 84.53
+      },
+      "functions": {
+        "total": 37,
+        "covered": 35,
+        "skipped": 2,
+        "pct": 94.59
+      },
+      "branches": {
+        "total": 440,
+        "covered": 283,
+        "skipped": 157,
+        "pct": 64.32
+      }
+    },
+    "src/core": {
+      "lines": {
+        "total": 1454,
+        "covered": 1229,
+        "skipped": 225,
+        "pct": 84.53
+      },
+      "functions": {
+        "total": 37,
+        "covered": 35,
+        "skipped": 2,
+        "pct": 94.59
+      },
+      "branches": {
+        "total": 440,
+        "covered": 283,
+        "skipped": 157,
+        "pct": 64.32
+      }
+    }
+  },
+  "fileSummaries": {
+    "src/core/browser.ts": {
+      "lines": {
+        "total": 50,
+        "covered": 0,
+        "skipped": 50,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      }
+    },
+    "src/core/engine.ts": {
+      "lines": {
+        "total": 348,
+        "covered": 309,
+        "skipped": 39,
+        "pct": 88.79
+      },
+      "functions": {
+        "total": 7,
+        "covered": 7,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 118,
+        "covered": 71,
+        "skipped": 47,
+        "pct": 60.17
+      }
+    },
+    "src/core/googleMaps.ts": {
+      "lines": {
+        "total": 238,
+        "covered": 213,
+        "skipped": 25,
+        "pct": 89.5
+      },
+      "functions": {
+        "total": 9,
+        "covered": 9,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 75,
+        "covered": 58,
+        "skipped": 17,
+        "pct": 77.33
+      }
+    },
+    "src/core/index.ts": {
+      "lines": {
+        "total": 6,
+        "covered": 0,
+        "skipped": 6,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      }
+    },
+    "src/core/japan.ts": {
+      "lines": {
+        "total": 436,
+        "covered": 394,
+        "skipped": 42,
+        "pct": 90.37
+      },
+      "functions": {
+        "total": 10,
+        "covered": 10,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 142,
+        "covered": 90,
+        "skipped": 52,
+        "pct": 63.38
+      }
+    },
+    "src/core/node.ts": {
+      "lines": {
+        "total": 54,
+        "covered": 48,
+        "skipped": 6,
+        "pct": 88.89
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 9,
+        "covered": 5,
+        "skipped": 4,
+        "pct": 55.56
+      }
+    },
+    "src/core/reverseIndex.ts": {
+      "lines": {
+        "total": 302,
+        "covered": 245,
+        "skipped": 57,
+        "pct": 81.13
+      },
+      "functions": {
+        "total": 5,
+        "covered": 5,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 84,
+        "covered": 51,
+        "skipped": 33,
+        "pct": 60.71
+      }
+    },
+    "src/core/tsv.ts": {
+      "lines": {
+        "total": 20,
+        "covered": 20,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 10,
+        "covered": 8,
+        "skipped": 2,
+        "pct": 80
+      }
+    }
+  }
+}

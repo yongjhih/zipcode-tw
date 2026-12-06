@@ -448,6 +448,21 @@ a:hover {
   font-weight: 600;
 }
 
+.map-frame-wrap {
+  margin-top: 0.75rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.map-frame {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: 0;
+}
+
 .btn-primary {
   border: 1px solid var(--accent);
   background: var(--accent);

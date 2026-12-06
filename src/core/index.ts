@@ -4,6 +4,7 @@ export { decodePackedTsv } from './tsv.ts';
 export { buildReverseIndex, parseAndReverseEnglishAddress, normalizeEnKey } from './reverseIndex.ts';
 export {
   buildGoogleMapsUrl,
+  buildGoogleMapsEmbedUrl,
   parseGoogleMapsInput,
   isShortGoogleMapsUrl,
   expandGoogleMapsShortUrl,

@@ -1,4 +1,4 @@
-import { buildGoogleMapsUrl } from './googleMaps.ts';
+import { buildGoogleMapsEmbedUrl, buildGoogleMapsUrl } from './googleMaps.ts';
 import type { AddressLookupOutput, ChineseAddressParts, ResolveOptions } from './types.ts';
 
 interface JpPref {
@@ -274,6 +274,7 @@ export class JapanPostalEngine {
         zipcode: formattedZip || undefined,
       },
       googleMapsUrl: buildGoogleMapsUrl(jaWithZip || enFull || input),
+      googleMapsEmbedUrl: buildGoogleMapsEmbedUrl(jaWithZip || enFull || input),
     };
   }
 

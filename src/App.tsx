@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  buildGoogleMapsEmbedUrl,
   loadBrowserEngine,
   parseGoogleMapsInput,
   type AddressLookupOutput,
@@ -49,6 +50,7 @@ export function App() {
   const [batchText, setBatchText] = useState<string>('');
   const [includeZipInZh, setIncludeZipInZh] = useState<boolean>(true);
   const [includeCountry, setIncludeCountry] = useState<boolean>(true);
+  const [showMap, setShowMap] = useState<boolean>(true);
 
   const [engine, setEngine] = useState<ZipcodeEngine | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -214,6 +216,22 @@ export function App() {
     }
   }, [result, t]);
 
+  const mapEmbedUrl = useMemo(() => {
+    if (!result || !result.googleMapsEmbedUrl) return '';
+    const mapQuery =
+      result.chineseAddressWithZip ||
+      result.chineseAddress ||
+      result.englishAddress ||
+      (result.googleMapsCoordinates
+        ? `${result.googleMapsCoordinates.lat},${result.googleMapsCoordinates.lng}`
+        : '');
+    return mapQuery ? buildGoogleMapsEmbedUrl(mapQuery, lang) : result.googleMapsEmbedUrl;
+  }, [result, lang]);
+
+  const mapIframeCode = useMemo(() => {
+    if (!mapEmbedUrl) return '';
+    return `<iframe src="${mapEmbedUrl}" width="100%" height="320" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  }, [mapEmbedUrl]);
   const zhDisplay = result
     ? (includeZipInZh ? result.chineseAddressWithZip : result.chineseAddress)
     : '';
@@ -647,6 +665,44 @@ export function App() {
                     </p>
                   )}
                 </div>
+
+                {/* Row 4: Embedded Google Map */}
+                {mapEmbedUrl && (
+                  <div className="ledger-row ledger-map">
+                    <div className="ledger-head">
+                      <div className="ledger-title-group">
+                        <h2>{t.mapSectionTitle}</h2>
+                      </div>
+                      <div className="ledger-actions">
+                        <CopyButton
+                          text={mapIframeCode}
+                          label={t.copyMapEmbed}
+                          copiedLabel={t.copied}
+                          variant="ghost"
+                        />
+                        <button
+                          type="button"
+                          className="btn btn-default"
+                          onClick={() => setShowMap((v) => !v)}
+                        >
+                          {showMap ? t.hideMap : t.showMap}
+                        </button>
+                      </div>
+                    </div>
+
+                    {showMap && (
+                      <div className="map-frame-wrap">
+                        <iframe
+                          className="map-frame"
+                          src={mapEmbedUrl}
+                          title={result.chineseAddress || result.englishAddress || 'Google Maps'}
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
               </section>
             )}
           </>
