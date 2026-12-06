@@ -1,0 +1,216 @@
+[
+  {
+    "commit": {
+      "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+      "shortSha": "b596c4a",
+      "message": "Initial commit",
+      "author": "Yongjhih Chen",
+      "date": "2026-12-06T11:08:29.000Z",
+      "branch": "main"
+    },
+    "summary": {
+      "lines": {
+        "total": 662,
+        "covered": 533,
+        "skipped": 129,
+        "pct": 80.51
+      },
+      "functions": {
+        "total": 17,
+        "covered": 15,
+        "skipped": 2,
+        "pct": 88.24
+      },
+      "branches": {
+        "total": 186,
+        "covered": 119,
+        "skipped": 67,
+        "pct": 63.98
+      }
+    },
+    "folderSummaries": {
+      "": {
+        "lines": {
+          "total": 662,
+          "covered": 533,
+          "skipped": 129,
+          "pct": 80.51
+        },
+        "functions": {
+          "total": 17,
+          "covered": 15,
+          "skipped": 2,
+          "pct": 88.24
+        },
+        "branches": {
+          "total": 186,
+          "covered": 119,
+          "skipped": 67,
+          "pct": 63.98
+        }
+      },
+      "src": {
+        "lines": {
+          "total": 662,
+          "covered": 533,
+          "skipped": 129,
+          "pct": 80.51
+        },
+        "functions": {
+          "total": 17,
+          "covered": 15,
+          "skipped": 2,
+          "pct": 88.24
+        },
+        "branches": {
+          "total": 186,
+          "covered": 119,
+          "skipped": 67,
+          "pct": 63.98
+        }
+      },
+      "src/core": {
+        "lines": {
+          "total": 662,
+          "covered": 533,
+          "skipped": 129,
+          "pct": 80.51
+        },
+        "functions": {
+          "total": 17,
+          "covered": 15,
+          "skipped": 2,
+          "pct": 88.24
+        },
+        "branches": {
+          "total": 186,
+          "covered": 119,
+          "skipped": 67,
+          "pct": 63.98
+        }
+      }
+    },
+    "fileSummaries": {
+      "src/core/browser.ts": {
+        "lines": {
+          "total": 39,
+          "covered": 0,
+          "skipped": 39,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        },
+        "branches": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        }
+      },
+      "src/core/engine.ts": {
+        "lines": {
+          "total": 260,
+          "covered": 235,
+          "skipped": 25,
+          "pct": 90.38
+        },
+        "functions": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 84,
+          "covered": 56,
+          "skipped": 28,
+          "pct": 66.67
+        }
+      },
+      "src/core/index.ts": {
+        "lines": {
+          "total": 4,
+          "covered": 0,
+          "skipped": 4,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        },
+        "branches": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 1,
+          "pct": 0
+        }
+      },
+      "src/core/node.ts": {
+        "lines": {
+          "total": 37,
+          "covered": 33,
+          "skipped": 4,
+          "pct": 89.19
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 4,
+          "skipped": 2,
+          "pct": 66.67
+        }
+      },
+      "src/core/reverseIndex.ts": {
+        "lines": {
+          "total": 302,
+          "covered": 245,
+          "skipped": 57,
+          "pct": 81.13
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 84,
+          "covered": 51,
+          "skipped": 33,
+          "pct": 60.71
+        }
+      },
+      "src/core/tsv.ts": {
+        "lines": {
+          "total": 20,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 10,
+          "covered": 8,
+          "skipped": 2,
+          "pct": 80
+        }
+      }
+    }
+  }
+]

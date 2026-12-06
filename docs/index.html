@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>zipcode-tw — 台灣 3+3 郵遞區號與中英地址即時查詢</title>
+    <meta
+      name="description"
+      content="100% 離線台灣 3+3（6 碼）與 3 碼郵遞區號即時查詢、標準中文地址正規化、中華郵政英文地址翻譯與英文地址反查中文工具。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('zipcode-tw:theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (_) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-CyHZBMht.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BqUitLWT.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

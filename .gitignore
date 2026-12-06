@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+public/data/
+.DS_Store
+*.log
+.impeccable/review/
+.impeccable/questions/

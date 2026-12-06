@@ -1,0 +1,50 @@
+{
+  "name": "zipcode-tw",
+  "version": "1.0.0",
+  "description": "Taiwan 3+3 postal code (郵遞區號) & bidirectional Chinese/English address lookup tool with GitHub Pages /docs, CLI, Docker wrapper, DevContainer, Agent Skill, Covpages, and MCP Pages",
+  "type": "module",
+  "bin": {
+    "zipcode-tw": "./bin/zipcode-tw"
+  },
+  "scripts": {
+    "dev": "npm run copy:data && vite",
+    "copy:data": "node scripts/copy-data.mjs",
+    "build": "npm run copy:data && npm run build:mcp && tsc --noEmit && vite build && npm run build:cli",
+    "build:web": "npm run copy:data && npm run build:mcp && vite build",
+    "build:mcp": "esbuild src/core/browser.ts --bundle --platform=browser --format=esm --target=es2022 --outfile=public/mcp-engine.mjs",
+    "build:cli": "esbuild src/cli/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/cli.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "cli": "node ./bin/zipcode-tw"
+  },
+  "keywords": [
+    "taiwan",
+    "zipcode",
+    "postal-code",
+    "郵遞區號",
+    "3+3",
+    "address-translation",
+    "english-address",
+    "cli",
+    "github-pages",
+    "mcp-pages"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tw-address-tools": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^3.0.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,3326 @@
+{
+  "title": "zipcode-tw Test Coverage",
+  "repoName": "yongjhih/zipcode-tw",
+  "repoUrl": "https://github.com/yongjhih/zipcode-tw",
+  "baseUrl": "/zipcode-tw/covpages/",
+  "defaultBranch": "main",
+  "generatedAt": "2026-12-06T11:29:58.207Z",
+  "currentCommit": {
+    "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+    "shortSha": "b596c4a",
+    "message": "Initial commit",
+    "author": "Yongjhih Chen",
+    "date": "2026-12-06T11:08:29.000Z",
+    "branch": "main"
+  },
+  "summary": {
+    "lines": {
+      "total": 662,
+      "covered": 533,
+      "skipped": 129,
+      "pct": 80.51
+    },
+    "functions": {
+      "total": 17,
+      "covered": 15,
+      "skipped": 2,
+      "pct": 88.24
+    },
+    "branches": {
+      "total": 186,
+      "covered": 119,
+      "skipped": 67,
+      "pct": 63.98
+    }
+  },
+  "folders": {
+    "": {
+      "path": "",
+      "name": "root",
+      "lines": {
+        "total": 662,
+        "covered": 533,
+        "skipped": 129,
+        "pct": 80.51
+      },
+      "functions": {
+        "total": 17,
+        "covered": 15,
+        "skipped": 2,
+        "pct": 88.24
+      },
+      "branches": {
+        "total": 186,
+        "covered": 119,
+        "skipped": 67,
+        "pct": 63.98
+      },
+      "filesCount": 6,
+      "foldersCount": 1
+    },
+    "src": {
+      "path": "src",
+      "name": "src",
+      "lines": {
+        "total": 662,
+        "covered": 533,
+        "skipped": 129,
+        "pct": 80.51
+      },
+      "functions": {
+        "total": 17,
+        "covered": 15,
+        "skipped": 2,
+        "pct": 88.24
+      },
+      "branches": {
+        "total": 186,
+        "covered": 119,
+        "skipped": 67,
+        "pct": 63.98
+      },
+      "filesCount": 6,
+      "foldersCount": 1
+    },
+    "src/core": {
+      "path": "src/core",
+      "name": "core",
+      "lines": {
+        "total": 662,
+        "covered": 533,
+        "skipped": 129,
+        "pct": 80.51
+      },
+      "functions": {
+        "total": 17,
+        "covered": 15,
+        "skipped": 2,
+        "pct": 88.24
+      },
+      "branches": {
+        "total": 186,
+        "covered": 119,
+        "skipped": 67,
+        "pct": 63.98
+      },
+      "filesCount": 6,
+      "foldersCount": 0
+    }
+  },
+  "files": {
+    "src/core/browser.ts": {
+      "path": "src/core/browser.ts",
+      "lines": {
+        "total": 39,
+        "covered": 0,
+        "skipped": 39,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "lineDetails": {
+        "1": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "9": {
+          "hits": 0
+        },
+        "11": {
+          "hits": 0
+        },
+        "12": {
+          "hits": 0
+        },
+        "13": {
+          "hits": 0
+        },
+        "14": {
+          "hits": 0
+        },
+        "16": {
+          "hits": 0
+        },
+        "17": {
+          "hits": 0
+        },
+        "19": {
+          "hits": 0
+        },
+        "20": {
+          "hits": 0
+        },
+        "21": {
+          "hits": 0
+        },
+        "22": {
+          "hits": 0
+        },
+        "23": {
+          "hits": 0
+        },
+        "24": {
+          "hits": 0
+        },
+        "25": {
+          "hits": 0
+        },
+        "27": {
+          "hits": 0
+        },
+        "28": {
+          "hits": 0
+        },
+        "29": {
+          "hits": 0
+        },
+        "30": {
+          "hits": 0
+        },
+        "31": {
+          "hits": 0
+        },
+        "32": {
+          "hits": 0
+        },
+        "33": {
+          "hits": 0
+        },
+        "34": {
+          "hits": 0
+        },
+        "35": {
+          "hits": 0
+        },
+        "36": {
+          "hits": 0
+        },
+        "37": {
+          "hits": 0
+        },
+        "38": {
+          "hits": 0
+        },
+        "39": {
+          "hits": 0
+        },
+        "40": {
+          "hits": 0
+        },
+        "41": {
+          "hits": 0
+        },
+        "43": {
+          "hits": 0
+        },
+        "44": {
+          "hits": 0
+        },
+        "45": {
+          "hits": 0
+        },
+        "46": {
+          "hits": 0
+        },
+        "47": {
+          "hits": 0
+        },
+        "48": {
+          "hits": 0
+        },
+        "49": {
+          "hits": 0
+        },
+        "51": {
+          "hits": 0
+        },
+        "52": {
+          "hits": 0
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "(empty-report)",
+          "line": 1,
+          "hits": 0
+        }
+      ],
+      "sourceCode": "import { ZipcodeEngine } from './engine.ts';\n\nexport interface LoadBrowserEngineOptions {\n  basePath?: string;\n  signal?: AbortSignal;\n  fetch?: typeof globalThis.fetch;\n}\n\nlet cachedPromise: Promise<ZipcodeEngine> | null = null;\n\nexport function loadBrowserEngine(options: LoadBrowserEngineOptions = {}): Promise<ZipcodeEngine> {\n  if (!options.basePath && !options.signal && !options.fetch && cachedPromise) {\n    return cachedPromise;\n  }\n\n  const base = (options.basePath ?? './data').replace(/\\/+$/, '');\n  const fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);\n\n  const loadText = async (file: string): Promise<string> => {\n    const res = await fetchFn(`${base}/${file}`, { signal: options.signal });\n    if (!res.ok) {\n      throw new Error(`Failed to load ${file} (${res.status})`);\n    }\n    return res.text();\n  };\n\n  const promise = Promise.all([\n    loadText('gradual.tsv'),\n    loadText('precise.tsv'),\n    loadText('mailbox.tsv'),\n    loadText('road_en.tsv'),\n    loadText('district_en.tsv'),\n  ]).then(([gradualTsv, preciseTsv, mailboxTsv, roadTsv, districtTsv]) => {\n    return new ZipcodeEngine({\n      gradualTsv,\n      preciseTsv,\n      mailboxTsv,\n      roadTsv,\n      districtTsv,\n    });\n  });\n\n  if (!options.basePath && !options.signal && !options.fetch) {\n    cachedPromise = promise.catch((err) => {\n      cachedPromise = null;\n      throw err;\n    });\n    return cachedPromise;\n  }\n\n  return promise;\n}\n"
+    },
+    "src/core/engine.ts": {
+      "path": "src/core/engine.ts",
+      "lines": {
+        "total": 260,
+        "covered": 235,
+        "skipped": 25,
+        "pct": 90.38
+      },
+      "functions": {
+        "total": 7,
+        "covered": 7,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 84,
+        "covered": 56,
+        "skipped": 28,
+        "pct": 66.67
+      },
+      "lineDetails": {
+        "1": {
+          "hits": 1
+        },
+        "2": {
+          "hits": 1
+        },
+        "3": {
+          "hits": 1
+        },
+        "4": {
+          "hits": 1
+        },
+        "15": {
+          "hits": 1
+        },
+        "16": {
+          "hits": 1
+        },
+        "17": {
+          "hits": 1
+        },
+        "18": {
+          "hits": 1
+        },
+        "20": {
+          "hits": 1
+        },
+        "21": {
+          "hits": 1
+        },
+        "23": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "24": {
+          "hits": 17
+        },
+        "25": {
+          "hits": 17,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "26": {
+          "hits": 17,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "27": {
+          "hits": 5,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "28": {
+          "hits": 0
+        },
+        "29": {
+          "hits": 0
+        },
+        "31": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "32": {
+          "hits": 1
+        },
+        "33": {
+          "hits": 1
+        },
+        "34": {
+          "hits": 1
+        },
+        "35": {
+          "hits": 1
+        },
+        "36": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "37": {
+          "hits": 393
+        },
+        "38": {
+          "hits": 393,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "39": {
+          "hits": 370
+        },
+        "40": {
+          "hits": 370
+        },
+        "41": {
+          "hits": 393,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "42": {
+          "hits": 355
+        },
+        "43": {
+          "hits": 355,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "44": {
+          "hits": 353,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "45": {
+          "hits": 353
+        },
+        "46": {
+          "hits": 353
+        },
+        "47": {
+          "hits": 353
+        },
+        "48": {
+          "hits": 353,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "49": {
+          "hits": 353
+        },
+        "50": {
+          "hits": 353
+        },
+        "51": {
+          "hits": 353
+        },
+        "52": {
+          "hits": 355
+        },
+        "53": {
+          "hits": 393
+        },
+        "54": {
+          "hits": 1
+        },
+        "55": {
+          "hits": 1
+        },
+        "57": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "58": {
+          "hits": 7
+        },
+        "59": {
+          "hits": 7
+        },
+        "60": {
+          "hits": 7
+        },
+        "61": {
+          "hits": 7
+        },
+        "62": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "63": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "64": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "66": {
+          "hits": 7
+        },
+        "67": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "68": {
+          "hits": 0
+        },
+        "69": {
+          "hits": 0
+        },
+        "70": {
+          "hits": 0
+        },
+        "72": {
+          "hits": 7
+        },
+        "73": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "74": {
+          "hits": 1
+        },
+        "75": {
+          "hits": 1
+        },
+        "76": {
+          "hits": 1
+        },
+        "78": {
+          "hits": 7
+        },
+        "79": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "80": {
+          "hits": 4
+        },
+        "81": {
+          "hits": 4
+        },
+        "82": {
+          "hits": 4
+        },
+        "84": {
+          "hits": 7
+        },
+        "85": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "86": {
+          "hits": 0
+        },
+        "87": {
+          "hits": 0
+        },
+        "88": {
+          "hits": 0
+        },
+        "90": {
+          "hits": 7
+        },
+        "91": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "92": {
+          "hits": 0
+        },
+        "93": {
+          "hits": 0
+        },
+        "94": {
+          "hits": 0
+        },
+        "96": {
+          "hits": 7
+        },
+        "97": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "98": {
+          "hits": 0
+        },
+        "99": {
+          "hits": 0
+        },
+        "100": {
+          "hits": 0
+        },
+        "102": {
+          "hits": 7
+        },
+        "103": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "104": {
+          "hits": 1
+        },
+        "105": {
+          "hits": 1
+        },
+        "106": {
+          "hits": 1
+        },
+        "108": {
+          "hits": 7,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "109": {
+          "hits": 5
+        },
+        "110": {
+          "hits": 5
+        },
+        "111": {
+          "hits": 7
+        },
+        "112": {
+          "hits": 7
+        },
+        "113": {
+          "hits": 7
+        },
+        "115": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "116": {
+          "hits": 1
+        },
+        "117": {
+          "hits": 1
+        },
+        "118": {
+          "hits": 1
+        },
+        "119": {
+          "hits": 1
+        },
+        "121": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "122": {
+          "hits": 1
+        },
+        "123": {
+          "hits": 1
+        },
+        "124": {
+          "hits": 1
+        },
+        "125": {
+          "hits": 1
+        },
+        "126": {
+          "hits": 1
+        },
+        "127": {
+          "hits": 1
+        },
+        "128": {
+          "hits": 1
+        },
+        "129": {
+          "hits": 1
+        },
+        "130": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "131": {
+          "hits": 1
+        },
+        "132": {
+          "hits": 1
+        },
+        "133": {
+          "hits": 1
+        },
+        "134": {
+          "hits": 1
+        },
+        "135": {
+          "hits": 1
+        },
+        "137": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "138": {
+          "hits": 14
+        },
+        "139": {
+          "hits": 14,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "141": {
+          "hits": 14,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "142": {
+          "hits": 1
+        },
+        "143": {
+          "hits": 1
+        },
+        "144": {
+          "hits": 1
+        },
+        "145": {
+          "hits": 1
+        },
+        "146": {
+          "hits": 1
+        },
+        "147": {
+          "hits": 1
+        },
+        "148": {
+          "hits": 1
+        },
+        "149": {
+          "hits": 1
+        },
+        "150": {
+          "hits": 1
+        },
+        "151": {
+          "hits": 1
+        },
+        "152": {
+          "hits": 1
+        },
+        "153": {
+          "hits": 1
+        },
+        "154": {
+          "hits": 1
+        },
+        "155": {
+          "hits": 1
+        },
+        "156": {
+          "hits": 1
+        },
+        "157": {
+          "hits": 1
+        },
+        "158": {
+          "hits": 1
+        },
+        "159": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "161": {
+          "hits": 13
+        },
+        "164": {
+          "hits": 14,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "165": {
+          "hits": 2
+        },
+        "166": {
+          "hits": 2
+        },
+        "167": {
+          "hits": 2
+        },
+        "168": {
+          "hits": 2
+        },
+        "169": {
+          "hits": 2
+        },
+        "170": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "171": {
+          "hits": 2
+        },
+        "172": {
+          "hits": 2
+        },
+        "173": {
+          "hits": 2
+        },
+        "174": {
+          "hits": 2
+        },
+        "175": {
+          "hits": 2
+        },
+        "176": {
+          "hits": 2,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "177": {
+          "hits": 2,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "178": {
+          "hits": 2
+        },
+        "179": {
+          "hits": 2
+        },
+        "180": {
+          "hits": 2
+        },
+        "181": {
+          "hits": 2
+        },
+        "182": {
+          "hits": 2
+        },
+        "183": {
+          "hits": 2
+        },
+        "184": {
+          "hits": 2
+        },
+        "185": {
+          "hits": 2
+        },
+        "186": {
+          "hits": 2
+        },
+        "187": {
+          "hits": 2
+        },
+        "188": {
+          "hits": 2
+        },
+        "189": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "192": {
+          "hits": 14,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "193": {
+          "hits": 4
+        },
+        "194": {
+          "hits": 4
+        },
+        "195": {
+          "hits": 4
+        },
+        "196": {
+          "hits": 4
+        },
+        "197": {
+          "hits": 4
+        },
+        "198": {
+          "hits": 4
+        },
+        "199": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "200": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "201": {
+          "hits": 4
+        },
+        "202": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "203": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "204": {
+          "hits": 0
+        },
+        "205": {
+          "hits": 4,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "206": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "207": {
+          "hits": 0
+        },
+        "208": {
+          "hits": 0
+        },
+        "209": {
+          "hits": 0
+        },
+        "210": {
+          "hits": 0
+        },
+        "211": {
+          "hits": 0
+        },
+        "212": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "214": {
+          "hits": 4
+        },
+        "215": {
+          "hits": 4,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "216": {
+          "hits": 0
+        },
+        "217": {
+          "hits": 4
+        },
+        "218": {
+          "hits": 4,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "219": {
+          "hits": 0
+        },
+        "221": {
+          "hits": 4
+        },
+        "222": {
+          "hits": 4
+        },
+        "223": {
+          "hits": 4
+        },
+        "224": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "225": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "226": {
+          "hits": 4,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "227": {
+          "hits": 4
+        },
+        "228": {
+          "hits": 4
+        },
+        "229": {
+          "hits": 4
+        },
+        "230": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "231": {
+          "hits": 4
+        },
+        "232": {
+          "hits": 4
+        },
+        "233": {
+          "hits": 4
+        },
+        "234": {
+          "hits": 4
+        },
+        "235": {
+          "hits": 4
+        },
+        "236": {
+          "hits": 4
+        },
+        "237": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "238": {
+          "hits": 4
+        },
+        "239": {
+          "hits": 4
+        },
+        "240": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "243": {
+          "hits": 7
+        },
+        "244": {
+          "hits": 7
+        },
+        "245": {
+          "hits": 14
+        },
+        "246": {
+          "hits": 14
+        },
+        "248": {
+          "hits": 14,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "249": {
+          "hits": 14,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "250": {
+          "hits": 14,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "252": {
+          "hits": 14,
+          "branches": {
+            "total": 3,
+            "taken": 3
+          }
+        },
+        "253": {
+          "hits": 14,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "254": {
+          "hits": 14,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "257": {
+          "hits": 14
+        },
+        "258": {
+          "hits": 14
+        },
+        "259": {
+          "hits": 14,
+          "branches": {
+            "total": 3,
+            "taken": 3
+          }
+        },
+        "260": {
+          "hits": 2
+        },
+        "261": {
+          "hits": 2
+        },
+        "262": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "263": {
+          "hits": 1
+        },
+        "264": {
+          "hits": 1
+        },
+        "265": {
+          "hits": 1
+        },
+        "266": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "267": {
+          "hits": 0
+        },
+        "268": {
+          "hits": 0
+        },
+        "269": {
+          "hits": 0
+        },
+        "270": {
+          "hits": 2
+        },
+        "271": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "273": {
+          "hits": 7
+        },
+        "274": {
+          "hits": 14,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "275": {
+          "hits": 14
+        },
+        "276": {
+          "hits": 14
+        },
+        "277": {
+          "hits": 14
+        },
+        "278": {
+          "hits": 14,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "279": {
+          "hits": 14
+        },
+        "280": {
+          "hits": 14
+        },
+        "282": {
+          "hits": 14
+        },
+        "283": {
+          "hits": 14
+        },
+        "284": {
+          "hits": 14
+        },
+        "285": {
+          "hits": 14
+        },
+        "286": {
+          "hits": 14
+        },
+        "287": {
+          "hits": 14
+        },
+        "288": {
+          "hits": 14
+        },
+        "289": {
+          "hits": 14
+        },
+        "290": {
+          "hits": 14
+        },
+        "291": {
+          "hits": 14,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "292": {
+          "hits": 14
+        },
+        "293": {
+          "hits": 14
+        },
+        "294": {
+          "hits": 14
+        },
+        "295": {
+          "hits": 14
+        },
+        "296": {
+          "hits": 14
+        },
+        "297": {
+          "hits": 14
+        },
+        "298": {
+          "hits": 14
+        },
+        "299": {
+          "hits": 14
+        },
+        "300": {
+          "hits": 14
+        },
+        "301": {
+          "hits": 1
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "detectInputLanguage",
+          "line": 23,
+          "hits": 17
+        },
+        {
+          "name": "buildZip3Map",
+          "line": 31,
+          "hits": 1
+        },
+        {
+          "name": "extractChineseParts",
+          "line": 57,
+          "hits": 7
+        },
+        {
+          "name": "<instance_members_initializer>",
+          "line": 115,
+          "hits": 1
+        },
+        {
+          "name": "ZipcodeEngine",
+          "line": 121,
+          "hits": 1
+        },
+        {
+          "name": "verify",
+          "line": 130,
+          "hits": 18
+        },
+        {
+          "name": "resolve",
+          "line": 137,
+          "hits": 14
+        }
+      ],
+      "sourceCode": "import { Zipcode, normalize } from 'tw-address-tools/browser';\nimport { Translator } from 'tw-address-tools/translate';\nimport { buildReverseIndex, parseAndReverseEnglishAddress, type ReverseIndex } from './reverseIndex.ts';\nimport { decodePackedTsv } from './tsv.ts';\nimport type {\n  AddressLookupOutput,\n  ChineseAddressParts,\n  EngineData,\n  InputLanguage,\n  LookupResolution,\n  LookupSource,\n  ResolveOptions,\n} from './types.ts';\n\nconst CJK_RE = /[\\u4e00-\\u9fff]/u;\nconst LATIN_RE = /[A-Za-z]/;\nconst PURE_ZIP_RE = /^\\s*(\\d{3}(?:\\d{2,3})?)\\s*$/;\nconst LEADING_PREFIX_RE = /^\\s*(?:(\\d{3}(?:\\d{2,3})?)\\s*)?(?:臺灣|台灣|中華民國|Taiwan)?\\s*/u;\n\nconst CHINESE_ADDR_PARSE_RE =\n  /^(?<city>.+?[縣市])?(?<district>[^路街段巷弄號樓室]+?[區鄉鎮市])?(?<rest>.*)$/u;\n\nexport function detectInputLanguage(raw: string): InputLanguage {\n  const trimmed = raw.trim();\n  if (PURE_ZIP_RE.test(trimmed)) return 'zip';\n  if (CJK_RE.test(trimmed)) return 'zh';\n  if (LATIN_RE.test(trimmed)) return 'en';\n  return 'zh';\n}\n\nfunction buildZip3Map(\n  districtTsv: string,\n  zipcode: Zipcode,\n): Map<string, { zhCity: string; zhDistrict: string; enDistrict: string; enCity: string }> {\n  const map = new Map<string, { zhCity: string; zhDistrict: string; enDistrict: string; enCity: string }>();\n  for (const [zhKey, enVal] of decodePackedTsv(districtTsv)) {\n    const m = /^(.+?[縣市])(.+)$/u.exec(zhKey);\n    if (!m) continue;\n    const [, zhCity, zhDistrict] = m;\n    const found = zipcode.find(zhKey);\n    if (found && found.length >= 3) {\n      const zip3 = found.slice(0, 3);\n      if (!map.has(zip3)) {\n        const parts = enVal.split(',').map((s) => s.trim());\n        map.set(zip3, {\n          zhCity,\n          zhDistrict,\n          enDistrict: parts[0] ?? '',\n          enCity: parts.slice(1).join(', '),\n        });\n      }\n    }\n  }\n  return map;\n}\n\nfunction extractChineseParts(addr: string): ChineseAddressParts {\n  const parts: ChineseAddressParts = {};\n  const normalized = normalize(addr);\n  const m = CHINESE_ADDR_PARSE_RE.exec(normalized);\n  if (m?.groups) {\n    if (m.groups.city) parts.city = m.groups.city;\n    if (m.groups.district) parts.district = m.groups.district;\n    let rest = m.groups.rest ?? '';\n\n    const roomM = rest.match(/(\\d+[室房])$/u);\n    if (roomM) {\n      parts.room = roomM[1];\n      rest = rest.slice(0, -roomM[0].length);\n    }\n\n    const floorM = rest.match(/((?:地下)?\\d+樓(?:之\\d+)?)$/u);\n    if (floorM) {\n      parts.floor = floorM[1];\n      rest = rest.slice(0, -floorM[0].length);\n    }\n\n    const numM = rest.match(/(\\d+(?:之\\d+)?號)$/u);\n    if (numM) {\n      parts.number = numM[1];\n      rest = rest.slice(0, -numM[0].length);\n    }\n\n    const subAlleyM = rest.match(/(\\d+衖)$/u);\n    if (subAlleyM) {\n      parts.subAlley = subAlleyM[1];\n      rest = rest.slice(0, -subAlleyM[0].length);\n    }\n\n    const alleyM = rest.match(/(\\d+弄)$/u);\n    if (alleyM) {\n      parts.alley = alleyM[1];\n      rest = rest.slice(0, -alleyM[0].length);\n    }\n\n    const laneM = rest.match(/(\\d+巷)$/u);\n    if (laneM) {\n      parts.lane = laneM[1];\n      rest = rest.slice(0, -laneM[0].length);\n    }\n\n    const secM = rest.match(/(\\d+段)$/u);\n    if (secM) {\n      parts.section = secM[1];\n      rest = rest.slice(0, -secM[0].length);\n    }\n\n    if (rest) {\n      parts.road = rest;\n    }\n  }\n  return parts;\n}\n\nexport class ZipcodeEngine {\n  readonly zipcode: Zipcode;\n  readonly translator: Translator;\n  readonly reverseIndex: ReverseIndex;\n  readonly zip3Map: Map<string, { zhCity: string; zhDistrict: string; enDistrict: string; enCity: string }>;\n\n  constructor(data: EngineData) {\n    this.zipcode = new Zipcode({\n      gradualTsv: data.gradualTsv,\n      preciseTsv: data.preciseTsv,\n      mailboxTsv: data.mailboxTsv,\n    });\n    this.translator = new Translator({\n      roadTsv: data.roadTsv,\n      districtTsv: data.districtTsv,\n      verify: (addr: string) => this.zipcode.directory.knowsRoad(addr),\n      mailbox: this.zipcode.mailbox,\n    });\n    this.reverseIndex = buildReverseIndex(data.districtTsv, data.roadTsv, data.mailboxTsv);\n    this.zip3Map = buildZip3Map(data.districtTsv, this.zipcode);\n  }\n\n  resolve(rawInput: string, options: ResolveOptions = {}): AddressLookupOutput {\n    const input = rawInput.trim();\n    const country = options.country === undefined ? 'Taiwan (R.O.C.)' : options.country;\n\n    if (!input) {\n      return {\n        input: '',\n        detectedInputLang: 'zh',\n        zipcode: '',\n        zipcode3: '',\n        zipcode6: '',\n        resolution: 'none',\n        source: 'none',\n        chineseAddress: '',\n        chineseAddressWithZip: '',\n        englishAddress: '',\n        englishAddressNoCountry: '',\n        englishComplete: false,\n        untranslated: [],\n        zhParts: {},\n        enParts: {},\n      };\n    }\n\n    const detectedInputLang = detectInputLanguage(input);\n\n    // 1. Pure 3-digit or 6-digit ZIP code lookup\n    if (detectedInputLang === 'zip') {\n      const zip3 = input.slice(0, 3);\n      const hit = this.zip3Map.get(zip3);\n      if (hit) {\n        const zhAddr = `${hit.zhCity}${hit.zhDistrict}`;\n        const enNoCountry = `${hit.enDistrict}, ${hit.enCity} ${input}`;\n        const enFull = country ? `${enNoCountry}, ${country}` : enNoCountry;\n        return {\n          input,\n          detectedInputLang: 'zip',\n          zipcode: input,\n          zipcode3: zip3,\n          zipcode6: input.length === 6 ? input : '',\n          resolution: input.length === 6 ? 'six-digit' : 'three-digit',\n          source: 'zip-table',\n          chineseAddress: zhAddr,\n          chineseAddressWithZip: `${input} ${zhAddr}`,\n          englishAddress: enFull,\n          englishAddressNoCountry: enNoCountry,\n          englishComplete: true,\n          untranslated: [],\n          zhParts: { city: hit.zhCity, district: hit.zhDistrict },\n          enParts: { city: hit.enCity, district: hit.enDistrict, zipcode: input },\n        };\n      }\n    }\n\n    // 2. English Taiwan address -> Reverse lookup to Chinese + Zipcode\n    if (detectedInputLang === 'en') {\n      const reversed = parseAndReverseEnglishAddress(\n        input,\n        this.reverseIndex,\n        (addr) => this.zipcode.directory.knowsRoad(addr),\n      );\n      const zhCandidate = reversed.chineseAddress;\n      const lookupRes = zhCandidate ? this.zipcode.lookup(zhCandidate) : null;\n      const resolvedZip = lookupRes?.zipcode ?? '';\n      const validZip =\n        lookupRes && (lookupRes.resolution === 'six-digit' || lookupRes.resolution === 'three-digit')\n          ? resolvedZip\n          : '';\n      const effectiveZip = validZip || reversed.inputZipcodeHint || '';\n      const effectiveResolution: LookupResolution = lookupRes?.resolution\n        ?? (reversed.inputZipcodeHint?.length === 6\n          ? 'six-digit'\n          : reversed.inputZipcodeHint?.length === 3\n            ? 'three-digit'\n            : 'none');\n      const effectiveSource: LookupSource = lookupRes?.source ?? (reversed.inputZipcodeHint ? 'zip-table' : 'none');\n\n      const translated = zhCandidate\n        ? this.translator.translate(zhCandidate, { zipcode: effectiveZip || undefined, country })\n        : { english: '', parts: {}, untranslated: [], complete: false };\n      const translatedNoCountry = zhCandidate\n        ? this.translator.translate(zhCandidate, { zipcode: effectiveZip || undefined, country: null })\n        : { english: '', parts: {}, untranslated: [], complete: false };\n\n      return {\n        input,\n        detectedInputLang: 'en',\n        zipcode: resolvedZip || effectiveZip,\n        zipcode3: effectiveZip.length >= 3 ? effectiveZip.slice(0, 3) : '',\n        zipcode6: effectiveZip.length === 6 ? effectiveZip : '',\n        resolution: effectiveResolution,\n        source: effectiveSource,\n        chineseAddress: zhCandidate,\n        chineseAddressWithZip: effectiveZip && zhCandidate ? `${effectiveZip} ${zhCandidate}` : zhCandidate,\n        englishAddress: translated.english,\n        englishAddressNoCountry: translatedNoCountry.english,\n        englishComplete: translated.complete,\n        untranslated: translated.untranslated,\n        zhParts: reversed.zhParts,\n        enParts: translated.parts,\n        reverseCandidates: reversed.candidates.length > 0 ? reversed.candidates : undefined,\n        inputZipcodeHint: reversed.inputZipcodeHint,\n      };\n    }\n\n    // 3. Chinese Taiwan address (full, partial, fuzzy, or P.O. box)\n    const prefixMatch = LEADING_PREFIX_RE.exec(input);\n    const inputZipcodeHint = prefixMatch?.[1];\n    const stripped = input.replace(LEADING_PREFIX_RE, '').trim();\n    const lookupRes = this.zipcode.lookup(stripped);\n\n    const rawZip = lookupRes?.zipcode ?? '';\n    const resolution: LookupResolution = lookupRes?.resolution ?? 'none';\n    const source: LookupSource = lookupRes?.source ?? 'none';\n\n    const usableZip = resolution === 'six-digit' || resolution === 'three-digit' ? rawZip : '';\n    const zipcode3 = usableZip.length >= 3 ? usableZip.slice(0, 3) : '';\n    const zipcode6 = resolution === 'six-digit' ? usableZip : '';\n\n    // Normalize Chinese address and enrich missing city/district from zip3Map when available\n    let normalizedZh = normalize(stripped);\n    const parsedZhParts = extractChineseParts(normalizedZh);\n    if (zipcode3 && (!parsedZhParts.city || !parsedZhParts.district)) {\n      const area = this.zip3Map.get(zipcode3);\n      if (area) {\n        if (!parsedZhParts.city && !parsedZhParts.district && source !== 'mailbox') {\n          normalizedZh = `${area.zhCity}${area.zhDistrict}${normalizedZh}`;\n          parsedZhParts.city = area.zhCity;\n          parsedZhParts.district = area.zhDistrict;\n        } else if (!parsedZhParts.city && parsedZhParts.district === area.zhDistrict) {\n          normalizedZh = `${area.zhCity}${normalizedZh}`;\n          parsedZhParts.city = area.zhCity;\n        }\n      }\n    }\n\n    const translated = this.translator.translate(normalizedZh, {\n      zipcode: usableZip || undefined,\n      country,\n    });\n    const translatedNoCountry = this.translator.translate(normalizedZh, {\n      zipcode: usableZip || undefined,\n      country: null,\n    });\n\n    return {\n      input,\n      detectedInputLang: 'zh',\n      zipcode: rawZip,\n      zipcode3,\n      zipcode6,\n      resolution,\n      source,\n      chineseAddress: normalizedZh,\n      chineseAddressWithZip: usableZip ? `${usableZip} ${normalizedZh}` : normalizedZh,\n      englishAddress: translated.english,\n      englishAddressNoCountry: translatedNoCountry.english,\n      englishComplete: translated.complete,\n      untranslated: translated.untranslated,\n      zhParts: parsedZhParts,\n      enParts: translated.parts,\n      inputZipcodeHint,\n    };\n  }\n}\n"
+    },
+    "src/core/index.ts": {
+      "path": "src/core/index.ts",
+      "lines": {
+        "total": 4,
+        "covered": 0,
+        "skipped": 4,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "skipped": 1,
+        "pct": 0
+      },
+      "lineDetails": {
+        "1": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "2": {
+          "hits": 0
+        },
+        "3": {
+          "hits": 0
+        },
+        "4": {
+          "hits": 0
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "(empty-report)",
+          "line": 1,
+          "hits": 0
+        }
+      ],
+      "sourceCode": "export { ZipcodeEngine, detectInputLanguage } from './engine.ts';\nexport { loadBrowserEngine } from './browser.ts';\nexport { decodePackedTsv } from './tsv.ts';\nexport { buildReverseIndex, parseAndReverseEnglishAddress, normalizeEnKey } from './reverseIndex.ts';\nexport type {\n  AddressLookupOutput,\n  ChineseAddressParts,\n  EngineData,\n  InputLanguage,\n  LookupResolution,\n  LookupSource,\n  ResolveOptions,\n} from './types.ts';\n"
+    },
+    "src/core/node.ts": {
+      "path": "src/core/node.ts",
+      "lines": {
+        "total": 37,
+        "covered": 33,
+        "skipped": 4,
+        "pct": 89.19
+      },
+      "functions": {
+        "total": 2,
+        "covered": 2,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 6,
+        "covered": 4,
+        "skipped": 2,
+        "pct": 66.67
+      },
+      "lineDetails": {
+        "1": {
+          "hits": 1
+        },
+        "2": {
+          "hits": 1
+        },
+        "3": {
+          "hits": 1
+        },
+        "4": {
+          "hits": 1
+        },
+        "6": {
+          "hits": 1
+        },
+        "8": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "9": {
+          "hits": 1
+        },
+        "10": {
+          "hits": 1
+        },
+        "11": {
+          "hits": 1
+        },
+        "12": {
+          "hits": 1
+        },
+        "13": {
+          "hits": 1
+        },
+        "14": {
+          "hits": 1
+        },
+        "15": {
+          "hits": 1
+        },
+        "16": {
+          "hits": 1
+        },
+        "17": {
+          "hits": 1
+        },
+        "18": {
+          "hits": 1
+        },
+        "19": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "20": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "21": {
+          "hits": 1
+        },
+        "22": {
+          "hits": 1
+        },
+        "23": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "24": {
+          "hits": 0
+        },
+        "25": {
+          "hits": 0
+        },
+        "26": {
+          "hits": 0
+        },
+        "27": {
+          "hits": 0
+        },
+        "29": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "30": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "31": {
+          "hits": 1
+        },
+        "32": {
+          "hits": 1
+        },
+        "33": {
+          "hits": 1
+        },
+        "34": {
+          "hits": 1
+        },
+        "35": {
+          "hits": 1
+        },
+        "36": {
+          "hits": 1
+        },
+        "37": {
+          "hits": 1
+        },
+        "38": {
+          "hits": 1
+        },
+        "39": {
+          "hits": 1
+        },
+        "40": {
+          "hits": 1
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "resolveDataDir",
+          "line": 8,
+          "hits": 1
+        },
+        {
+          "name": "getNodeEngine",
+          "line": 29,
+          "hits": 1
+        }
+      ],
+      "sourceCode": "import fs from 'node:fs';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\nimport { ZipcodeEngine } from './engine.ts';\n\nlet cachedEngine: ZipcodeEngine | null = null;\n\nfunction resolveDataDir(): string {\n  const __dirname = path.dirname(fileURLToPath(import.meta.url));\n  const candidates = [\n    path.resolve(__dirname, 'data'),\n    path.resolve(__dirname, '../data'),\n    path.resolve(__dirname, '../../public/data'),\n    path.resolve(__dirname, '../../node_modules/tw-address-tools/data'),\n    path.resolve(process.cwd(), 'node_modules/tw-address-tools/data'),\n    path.resolve(process.cwd(), 'dist/data'),\n    path.resolve(process.cwd(), 'public/data'),\n  ];\n  for (const dir of candidates) {\n    if (fs.existsSync(path.join(dir, 'gradual.tsv'))) {\n      return dir;\n    }\n  }\n  throw new Error(\n    `Could not locate tw-address-tools TSV data files. Searched:\\n${candidates.join('\\n')}`,\n  );\n}\n\nexport function getNodeEngine(): ZipcodeEngine {\n  if (cachedEngine) return cachedEngine;\n  const dir = resolveDataDir();\n  cachedEngine = new ZipcodeEngine({\n    gradualTsv: fs.readFileSync(path.join(dir, 'gradual.tsv'), 'utf8'),\n    preciseTsv: fs.readFileSync(path.join(dir, 'precise.tsv'), 'utf8'),\n    mailboxTsv: fs.readFileSync(path.join(dir, 'mailbox.tsv'), 'utf8'),\n    roadTsv: fs.readFileSync(path.join(dir, 'road_en.tsv'), 'utf8'),\n    districtTsv: fs.readFileSync(path.join(dir, 'district_en.tsv'), 'utf8'),\n  });\n  return cachedEngine;\n}\n"
+    },
+    "src/core/reverseIndex.ts": {
+      "path": "src/core/reverseIndex.ts",
+      "lines": {
+        "total": 302,
+        "covered": 245,
+        "skipped": 57,
+        "pct": 81.13
+      },
+      "functions": {
+        "total": 5,
+        "covered": 5,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 84,
+        "covered": 51,
+        "skipped": 33,
+        "pct": 60.71
+      },
+      "lineDetails": {
+        "1": {
+          "hits": 1
+        },
+        "32": {
+          "hits": 1
+        },
+        "41": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "42": {
+          "hits": 39024
+        },
+        "43": {
+          "hits": 39024
+        },
+        "44": {
+          "hits": 39024
+        },
+        "45": {
+          "hits": 39024
+        },
+        "46": {
+          "hits": 39024
+        },
+        "47": {
+          "hits": 39024
+        },
+        "48": {
+          "hits": 39024
+        },
+        "49": {
+          "hits": 39024
+        },
+        "50": {
+          "hits": 39024
+        },
+        "51": {
+          "hits": 39024
+        },
+        "52": {
+          "hits": 39024
+        },
+        "53": {
+          "hits": 39024
+        },
+        "54": {
+          "hits": 39024
+        },
+        "55": {
+          "hits": 39024
+        },
+        "56": {
+          "hits": 39024
+        },
+        "57": {
+          "hits": 39024
+        },
+        "58": {
+          "hits": 39024
+        },
+        "59": {
+          "hits": 39024
+        },
+        "60": {
+          "hits": 39024
+        },
+        "61": {
+          "hits": 39024
+        },
+        "62": {
+          "hits": 39024
+        },
+        "63": {
+          "hits": 39024
+        },
+        "64": {
+          "hits": 39024
+        },
+        "65": {
+          "hits": 39024
+        },
+        "66": {
+          "hits": 39024
+        },
+        "67": {
+          "hits": 39024
+        },
+        "68": {
+          "hits": 39024
+        },
+        "69": {
+          "hits": 39024
+        },
+        "70": {
+          "hits": 39024
+        },
+        "71": {
+          "hits": 39024
+        },
+        "72": {
+          "hits": 39024
+        },
+        "74": {
+          "hits": 71691,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "75": {
+          "hits": 71691,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "76": {
+          "hits": 71691
+        },
+        "77": {
+          "hits": 71691,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "78": {
+          "hits": 7150,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "79": {
+          "hits": 71691,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "80": {
+          "hits": 64541
+        },
+        "81": {
+          "hits": 64541
+        },
+        "82": {
+          "hits": 71691
+        },
+        "84": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "85": {
+          "hits": 1
+        },
+        "86": {
+          "hits": 1
+        },
+        "87": {
+          "hits": 1
+        },
+        "88": {
+          "hits": 1
+        },
+        "89": {
+          "hits": 1
+        },
+        "90": {
+          "hits": 1
+        },
+        "91": {
+          "hits": 1
+        },
+        "92": {
+          "hits": 1
+        },
+        "93": {
+          "hits": 1
+        },
+        "95": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "96": {
+          "hits": 393
+        },
+        "97": {
+          "hits": 393,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "98": {
+          "hits": 392
+        },
+        "99": {
+          "hits": 393,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "100": {
+          "hits": 22
+        },
+        "101": {
+          "hits": 22
+        },
+        "102": {
+          "hits": 22
+        },
+        "103": {
+          "hits": 22,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "104": {
+          "hits": 20
+        },
+        "105": {
+          "hits": 20
+        },
+        "106": {
+          "hits": 22
+        },
+        "107": {
+          "hits": 22,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "109": {
+          "hits": 370,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "110": {
+          "hits": 370,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "111": {
+          "hits": 370
+        },
+        "112": {
+          "hits": 370
+        },
+        "113": {
+          "hits": 370
+        },
+        "114": {
+          "hits": 370
+        },
+        "116": {
+          "hits": 370
+        },
+        "117": {
+          "hits": 370
+        },
+        "118": {
+          "hits": 370
+        },
+        "119": {
+          "hits": 370
+        },
+        "120": {
+          "hits": 370
+        },
+        "121": {
+          "hits": 370
+        },
+        "123": {
+          "hits": 370
+        },
+        "124": {
+          "hits": 393,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "125": {
+          "hits": 1
+        },
+        "126": {
+          "hits": 1
+        },
+        "127": {
+          "hits": 393
+        },
+        "129": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "130": {
+          "hits": 37341
+        },
+        "131": {
+          "hits": 37341
+        },
+        "132": {
+          "hits": 37341
+        },
+        "133": {
+          "hits": 37341,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "134": {
+          "hits": 33610
+        },
+        "135": {
+          "hits": 33610
+        },
+        "136": {
+          "hits": 37341
+        },
+        "138": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "139": {
+          "hits": 899
+        },
+        "140": {
+          "hits": 899,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "141": {
+          "hits": 899
+        },
+        "142": {
+          "hits": 899
+        },
+        "143": {
+          "hits": 899
+        },
+        "144": {
+          "hits": 899
+        },
+        "145": {
+          "hits": 899
+        },
+        "146": {
+          "hits": 899
+        },
+        "147": {
+          "hits": 899
+        },
+        "149": {
+          "hits": 1
+        },
+        "150": {
+          "hits": 1
+        },
+        "151": {
+          "hits": 1
+        },
+        "152": {
+          "hits": 1
+        },
+        "153": {
+          "hits": 1
+        },
+        "154": {
+          "hits": 1
+        },
+        "155": {
+          "hits": 1
+        },
+        "156": {
+          "hits": 1
+        },
+        "158": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "159": {
+          "hits": 2
+        },
+        "160": {
+          "hits": 2
+        },
+        "161": {
+          "hits": 2,
+          "branches": {
+            "total": 3,
+            "taken": 0
+          }
+        },
+        "162": {
+          "hits": 0
+        },
+        "163": {
+          "hits": 0
+        },
+        "164": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "165": {
+          "hits": 2
+        },
+        "167": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "168": {
+          "hits": 4
+        },
+        "169": {
+          "hits": 4
+        },
+        "170": {
+          "hits": 4
+        },
+        "171": {
+          "hits": 4
+        },
+        "172": {
+          "hits": 4
+        },
+        "173": {
+          "hits": 4
+        },
+        "174": {
+          "hits": 4
+        },
+        "177": {
+          "hits": 4
+        },
+        "178": {
+          "hits": 4
+        },
+        "181": {
+          "hits": 4
+        },
+        "182": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "183": {
+          "hits": 0
+        },
+        "184": {
+          "hits": 0
+        },
+        "185": {
+          "hits": 0
+        },
+        "188": {
+          "hits": 4
+        },
+        "189": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "190": {
+          "hits": 1
+        },
+        "191": {
+          "hits": 1
+        },
+        "192": {
+          "hits": 1
+        },
+        "193": {
+          "hits": 1
+        },
+        "194": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "195": {
+          "hits": 1
+        },
+        "196": {
+          "hits": 1
+        },
+        "197": {
+          "hits": 1
+        },
+        "198": {
+          "hits": 1
+        },
+        "199": {
+          "hits": 1
+        },
+        "200": {
+          "hits": 1
+        },
+        "201": {
+          "hits": 1
+        },
+        "202": {
+          "hits": 1
+        },
+        "203": {
+          "hits": 1
+        },
+        "204": {
+          "hits": 1
+        },
+        "205": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "207": {
+          "hits": 0
+        },
+        "208": {
+          "hits": 0
+        },
+        "209": {
+          "hits": 0
+        },
+        "210": {
+          "hits": 0
+        },
+        "211": {
+          "hits": 0
+        },
+        "212": {
+          "hits": 0
+        },
+        "213": {
+          "hits": 0
+        },
+        "214": {
+          "hits": 0
+        },
+        "215": {
+          "hits": 0
+        },
+        "216": {
+          "hits": 0
+        },
+        "217": {
+          "hits": 0
+        },
+        "218": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "221": {
+          "hits": 3
+        },
+        "222": {
+          "hits": 3
+        },
+        "223": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "224": {
+          "hits": 3
+        },
+        "226": {
+          "hits": 3
+        },
+        "228": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "230": {
+          "hits": 13
+        },
+        "231": {
+          "hits": 13,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "232": {
+          "hits": 1
+        },
+        "233": {
+          "hits": 1
+        },
+        "234": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "237": {
+          "hits": 12
+        },
+        "238": {
+          "hits": 13,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "239": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "240": {
+          "hits": 0
+        },
+        "241": {
+          "hits": 1
+        },
+        "242": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "243": {
+          "hits": 1
+        },
+        "244": {
+          "hits": 1
+        },
+        "245": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "248": {
+          "hits": 11
+        },
+        "249": {
+          "hits": 13,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "250": {
+          "hits": 0
+        },
+        "251": {
+          "hits": 0
+        },
+        "252": {
+          "hits": 0
+        },
+        "253": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "256": {
+          "hits": 11
+        },
+        "257": {
+          "hits": 13,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "258": {
+          "hits": 2
+        },
+        "259": {
+          "hits": 2
+        },
+        "260": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "263": {
+          "hits": 9
+        },
+        "264": {
+          "hits": 13,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "265": {
+          "hits": 0
+        },
+        "266": {
+          "hits": 0
+        },
+        "267": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "270": {
+          "hits": 9
+        },
+        "271": {
+          "hits": 13,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "272": {
+          "hits": 0
+        },
+        "273": {
+          "hits": 0
+        },
+        "274": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "277": {
+          "hits": 9
+        },
+        "278": {
+          "hits": 13,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "279": {
+          "hits": 0
+        },
+        "280": {
+          "hits": 0
+        },
+        "281": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "284": {
+          "hits": 9
+        },
+        "285": {
+          "hits": 13,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "286": {
+          "hits": 1
+        },
+        "287": {
+          "hits": 1
+        },
+        "288": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "290": {
+          "hits": 8
+        },
+        "291": {
+          "hits": 8,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "294": {
+          "hits": 3
+        },
+        "296": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "297": {
+          "hits": 8
+        },
+        "298": {
+          "hits": 8
+        },
+        "301": {
+          "hits": 8
+        },
+        "302": {
+          "hits": 8,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "303": {
+          "hits": 8,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "304": {
+          "hits": 0
+        },
+        "305": {
+          "hits": 0
+        },
+        "306": {
+          "hits": 8
+        },
+        "309": {
+          "hits": 8,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "310": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "311": {
+          "hits": 3
+        },
+        "312": {
+          "hits": 3
+        },
+        "313": {
+          "hits": 3
+        },
+        "314": {
+          "hits": 3
+        },
+        "315": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "318": {
+          "hits": 8,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "319": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "320": {
+          "hits": 3
+        },
+        "321": {
+          "hits": 3
+        },
+        "322": {
+          "hits": 3,
+          "branches": {
+            "total": 3,
+            "taken": 1
+          }
+        },
+        "323": {
+          "hits": 0
+        },
+        "324": {
+          "hits": 3
+        },
+        "325": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "326": {
+          "hits": 0
+        },
+        "327": {
+          "hits": 0
+        },
+        "328": {
+          "hits": 3
+        },
+        "329": {
+          "hits": 3
+        },
+        "330": {
+          "hits": 3,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "332": {
+          "hits": 2
+        },
+        "333": {
+          "hits": 2
+        },
+        "336": {
+          "hits": 8
+        },
+        "337": {
+          "hits": 4,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "338": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "340": {
+          "hits": 2
+        },
+        "342": {
+          "hits": 2
+        },
+        "343": {
+          "hits": 2,
+          "branches": {
+            "total": 2,
+            "taken": 0
+          }
+        },
+        "344": {
+          "hits": 0
+        },
+        "345": {
+          "hits": 0
+        },
+        "346": {
+          "hits": 0
+        },
+        "348": {
+          "hits": 2
+        },
+        "349": {
+          "hits": 2
+        },
+        "350": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "351": {
+          "hits": 0,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "352": {
+          "hits": 0
+        },
+        "354": {
+          "hits": 2
+        },
+        "355": {
+          "hits": 2
+        },
+        "356": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 0
+          }
+        },
+        "357": {
+          "hits": 0
+        },
+        "359": {
+          "hits": 0
+        },
+        "360": {
+          "hits": 0
+        },
+        "361": {
+          "hits": 0
+        },
+        "362": {
+          "hits": 0
+        },
+        "363": {
+          "hits": 0
+        },
+        "364": {
+          "hits": 0
+        },
+        "365": {
+          "hits": 0
+        },
+        "366": {
+          "hits": 0
+        },
+        "367": {
+          "hits": 0
+        },
+        "368": {
+          "hits": 0
+        },
+        "369": {
+          "hits": 0
+        },
+        "370": {
+          "hits": 0
+        },
+        "371": {
+          "hits": 0
+        },
+        "372": {
+          "hits": 0
+        },
+        "373": {
+          "hits": 0
+        },
+        "374": {
+          "hits": 2,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "376": {
+          "hits": 3
+        },
+        "377": {
+          "hits": 3
+        },
+        "378": {
+          "hits": 3
+        },
+        "379": {
+          "hits": 3
+        },
+        "380": {
+          "hits": 3
+        },
+        "381": {
+          "hits": 3
+        },
+        "382": {
+          "hits": 3
+        },
+        "383": {
+          "hits": 3
+        },
+        "384": {
+          "hits": 3
+        },
+        "385": {
+          "hits": 3
+        },
+        "386": {
+          "hits": 3
+        },
+        "387": {
+          "hits": 3
+        },
+        "388": {
+          "hits": 3
+        },
+        "389": {
+          "hits": 3
+        },
+        "391": {
+          "hits": 3
+        },
+        "392": {
+          "hits": 3
+        },
+        "393": {
+          "hits": 3
+        },
+        "394": {
+          "hits": 4,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "395": {
+          "hits": 4
+        },
+        "396": {
+          "hits": 4
+        },
+        "397": {
+          "hits": 4
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "normalizeEnKey",
+          "line": 41,
+          "hits": 39024
+        },
+        {
+          "name": "addToMultiMap",
+          "line": 74,
+          "hits": 71691
+        },
+        {
+          "name": "buildReverseIndex",
+          "line": 84,
+          "hits": 1
+        },
+        {
+          "name": "formatSubNumber",
+          "line": 158,
+          "hits": 2
+        },
+        {
+          "name": "parseAndReverseEnglishAddress",
+          "line": 167,
+          "hits": 4
+        }
+      ],
+      "sourceCode": "import { decodePackedTsv } from './tsv.ts';\nimport type { ChineseAddressParts } from './types.ts';\n\nexport interface DistrictEntry {\n  zhCity: string;\n  zhDistrict: string;\n  enDistrict: string;\n  enCity: string;\n}\n\nexport interface MailboxEntry {\n  zhOffice: string;\n  zipcode: string;\n  enOffice: string;\n}\n\nexport interface ReverseIndex {\n  enCityToZh: Map<string, string>;\n  enDistrictToEntries: Map<string, DistrictEntry[]>;\n  enRoadToZh: Map<string, string[]>;\n  enMailboxToEntry: Map<string, MailboxEntry>;\n  allDistricts: DistrictEntry[];\n}\n\nexport interface ReverseParseResult {\n  chineseAddress: string;\n  zhParts: ChineseAddressParts;\n  candidates: string[];\n  inputZipcodeHint?: string;\n}\n\nconst CITY_RE = /^(.+?[縣市])(.*)$/u;\n\n/**\n * Normalize an English address segment for resilient matching:\n * - lowercases\n * - standardizes curly apostrophes and dashes\n * - normalizes common street/district abbreviations\n * - collapses punctuation and whitespace\n */\nexport function normalizeEnKey(text: string): string {\n  return text\n    .toLowerCase()\n    .replace(/[’'`]/g, '')\n    .replace(/\\bsec\\b\\.?/g, 'sec')\n    .replace(/\\bsection\\b/g, 'sec')\n    .replace(/\\brd\\b\\.?/g, 'rd')\n    .replace(/\\broad\\b/g, 'rd')\n    .replace(/\\bst\\b\\.?/g, 'st')\n    .replace(/\\bstreet\\b/g, 'st')\n    .replace(/\\bblvd\\b\\.?/g, 'blvd')\n    .replace(/\\bboulevard\\b/g, 'blvd')\n    .replace(/\\bave\\b\\.?/g, 'ave')\n    .replace(/\\bavenue\\b/g, 'ave')\n    .replace(/\\bln\\b\\.?/g, 'ln')\n    .replace(/\\blane\\b/g, 'ln')\n    .replace(/\\baly\\b\\.?/g, 'aly')\n    .replace(/\\balley\\b/g, 'aly')\n    .replace(/\\bdist\\b\\.?/g, 'dist')\n    .replace(/\\bdistrict\\b/g, 'dist')\n    .replace(/\\btwp\\b\\.?/g, 'township')\n    .replace(/\\bcounty\\b/g, 'county')\n    .replace(/\\bcity\\b/g, 'city')\n    .replace(/\\bnorth\\b/g, 'n')\n    .replace(/\\bsouth\\b/g, 's')\n    .replace(/\\beast\\b/g, 'e')\n    .replace(/\\bwest\\b/g, 'w')\n    .replace(/[^a-z0-9\\s-]/g, ' ')\n    .replace(/-/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nfunction addToMultiMap<T>(map: Map<string, T[]>, key: string, value: T): void {\n  if (!key) return;\n  const existing = map.get(key);\n  if (existing) {\n    if (!existing.includes(value)) existing.push(value);\n  } else {\n    map.set(key, [value]);\n  }\n}\n\nexport function buildReverseIndex(\n  districtTsv: string,\n  roadTsv: string,\n  mailboxTsv: string,\n): ReverseIndex {\n  const enCityToZh = new Map<string, string>();\n  const enDistrictToEntries = new Map<string, DistrictEntry[]>();\n  const enRoadToZh = new Map<string, string[]>();\n  const enMailboxToEntry = new Map<string, MailboxEntry>();\n  const allDistricts: DistrictEntry[] = [];\n\n  for (const [zhKey, enVal] of decodePackedTsv(districtTsv)) {\n    const match = CITY_RE.exec(zhKey);\n    if (!match) continue;\n    const [, zhCity, zhDistrict] = match;\n    if (!zhDistrict) {\n      const normCity = normalizeEnKey(enVal);\n      enCityToZh.set(normCity, zhCity);\n      const bareCity = normCity.replace(/\\s+(city|county)$/, '');\n      if (bareCity && !enCityToZh.has(bareCity)) {\n        enCityToZh.set(bareCity, zhCity);\n      }\n      continue;\n    }\n\n    const parts = enVal.split(',').map((s) => s.trim());\n    if (parts.length < 2) continue;\n    const enDistrict = parts[0];\n    const enCity = parts.slice(1).join(', ');\n    const entry: DistrictEntry = { zhCity, zhDistrict, enDistrict, enCity };\n    allDistricts.push(entry);\n\n    const normDist = normalizeEnKey(enDistrict);\n    addToMultiMap(enDistrictToEntries, normDist, entry);\n    const bareDist = normDist.replace(/\\s+(dist|township|city)$/, '');\n    if (bareDist) {\n      addToMultiMap(enDistrictToEntries, bareDist, entry);\n    }\n\n    const normCity = normalizeEnKey(enCity);\n    if (!enCityToZh.has(normCity)) {\n      enCityToZh.set(normCity, zhCity);\n    }\n  }\n\n  for (const [zhRoad, enRoad] of decodePackedTsv(roadTsv)) {\n    const norm = normalizeEnKey(enRoad);\n    addToMultiMap(enRoadToZh, norm, zhRoad);\n    const noSpace = norm.replace(/\\s+/g, '');\n    if (noSpace !== norm) {\n      addToMultiMap(enRoadToZh, noSpace, zhRoad);\n    }\n  }\n\n  for (const [zhOffice, rawVal] of decodePackedTsv(mailboxTsv)) {\n    const fields = rawVal.split('\\x1f');\n    if (fields.length < 2) continue;\n    const zipcode = fields[0].trim();\n    const enOffice = fields.slice(1).join(' ').trim();\n    const normOffice = normalizeEnKey(enOffice);\n    if (normOffice && !enMailboxToEntry.has(normOffice)) {\n      enMailboxToEntry.set(normOffice, { zhOffice, zipcode, enOffice });\n    }\n  }\n\n  return {\n    enCityToZh,\n    enDistrictToEntries,\n    enRoadToZh,\n    enMailboxToEntry,\n    allDistricts,\n  };\n}\n\nfunction formatSubNumber(raw: string): string {\n  const cleaned = raw.trim().replace(/\\s+/g, '');\n  const parts = cleaned.split(/[-–—]/);\n  if (parts.length === 2 && parts[0] && parts[1]) {\n    return `${parts[0]}之${parts[1]}`;\n  }\n  return parts[0] ?? cleaned;\n}\n\nexport function parseAndReverseEnglishAddress(\n  rawInput: string,\n  index: ReverseIndex,\n  knowsRoad?: (addr: string) => boolean,\n): ReverseParseResult {\n  const zhParts: ChineseAddressParts = {};\n  let text = rawInput.trim();\n  let inputZipcodeHint: string | undefined;\n\n  // Strip trailing country variants\n  text = text.replace(/,?\\s*Taiwan\\s*(\\(R\\.?O\\.?C\\.?\\))?\\s*$/i, '').trim();\n  text = text.replace(/,?\\s*R\\.?O\\.?C\\.?\\s*$/i, '').trim();\n\n  // Extract trailing ZIP code (3, 5, or 6 digits) if present at the end\n  const zipMatch = text.match(/(?:^|[\\s,])(\\d{6}|\\d{5}|\\d{3})\\s*$/);\n  if (zipMatch) {\n    inputZipcodeHint = zipMatch[1];\n    text = text.slice(0, zipMatch.index).replace(/,\\s*$/, '').trim();\n  }\n\n  // Handle P.O. Box format: e.g. \"P.O. Box 5, Keelung Ai 3rd Road, Keelung City\"\n  const poBoxMatch = text.match(/\\bP\\.?\\s*O\\.?\\s*Box\\s+(\\d+)\\b/i);\n  if (poBoxMatch) {\n    zhParts.poBox = `第${poBoxMatch[1]}號信箱`;\n    const rest = text\n      .replace(poBoxMatch[0], '')\n      .replace(/^[\\s,]+|[\\s,]+$/g, '');\n    const segments = rest.split(',').map((s) => s.trim()).filter(Boolean);\n    const joined = normalizeEnKey(segments.join(' '));\n    const exactOffice = index.enMailboxToEntry.get(joined);\n    if (exactOffice) {\n      zhParts.postOffice = exactOffice.zhOffice;\n      return {\n        chineseAddress: `${exactOffice.zhOffice}${zhParts.poBox}`,\n        zhParts,\n        candidates: [],\n        inputZipcodeHint,\n      };\n    }\n    // Try prefix/substring match on mailbox office names\n    for (const [normKey, entry] of index.enMailboxToEntry.entries()) {\n      if (joined && (normKey === joined || normKey.includes(joined) || joined.includes(normKey))) {\n        zhParts.postOffice = entry.zhOffice;\n        return {\n          chineseAddress: `${entry.zhOffice}${zhParts.poBox}`,\n          zhParts,\n          candidates: [],\n          inputZipcodeHint,\n        };\n      }\n    }\n  }\n\n  // Split by comma into segments (Chunghwa Post order is smallest-to-largest)\n  const rawSegments = text\n    .split(',')\n    .map((s) => s.trim())\n    .filter(Boolean);\n\n  const remainingSegments: string[] = [];\n\n  for (const seg of rawSegments) {\n    // Room: Rm. 3 / Room 3A\n    const rmMatch = seg.match(/^(?:Rm\\.?|Room)\\s*([0-9A-Za-z-]+)$/i);\n    if (rmMatch && !zhParts.room) {\n      zhParts.room = `${rmMatch[1]}室`;\n      continue;\n    }\n\n    // Floor: 5F / 5F. / 5F-2 / B1 / 10th Fl.\n    const flMatch = seg.match(/^(?:(B\\d+)|(\\d+)(?:st|nd|rd|th)?\\s*(?:F\\.?|Fl\\.?|Floor)(?:\\s*[-–—]\\s*(\\d+))?)$/i);\n    if (flMatch && !zhParts.floor) {\n      if (flMatch[1]) {\n        zhParts.floor = `地下${flMatch[1].slice(1)}樓`;\n      } else {\n        zhParts.floor = flMatch[3] ? `${flMatch[2]}樓之${flMatch[3]}` : `${flMatch[2]}樓`;\n      }\n      continue;\n    }\n\n    // Combined Floor + No., e.g. \"5F, No. 1\" already split by comma; handle \"5F No. 1\"\n    const flNoMatch = seg.match(/^(\\d+)(?:st|nd|rd|th)?\\s*(?:F\\.?|Fl\\.?)(?:\\s*[-–—]\\s*(\\d+))?\\s+No\\.?\\s*(\\d+(?:\\s*[-–—]\\s*\\d+)?)$/i);\n    if (flNoMatch) {\n      zhParts.floor = flNoMatch[2] ? `${flNoMatch[1]}樓之${flNoMatch[2]}` : `${flNoMatch[1]}樓`;\n      zhParts.number = `${formatSubNumber(flNoMatch[3])}號`;\n      continue;\n    }\n\n    // Door number: No. 1 / No. 1-2\n    const noMatch = seg.match(/^No\\.?\\s*(\\d+(?:\\s*[-–—]\\s*\\d+)?)$/i);\n    if (noMatch && !zhParts.number) {\n      zhParts.number = `${formatSubNumber(noMatch[1])}號`;\n      continue;\n    }\n\n    // Sub-alley: Sub-alley 3\n    const subAlleyMatch = seg.match(/^Sub-?alley\\s+(\\d+)$/i);\n    if (subAlleyMatch && !zhParts.subAlley) {\n      zhParts.subAlley = `${subAlleyMatch[1]}衖`;\n      continue;\n    }\n\n    // Alley: Aly. 5 / Alley 5\n    const alleyMatch = seg.match(/^(?:Aly\\.?|Alley)\\s+(\\d+)$/i);\n    if (alleyMatch && !zhParts.alley) {\n      zhParts.alley = `${alleyMatch[1]}弄`;\n      continue;\n    }\n\n    // Lane: Ln. 12 / Lane 12\n    const laneMatch = seg.match(/^(?:Ln\\.?|Lane)\\s+(\\d+)$/i);\n    if (laneMatch && !zhParts.lane) {\n      zhParts.lane = `${laneMatch[1]}巷`;\n      continue;\n    }\n\n    // Section: Sec. 4 / Section 4\n    const secMatch = seg.match(/^(?:Sec\\.?|Section)\\s+(\\d+)$/i);\n    if (secMatch && !zhParts.section) {\n      zhParts.section = `${secMatch[1]}段`;\n      continue;\n    }\n\n    remainingSegments.push(seg);\n  }\n\n  // Match city & district from the end of remainingSegments\n  const unmatchedSegments: string[] = [];\n\n  for (let i = remainingSegments.length - 1; i >= 0; i--) {\n    const seg = remainingSegments[i];\n    const norm = normalizeEnKey(seg);\n\n    // Strip any inline zip code from city segment (e.g. \"Taipei City 110204\")\n    const inlineZip = seg.match(/\\b(\\d{6}|\\d{5}|\\d{3})\\b/);\n    const segWithoutZip = inlineZip ? seg.replace(inlineZip[0], '').trim() : seg;\n    if (inlineZip && !inputZipcodeHint) {\n      inputZipcodeHint = inlineZip[1];\n    }\n    const normNoZip = normalizeEnKey(segWithoutZip);\n\n    // Check city\n    if (!zhParts.city) {\n      const cityHit = index.enCityToZh.get(normNoZip) ?? index.enCityToZh.get(norm);\n      if (cityHit) {\n        zhParts.city = cityHit;\n        continue;\n      }\n    }\n\n    // Check district\n    if (!zhParts.district) {\n      const distEntries = index.enDistrictToEntries.get(normNoZip) ?? index.enDistrictToEntries.get(norm);\n      if (distEntries && distEntries.length > 0) {\n        const picked = zhParts.city\n          ? (distEntries.find((e) => e.zhCity === zhParts.city) ?? distEntries[0])\n          : distEntries[0];\n        zhParts.district = picked.zhDistrict;\n        if (!zhParts.city) {\n          zhParts.city = picked.zhCity;\n        }\n        continue;\n      }\n    }\n\n    unmatchedSegments.unshift(segWithoutZip);\n  }\n\n  // Match road from unmatchedSegments (also handle \"Sec. 4, Zhongxiao E. Rd.\" or \"Zhongxiao E. Rd. Sec. 4\")\n  let candidates: string[] = [];\n  for (const seg of unmatchedSegments) {\n    if (zhParts.road) break;\n\n    let roadCandidate = seg;\n    // Extract embedded Section if attached to road segment\n    const embeddedSec = roadCandidate.match(/\\b(?:Sec\\.?|Section)\\s+(\\d+)\\b/i);\n    if (embeddedSec && !zhParts.section) {\n      zhParts.section = `${embeddedSec[1]}段`;\n      roadCandidate = roadCandidate.replace(embeddedSec[0], '').trim();\n    }\n\n    const normRoad = normalizeEnKey(roadCandidate);\n    const hits =\n      index.enRoadToZh.get(normRoad) ??\n      index.enRoadToZh.get(normRoad.replace(/\\s+/g, '')) ??\n      [];\n\n    if (hits.length === 1) {\n      zhParts.road = hits[0];\n    } else if (hits.length > 1) {\n      candidates = [...hits];\n      // Disambiguate using Directory.knowsRoad if we know city/district!\n      if (knowsRoad && (zhParts.city || zhParts.district)) {\n        const prefix = `${zhParts.city ?? ''}${zhParts.district ?? ''}`;\n        const verified = hits.filter((road) =>\n          knowsRoad(`${prefix}${road}${zhParts.section ?? ''}`),\n        );\n        if (verified.length > 0) {\n          zhParts.road = verified[0];\n          candidates = verified;\n        } else {\n          zhParts.road = hits[0];\n        }\n      } else {\n        zhParts.road = hits[0];\n      }\n    }\n  }\n\n  const chineseAddress = [\n    zhParts.city,\n    zhParts.district,\n    zhParts.road,\n    zhParts.section,\n    zhParts.lane,\n    zhParts.alley,\n    zhParts.subAlley,\n    zhParts.number,\n    zhParts.floor,\n    zhParts.room,\n  ]\n    .filter(Boolean)\n    .join('');\n\n  return {\n    chineseAddress,\n    zhParts,\n    candidates: candidates.length > 1 ? candidates : [],\n    inputZipcodeHint,\n  };\n}\n"
+    },
+    "src/core/tsv.ts": {
+      "path": "src/core/tsv.ts",
+      "lines": {
+        "total": 20,
+        "covered": 20,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 10,
+        "covered": 8,
+        "skipped": 2,
+        "pct": 80
+      },
+      "lineDetails": {
+        "4": {
+          "hits": 1,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "5": {
+          "hits": 5
+        },
+        "6": {
+          "hits": 5
+        },
+        "7": {
+          "hits": 5
+        },
+        "9": {
+          "hits": 5,
+          "branches": {
+            "total": 1,
+            "taken": 1
+          }
+        },
+        "10": {
+          "hits": 39030
+        },
+        "11": {
+          "hits": 39030,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "12": {
+          "hits": 39029
+        },
+        "13": {
+          "hits": 39029,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "14": {
+          "hits": 39029
+        },
+        "15": {
+          "hits": 39029,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "17": {
+          "hits": 39029
+        },
+        "18": {
+          "hits": 39029
+        },
+        "19": {
+          "hits": 39029
+        },
+        "20": {
+          "hits": 39030,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "21": {
+          "hits": 39030
+        },
+        "22": {
+          "hits": 39030
+        },
+        "23": {
+          "hits": 39030
+        },
+        "25": {
+          "hits": 5
+        },
+        "26": {
+          "hits": 5
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "decodePackedTsv",
+          "line": 4,
+          "hits": 5
+        }
+      ],
+      "sourceCode": "/**\n * Decode a front-coded TSV file used by tw-address-tools (`prefixLen\\tsuffix\\tvalue`).\n */\nexport function decodePackedTsv(tsv: string): Array<[string, string]> {\n  const entries: Array<[string, string]> = [];\n  let prevKey = '';\n  const lines = tsv.split(/\\r?\\n/);\n\n  for (let i = 0; i < lines.length; i++) {\n    const line = lines[i];\n    if (!line) continue;\n    const firstTab = line.indexOf('\\t');\n    if (firstTab === -1) continue;\n    const secondTab = line.indexOf('\\t', firstTab + 1);\n    if (secondTab === -1) continue;\n\n    const prefixLen = Number.parseInt(line.slice(0, firstTab), 10);\n    const suffix = line.slice(firstTab + 1, secondTab);\n    const value = line.slice(secondTab + 1);\n    const key = prevKey.slice(0, Number.isNaN(prefixLen) ? 0 : prefixLen) + suffix;\n    prevKey = key;\n    entries.push([key, value]);\n  }\n\n  return entries;\n}\n"
+    }
+  },
+  "folderChildren": {
+    "": {
+      "subfolders": [
+        "src"
+      ],
+      "files": []
+    },
+    "src": {
+      "subfolders": [
+        "src/core"
+      ],
+      "files": []
+    },
+    "src/core": {
+      "subfolders": [],
+      "files": [
+        "src/core/browser.ts",
+        "src/core/engine.ts",
+        "src/core/index.ts",
+        "src/core/node.ts",
+        "src/core/reverseIndex.ts",
+        "src/core/tsv.ts"
+      ]
+    }
+  },
+  "commits": [
+    {
+      "commit": {
+        "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+        "shortSha": "b596c4a",
+        "message": "Initial commit",
+        "author": "Yongjhih Chen",
+        "date": "2026-12-06T11:08:29.000Z",
+        "branch": "main"
+      },
+      "summary": {
+        "lines": {
+          "total": 662,
+          "covered": 533,
+          "skipped": 129,
+          "pct": 80.51
+        },
+        "functions": {
+          "total": 17,
+          "covered": 15,
+          "skipped": 2,
+          "pct": 88.24
+        },
+        "branches": {
+          "total": 186,
+          "covered": 119,
+          "skipped": 67,
+          "pct": 63.98
+        }
+      },
+      "folderSummaries": {
+        "": {
+          "lines": {
+            "total": 662,
+            "covered": 533,
+            "skipped": 129,
+            "pct": 80.51
+          },
+          "functions": {
+            "total": 17,
+            "covered": 15,
+            "skipped": 2,
+            "pct": 88.24
+          },
+          "branches": {
+            "total": 186,
+            "covered": 119,
+            "skipped": 67,
+            "pct": 63.98
+          }
+        },
+        "src": {
+          "lines": {
+            "total": 662,
+            "covered": 533,
+            "skipped": 129,
+            "pct": 80.51
+          },
+          "functions": {
+            "total": 17,
+            "covered": 15,
+            "skipped": 2,
+            "pct": 88.24
+          },
+          "branches": {
+            "total": 186,
+            "covered": 119,
+            "skipped": 67,
+            "pct": 63.98
+          }
+        },
+        "src/core": {
+          "lines": {
+            "total": 662,
+            "covered": 533,
+            "skipped": 129,
+            "pct": 80.51
+          },
+          "functions": {
+            "total": 17,
+            "covered": 15,
+            "skipped": 2,
+            "pct": 88.24
+          },
+          "branches": {
+            "total": 186,
+            "covered": 119,
+            "skipped": 67,
+            "pct": 63.98
+          }
+        }
+      },
+      "fileSummaries": {
+        "src/core/browser.ts": {
+          "lines": {
+            "total": 39,
+            "covered": 0,
+            "skipped": 39,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          },
+          "branches": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          }
+        },
+        "src/core/engine.ts": {
+          "lines": {
+            "total": 260,
+            "covered": 235,
+            "skipped": 25,
+            "pct": 90.38
+          },
+          "functions": {
+            "total": 7,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 84,
+            "covered": 56,
+            "skipped": 28,
+            "pct": 66.67
+          }
+        },
+        "src/core/index.ts": {
+          "lines": {
+            "total": 4,
+            "covered": 0,
+            "skipped": 4,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          },
+          "branches": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 1,
+            "pct": 0
+          }
+        },
+        "src/core/node.ts": {
+          "lines": {
+            "total": 37,
+            "covered": 33,
+            "skipped": 4,
+            "pct": 89.19
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 6,
+            "covered": 4,
+            "skipped": 2,
+            "pct": 66.67
+          }
+        },
+        "src/core/reverseIndex.ts": {
+          "lines": {
+            "total": 302,
+            "covered": 245,
+            "skipped": 57,
+            "pct": 81.13
+          },
+          "functions": {
+            "total": 5,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 84,
+            "covered": 51,
+            "skipped": 33,
+            "pct": 60.71
+          }
+        },
+        "src/core/tsv.ts": {
+          "lines": {
+            "total": 20,
+            "covered": 20,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 10,
+            "covered": 8,
+            "skipped": 2,
+            "pct": 80
+          }
+        }
+      }
+    }
+  ],
+  "refs": {
+    "branches": {
+      "main": "b596c4a5901d452a3dfd0933bb6f09be384b1210"
+    },
+    "tags": {}
+  },
+  "trends": {
+    "overall": [
+      {
+        "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+        "shortSha": "b596c4a",
+        "date": "2026-12-06T11:08:29.000Z",
+        "message": "Initial commit",
+        "author": "Yongjhih Chen",
+        "branch": "main",
+        "linesPct": 80.51,
+        "functionsPct": 88.24,
+        "branchesPct": 63.98,
+        "linesCovered": 533,
+        "linesTotal": 662
+      }
+    ],
+    "folders": {
+      "": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 80.51,
+          "functionsPct": 88.24,
+          "branchesPct": 63.98,
+          "linesCovered": 533,
+          "linesTotal": 662
+        }
+      ],
+      "src": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 80.51,
+          "functionsPct": 88.24,
+          "branchesPct": 63.98,
+          "linesCovered": 533,
+          "linesTotal": 662
+        }
+      ],
+      "src/core": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 80.51,
+          "functionsPct": 88.24,
+          "branchesPct": 63.98,
+          "linesCovered": 533,
+          "linesTotal": 662
+        }
+      ]
+    },
+    "files": {
+      "src/core/browser.ts": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 0,
+          "functionsPct": 0,
+          "branchesPct": 0,
+          "linesCovered": 0,
+          "linesTotal": 39
+        }
+      ],
+      "src/core/engine.ts": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 90.38,
+          "functionsPct": 100,
+          "branchesPct": 66.67,
+          "linesCovered": 235,
+          "linesTotal": 260
+        }
+      ],
+      "src/core/index.ts": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 0,
+          "functionsPct": 0,
+          "branchesPct": 0,
+          "linesCovered": 0,
+          "linesTotal": 4
+        }
+      ],
+      "src/core/node.ts": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 89.19,
+          "functionsPct": 100,
+          "branchesPct": 66.67,
+          "linesCovered": 33,
+          "linesTotal": 37
+        }
+      ],
+      "src/core/reverseIndex.ts": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 81.13,
+          "functionsPct": 100,
+          "branchesPct": 60.71,
+          "linesCovered": 245,
+          "linesTotal": 302
+        }
+      ],
+      "src/core/tsv.ts": [
+        {
+          "sha": "b596c4a5901d452a3dfd0933bb6f09be384b1210",
+          "shortSha": "b596c4a",
+          "date": "2026-12-06T11:08:29.000Z",
+          "message": "Initial commit",
+          "author": "Yongjhih Chen",
+          "branch": "main",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 80,
+          "linesCovered": 20,
+          "linesTotal": 20
+        }
+      ]
+    }
+  }
+}

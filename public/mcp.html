@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>zipcode-tw — MCP Page</title>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      line-height: 1.55;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    header a {
+      text-underline-offset: 0.2em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>zipcode-tw MCP Page</h1>
+    <a href="./">← 返回查詢頁 (Back to App)</a>
+  </header>
+  <main>
+    <p>
+      此頁面將台灣 3+3 郵遞區號與中英雙向地址查詢工具註冊至瀏覽器 <code>navigator.modelContext</code>，
+      可透過 <code>ai-proxy</code> 供本機 AI 代理程式離線呼叫。
+    </p>
+    <div id="mcp-catalog"></div>
+  </main>
+
+  <script type="module">
+    import { mountMcpPageUi } from './web/ui.mjs';
+    import { loadBrowserEngine } from './mcp-engine.mjs';
+
+    const tools = [
+      {
+        name: 'lookup_taiwan_address',
+        description:
+          'Resolve a Taiwan 3+3 (6-digit) or 3-digit postal code (郵遞區號), standardize a Chinese address, translate to Chunghwa Post English address, or reverse-lookup an English Taiwan address or ZIP code into Chinese.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            address: {
+              type: 'string',
+              description:
+                'Raw Taiwan address (Chinese, partial, P.O. Box, English) or 3/6-digit ZIP code.',
+            },
+            includeCountry: {
+              type: 'boolean',
+              description: 'Append "Taiwan (R.O.C.)" to the English address (default true).',
+            },
+          },
+          required: ['address'],
+          additionalProperties: false,
+        },
+        annotations: {
+          title: 'Lookup Taiwan Address & ZIP',
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+        async execute({ address, includeCountry = true }, { signal } = {}) {
+          const engine = await loadBrowserEngine({ basePath: './data', signal });
+          return engine.resolve(address, {
+            country: includeCountry ? 'Taiwan (R.O.C.)' : null,
+          });
+        },
+      },
+      {
+        name: 'batch_lookup_taiwan_addresses',
+        description:
+          'Resolve multiple Taiwan addresses (Chinese, English, P.O. Boxes, or ZIP codes) in a single offline batch call.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            addresses: {
+              type: 'array',
+              items: { type: 'string' },
+              description: 'List of Taiwan addresses or ZIP codes to resolve.',
+            },
+            includeCountry: {
+              type: 'boolean',
+              description: 'Append "Taiwan (R.O.C.)" to each English address (default true).',
+            },
+          },
+          required: ['addresses'],
+          additionalProperties: false,
+        },
+        annotations: {
+          title: 'Batch Lookup Taiwan Addresses',
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+        async execute({ addresses, includeCountry = true }, { signal } = {}) {
+          const engine = await loadBrowserEngine({ basePath: './data', signal });
+          const country = includeCountry ? 'Taiwan (R.O.C.)' : null;
+          return {
+            count: addresses.length,
+            results: addresses.map((addr) => engine.resolve(addr, { country })),
+          };
+        },
+      },
+    ];
+
+    mountMcpPageUi({
+      container: document.getElementById('mcp-catalog'),
+      title: 'zipcode-tw WebMCP Tools',
+      tools,
+    });
+  </script>
+</body>
+</html>
